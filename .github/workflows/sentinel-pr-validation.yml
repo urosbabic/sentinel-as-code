@@ -1,0 +1,30 @@
+name: Sentinel PR Validation
+
+on:
+  pull_request:
+    paths:
+      - 'Detections/**'
+      - 'MicrosoftSentinel/**'
+      - 'scripts/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Sentinel assets
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate JSON, PowerShell and Bicep
+        shell: pwsh
+        run: ./scripts/Test-SentinelAssets.ps1
+
+      - name: Validate workflow syntax
+        uses: raven-actions/actionlint@v2
