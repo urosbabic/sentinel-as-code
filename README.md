@@ -24,6 +24,20 @@ solutions for this experiment; connectors, parsers, and other repository
 content are not comprehensively analyzed. The table inventory also includes
 Microsoft reference data. Marketplace availability was not checked.
 
+The Content view supports searching names, source paths, scopes, and detected
+or declared tables, plus filters for type, scope, and analysis mode. Table
+extraction is heuristic and may be incomplete. Scope is the repository source
+directory; analysis means the source was parsed and queries inspected, not
+executed or validated against a workspace. Rebuild the metadata locally with
+Python, PyYAML, Git, and a local Solutions Analyzer copy:
+
+```shell
+python scripts\generate_dashboard_content_metadata.py --analyzer-dir "<path-to-Solutions-Analyzer>"
+```
+
+The script reads the commit pinned in the dashboard's source links, blocks
+network access during analysis, and does not embed queries in the metadata.
+
 The analyzer is provided by Microsoft under the
 [MIT License](dashboard/MICROSOFT-LICENSE.txt).
 

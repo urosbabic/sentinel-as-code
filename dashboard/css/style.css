@@ -1,7 +1,7 @@
 /* Solutions Analyzer Interactive Docs */
 
 :root {
-    --ms-blue: #0078d4;
+    --ms-blue: #176bc0;
     --ms-dark: #1b1a19;
     --ms-gray: #605e5c;
     --ms-light: #f3f2f1;
@@ -10,7 +10,7 @@
 
 body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: #faf9f8;
+    background: #f6f7fa;
     color: var(--ms-dark);
     margin: 0;
     padding: 0;
@@ -40,6 +40,58 @@ body {
 
 .container-fluid {
     max-width: 1600px;
+}
+
+.alert-info {
+    background: #fff5d4;
+    border-color: #e6ca72;
+    color: #242b33;
+}
+
+.content-heading {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 1rem 0;
+}
+.content-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0.75rem;
+}
+.content-controls input, .content-controls select, .content-controls button {
+    font: inherit;
+    border: 1px solid #ccd3dc;
+    border-radius: 4px;
+    padding: 8px;
+    background: white;
+    color: #242b33;
+}
+.content-controls input {
+    flex: 1 1 300px;
+    min-width: 0;
+}
+.content-controls button {
+    color: #125ca4;
+}
+.content-explanation {
+    color: #606b77;
+    font-size: 0.8rem;
+}
+#content-table_filter {
+    display: none;
+}
+#content-table thead th {
+    text-transform: none;
+    letter-spacing: normal;
+}
+#content-table tbody td:first-child a {
+    display: inline-block;
+    border: 1px solid #ccd3dc;
+    border-radius: 4px;
+    padding: 8px;
+    background: white;
+    color: #125ca4;
 }
 
 /* Tabs */

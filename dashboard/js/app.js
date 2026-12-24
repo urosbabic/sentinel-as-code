@@ -5,6 +5,14 @@ $(document).ready(function() {
 
     $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
         var tableId = settings.nTable && settings.nTable.id;
+        if (tableId === 'content-table') {
+            var matches = [[1, '#content-type'], [2, '#content-scope'], [3, '#content-mode']]
+                .every(function(filter) {
+                    var value = $(filter[1]).val();
+                    return !value || String(data[filter[0]]).trim() === value;
+                });
+            if (!matches) return false;
+        }
         var filter = subFilters[tableId];
         if (!filter || !filter.value) return true;
         var row = settings.aoData[dataIndex] && settings.aoData[dataIndex].nTr;
@@ -97,13 +105,35 @@ $(document).ready(function() {
         var opts = $.extend(true, {}, dtDefaults, extraOpts || {});
         opts.initComplete = function() {
             var api = this.api();
+            if (tableId === 'content-table') {
+                [[1, '#content-type'], [2, '#content-scope']]
+                    .forEach(function(filter) {
+                        var values = new Set();
+                        api.rows().every(function() {
+                            var value = $(this.node()).children('td').eq(filter[0]).text().trim();
+                            if (value) values.add(value);
+                        });
+                        Array.from(values).sort(function(a, b) { return a.localeCompare(b); })
+                            .forEach(function(value) {
+                                $(filter[1]).append($('<option>').val(value).text(value));
+                            });
+                    });
+                $('#content-type, #content-scope, #content-mode').on('change', function() {
+                    api.draw();
+                    updateClearBtn(tableId, api);
+                });
+                $('#content-search').on('input', function() {
+                    api.search(this.value).draw();
+                    updateClearBtn(tableId, api);
+                });
+            }
             // Add per-column search inputs in the second header row
             $('#' + tableId + ' thead tr.filters th').each(function(i) {
                 var column = api.column(i);
                 if ($(this).data('filter') !== false) {
                     var input = $('<input type="text" class="column-filter" placeholder="Filter...">')
                         .appendTo($(this).empty())
-                        .on('keyup change clear', function() {
+                        .on('input keyup change clear', function() {
                             if (column.search() !== this.value) {
                                 column.search(this.value).draw();
                             }
@@ -119,15 +149,20 @@ $(document).ready(function() {
                 '<button class="btn-clear-all" title="Clear all filters">✕ Clear All Filters</button>' +
                 '</div>'
             );
-            clearBar.find('.btn-clear-all').on('click', function() {
+            function clearFilters() {
                 api.search('');
                 api.columns().every(function() { this.search(''); });
                 $('#' + tableId + ' thead tr.filters input.column-filter').val('');
                 $(api.table().container()).find('.dataTables_filter input').val('');
+                if (tableId === 'content-table') {
+                    $('#content-search, #content-type, #content-scope, #content-mode').val('');
+                }
                 resetSubfilter(tableId);
                 api.draw();
                 clearBar.removeClass('visible');
-            });
+            }
+            clearBar.find('.btn-clear-all').on('click', clearFilters);
+            if (tableId === 'content-table') $('#content-reset').on('click', clearFilters);
             $(api.table().container()).prepend(clearBar);
 
             // Also track global search changes
@@ -149,6 +184,9 @@ $(document).ready(function() {
         var hasFilter = !!api.search();
         if (!hasFilter) {
             api.columns().every(function() { if (this.search()) hasFilter = true; });
+        }
+        if (tableId === 'content-table') {
+            hasFilter = hasFilter || !!($('#content-type').val() || $('#content-scope').val() || $('#content-mode').val());
         }
         $(api.table().container()).find('.clear-filters-bar').toggleClass('visible', hasFilter);
     }
@@ -186,8 +224,38 @@ $(document).ready(function() {
         });
     }
 
+    function prepareContentMetadata() {
+        var metadata = window.contentMetadata;
+        var rows = $('#content-table tbody tr');
+        if (!metadata || !rows.length || rows.length !== Object.keys(metadata).length ||
+            rows.toArray().some(function(row) {
+                var link = row.querySelector('td a');
+                return !link || !metadata[link.getAttribute('href')];
+            })) {
+            $('#content-metadata-error').prop('hidden', false);
+            $('.content-controls input, .content-controls select, .content-controls button').prop('disabled', true);
+            return false;
+        }
+        var headings = $('#content-table thead tr').first().children();
+        $('<th>').text('Scope').insertBefore(headings.eq(2));
+        $('<th>').text('Analysis').insertBefore(headings.eq(2));
+        var filters = $('#content-table thead tr.filters').children();
+        $('<th>').insertBefore(filters.eq(2));
+        $('<th>').insertBefore(filters.eq(2));
+        rows.each(function() {
+            var cells = $(this).children('td');
+            var record = metadata[cells.eq(0).find('a').attr('href')];
+            $('<td>').text(record.scope).insertBefore(cells.eq(2));
+            $('<td>').text(record.mode).insertBefore(cells.eq(2));
+            cells.eq(0).attr('data-search', [
+                cells.eq(0).text(), record.path, record.scope
+            ].concat(record.detected, record.declared).join(' '));
+        });
+        return true;
+    }
+
     // Content table
-    if ($('#content-table').length) {
+    if ($('#content-table').length && prepareContentMetadata()) {
         initTable('content-table', {
             order: [[0, 'asc']],
         });
