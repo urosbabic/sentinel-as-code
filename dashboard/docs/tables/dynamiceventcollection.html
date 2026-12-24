@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DynamicEventCollection &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="dynamiceventcollection">DynamicEventCollection</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for DynamicEventCollection table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Security</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/dynamiceventcollection">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (34 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/dynamiceventcollection">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Security identifier (SID) of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalFields</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional information about the entity or event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppGuardContainerId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier for the virtualized container used by Application Guard to isolate browser activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the device in the service.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Fully qualified domain name (FQDN) of the device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventId</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Contains the unique event identifier.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessAccountDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Domain of the account that ran the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessAccountName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User name of the account that ran the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessAccountObjectId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Azure AD object ID of the user account that ran the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessAccountSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Security Identifier (SID) of the account that ran the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessAccountUpn</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User principal name (UPN) of the account that ran the process responsible for the event. In Active Directory, a UPN is the name of a system user in an email address format (for example: john.doe@domain.com)</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessCreationTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the process that initiated the event was started.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessFolderPath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Folder containing the process (image file) that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessId</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Process ID (PID) of the process that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessLogonId</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Identifier for a logon session of the process that initiated the event. This identifier is unique on the same machine only between restarts.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessMD5</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">MD5 hash of the process (image file) that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessParentCreationTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the parent of the process responsible for the event was started.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessParentFileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the parent process that spawned the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessParentId</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Process ID (PID) of the parent process that spawned the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessSHA1</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SHA-1 hash of the process (image file) that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LocalIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address assigned to the local machine used during communication.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LocalPort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">TCP port on the local machine used during communication.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MachineGroup</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Machine group of the machine. This group is used by role-based access control to determine access to the machine.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessCommandLine</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Command line used to create the new process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteDeviceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the device that performed a remote operation on the affected machine. Depending on the event being reported, this name could be a fully-qualified domain name (FQDN), a NetBIOS name, or a host name without domain information..</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address that was being connected to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemotePort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">TCP port on the remote device that was being connected to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReportId</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Unique identifier for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time the event was recorded by the MDE agent on the endpoint.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/dynamiceventcollection">DynamicEventCollection Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

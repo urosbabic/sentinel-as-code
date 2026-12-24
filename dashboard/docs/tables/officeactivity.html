@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OfficeActivity &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="officeactivity">OfficeActivity</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for OfficeActivity table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Office 365</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#content-items-using-this-table">Content Items</a></li>
+</ul>
+<h2 id="schema">Schema (143 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">AADGroupId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Azure Active Directory group id</td>
+</tr>
+<tr>
+  <td style="text-align:left">AADTarget</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user that the action (identified by the Operation property) was performed on</td>
+</tr>
+<tr>
+  <td style="text-align:left">Activity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The activity that the user performed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Actor</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user or service principal that performed the action</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorContextId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The GUID of the organization that the actor belongs to</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorIpAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The actor's IP address in IPV4 or IPV6 address format</td>
+</tr>
+<tr>
+  <td style="text-align:left">AddOnGuid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the add-on generated this event</td>
+</tr>
+<tr>
+  <td style="text-align:left">AddonName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the add-on that generated this event</td>
+</tr>
+<tr>
+  <td style="text-align:left">AddOnType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of add-on that generated this event</td>
+</tr>
+<tr>
+  <td style="text-align:left">AffectedItems</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about each item in the group</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppAccessContext</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">The application context for the user or service principal that performed the action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppDistributionMode</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Application distribution mode</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Application ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">Application</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The application name</td>
+</tr>
+<tr>
+  <td style="text-align:left">ApplicationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SharePoint application ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppPoolName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The App pool name</td>
+</tr>
+<tr>
+  <td style="text-align:left">ArtifactsShared</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">The artifacts shared in the meeting.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Attendees</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">The list of attendees for the meeting.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AzureActiveDirectory_EventType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of Azure AD event</td>
+</tr>
+<tr>
+  <td style="text-align:left">AzureADAppId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Teams Application Azure AD ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">ChannelGuid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the channel being audited</td>
+</tr>
+<tr>
+  <td style="text-align:left">ChannelName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the channel being audited</td>
+</tr>
+<tr>
+  <td style="text-align:left">ChannelType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of channel being audited (Standard/Private)</td>
+</tr>
+<tr>
+  <td style="text-align:left">ChatName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the chat</td>
+</tr>
+<tr>
+  <td style="text-align:left">ChatThreadId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Id of the chat thread</td>
+</tr>
+<tr>
+  <td style="text-align:left">Client</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details about the client device, device OS, and device browser that was used for the of the account login event</td>
+</tr>
+<tr>
+  <td style="text-align:left">Client_IPAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP address of the device that was used when the operation was logged</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientAppId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Client application ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientInfoString</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about the email client that was used to perform the operation</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP address of the device that was used when the activity was logged</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientMachineName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The machine name that hosts the Outlook client</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email client that was used to access the mailbox</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The version of the email client</td>
+</tr>
+<tr>
+  <td style="text-align:left">CommunicationType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of communications that was conducted</td>
+</tr>
+<tr>
+  <td style="text-align:left">CrossMailboxOperations</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates if the operation involved more than one mailbox</td>
+</tr>
+<tr>
+  <td style="text-align:left">CustomEvent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Optional string for custom events</td>
+</tr>
+<tr>
+  <td style="text-align:left">DataCenterSecurityEventType</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The type of dmdlet event in lock box</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestFolder</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The destination folder</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationFileExtension</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The file extension of a file that is copied or moved</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationFileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the file that is copied or moved</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationRelativeUrl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The URL of the destination folder where a file is copied or moved</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestMailboxId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Set only if the CrossMailboxOperations parameter is True</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestMailboxOwnerMasterAccountSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Set only if the CrossMailboxOperations parameter is True</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestMailboxOwnerSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Set only if the CrossMailboxOperations parameter is True</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestMailboxOwnerUPN</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Set only if the CrossMailboxOperations parameter is True</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceInformation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user device information.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EffectiveOrganization</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the tenant that the elevation/cmdlet was targeted at</td>
+</tr>
+<tr>
+  <td style="text-align:left">ElevationApprovedTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The timestamp for when the elevation was approved</td>
+</tr>
+<tr>
+  <td style="text-align:left">ElevationApprover</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of a Microsoft manager</td>
+</tr>
+<tr>
+  <td style="text-align:left">ElevationDuration</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The duration for which the elevation was active (in Hours)</td>
+</tr>
+<tr>
+  <td style="text-align:left">ElevationRequestId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the elevation request</td>
+</tr>
+<tr>
+  <td style="text-align:left">ElevationRole</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The role the elevation was requested for</td>
+</tr>
+<tr>
+  <td style="text-align:left">ElevationTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The start time of the elevation</td>
+</tr>
+<tr>
+  <td style="text-align:left">Event_Data</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Optional payload for custom events</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventSource</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies that an event occurred in SharePoint. Possible values are SharePoint or ObjectModel</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExtendedProperties</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The extended properties of the Azure AD event</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExternalAccess</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether the cmdlet was run by a user in your organization</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExtraProperties</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">A list of extra properties</td>
+</tr>
+<tr>
+  <td style="text-align:left">Folder</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The folder where a group of items is located</td>
+</tr>
+<tr>
+  <td style="text-align:left">Folders</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about the source folders involved in an operation</td>
+</tr>
+<tr>
+  <td style="text-align:left">GenericInfo</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Used for comments and other generic information</td>
+</tr>
+<tr>
+  <td style="text-align:left">InternalLogonType</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Reserved for internal use</td>
+</tr>
+<tr>
+  <td style="text-align:left">InterSystemsId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The GUID that track the actions across components within the Office 365 service</td>
+</tr>
+<tr>
+  <td style="text-align:left">IntraSystemId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The GUID that's generated by Azure Active Directory to track the action</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsJoinedFromLobby</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the user join from the lobby.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsManagedDevice</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates if operation was created by a device managed by the organization</td>
+</tr>
+<tr>
+  <td style="text-align:left">Item</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Represents the item upon which the operation was performed</td>
+</tr>
+<tr>
+  <td style="text-align:left">ItemName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The string in the Subject field of the email message</td>
+</tr>
+<tr>
+  <td style="text-align:left">ItemType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of object that was accessed or modified. See the ItemType table for details on the types of objects</td>
+</tr>
+<tr>
+  <td style="text-align:left">JoinTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time the user joined the meeting.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LeaveTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time the user left the meeting.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ListItemUniqueId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Guid of uniquely an identifiable item of list. This information is present only if it is applicable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LoginStatus</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">This property is from OrgIdLogon.LoginStatus directly. The mapping of various interesting logon failures could be done by alerting algorithms</td>
+</tr>
+<tr>
+  <td style="text-align:left">Logon_Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates the type of user who accessed the mailbox and performed the operation that was logged</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogonUserDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user-friendly name of the user who performed the operation</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogonUserSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The SID of the user who performed the operation</td>
+</tr>
+<tr>
+  <td style="text-align:left">MachineDomainInfo</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about device sync operations</td>
+</tr>
+<tr>
+  <td style="text-align:left">MachineId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about device sync operations</td>
+</tr>
+<tr>
+  <td style="text-align:left">MailboxGuid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Exchange GUID of the mailbox that was accessed</td>
+</tr>
+<tr>
+  <td style="text-align:left">MailboxOwnerMasterAccountSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Mailbox owner account's master account SID</td>
+</tr>
+<tr>
+  <td style="text-align:left">MailboxOwnerSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The SID of the mailbox owner</td>
+</tr>
+<tr>
+  <td style="text-align:left">MailboxOwnerUPN</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email address of the person who owns the mailbox that was accessed</td>
+</tr>
+<tr>
+  <td style="text-align:left">MeetingDetailId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The meeting detail ID.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Members</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">A list of users within a Team</td>
+</tr>
+<tr>
+  <td style="text-align:left">MessageId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">An identifier for a chat or channel message</td>
+</tr>
+<tr>
+  <td style="text-align:left">ModifiedObjectResolvedName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">This is the user friendly name of the object that was modified by the cmdlet</td>
+</tr>
+<tr>
+  <td style="text-align:left">ModifiedProperties</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The property is included for admin events, such as adding a user as a member of a site or a site collection admin group</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Only present for settings events. New value of the setting</td>
+</tr>
+<tr>
+  <td style="text-align:left">OfficeId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier of an audit record</td>
+</tr>
+<tr>
+  <td style="text-align:left">OfficeObjectId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">For SharePoint and OneDrive for Business activity</td>
+</tr>
+<tr>
+  <td style="text-align:left">OfficeTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The office tenant id</td>
+</tr>
+<tr>
+  <td style="text-align:left">OfficeWorkload</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Office 365 service where the activity occurred</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Only present for settings events. Old value of the setting</td>
+</tr>
+<tr>
+  <td style="text-align:left">Operation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the operation that the user is performing</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationProperties</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional operation properties</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationScope</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The scope the operation was performed on</td>
+</tr>
+<tr>
+  <td style="text-align:left">OrganizationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The GUID for your organization's Office 365 tenant. This value will always be the same for your organization</td>
+</tr>
+<tr>
+  <td style="text-align:left">OrganizationName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the tenant</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginatingServer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the server from which the cmdlet was executed</td>
+</tr>
+<tr>
+  <td style="text-align:left">Parameters</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name and value for all parameters that were used with the cmdlet that is identified in the Operations property</td>
+</tr>
+<tr>
+  <td style="text-align:left">RecordType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of operation indicated by the record. See the AuditLogRecordType table for details on the types of audit log records</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultReasonType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Reason for the result reported in ResultType</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates whether the action (specified in the Operation property) was successful or not</td>
+</tr>
+<tr>
+  <td style="text-align:left">SendAsUserMailboxGuid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Exchange GUID of the mailbox that was accessed to send email as</td>
+</tr>
+<tr>
+  <td style="text-align:left">SendAsUserSmtp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SMTP address of the user who is being impersonated</td>
+</tr>
+<tr>
+  <td style="text-align:left">SendonBehalfOfUserMailboxGuid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Exchange GUID of the mailbox that was accessed to send mail on behalf of</td>
+</tr>
+<tr>
+  <td style="text-align:left">SendOnBehalfOfUserSmtp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SMTP address of the user on whose behalf the email is sent</td>
+</tr>
+<tr>
+  <td style="text-align:left">SensitivityLabelId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The current sensitivity label ID of the file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SharingType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of sharing permissions that were assigned to the user that the resource was shared with. This user is identified by the UserSharedWith parameter</td>
+</tr>
+<tr>
+  <td style="text-align:left">Site_</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The GUID of the site where the file or folder accessed by the user is located</td>
+</tr>
+<tr>
+  <td style="text-align:left">Site_Url</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The URL of the site where the file or folder accessed by the user is located</td>
+</tr>
+<tr>
+  <td style="text-align:left">Source_Name</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The entity that triggered the audited operation. Possible values are SharePoint or ObjectModel</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceFileExtension</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The file extension of the file that was accessed by the user</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceFileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the file or folder accessed by the user</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceRecordId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier of an audit record</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceRelativeUrl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The URL of the folder that contains the file accessed by the user</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">SRPolicyId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Policy ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">SRPolicyName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Policy name</td>
+</tr>
+<tr>
+  <td style="text-align:left">SRRuleMatchDetails</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Rule details</td>
+</tr>
+<tr>
+  <td style="text-align:left">Start_Time</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The date and time at which the cmdlet was executed</td>
+</tr>
+<tr>
+  <td style="text-align:left">SupportTicketId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The customer support ticket ID for the action in 'act-on-behalf-of' situations</td>
+</tr>
+<tr>
+  <td style="text-align:left">TabType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of tab that generated this event</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetContextId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The GUID of the organization that the targeted user belongs to</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetUserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Target user id</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetUserOrGroupName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Stores the UPN or name of the target user or group that a resource was shared with</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetUserOrGroupType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies whether the target user or group is a Member, Guest, Group, or Partner</td>
+</tr>
+<tr>
+  <td style="text-align:left">TeamGuid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the team being audited</td>
+</tr>
+<tr>
+  <td style="text-align:left">TeamName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the team being audited</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The date and time in Coordinated Universal Time (UTC) when the user performed the activity</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UniqueSharingId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique sharing ID associated with the sharing operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserAgent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user agent</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The domain of the user</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The UPN (User Principal Name) of the user who performed the action (specified in the Operation property) that resulted in the record being logged</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">An alternative ID for the user identified in the UserId property</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserSharedWith</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user that a resource was shared with</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of user that performed the operation. See the UserType table for details on the types of users</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity">OfficeActivity Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="content-items-using-this-table">Content Items Using This Table (4)</h2>
+<h3 id="analytic-rules">Analytic Rules (4)</h3>
+<p><strong>GitHub Only:</strong></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Analytic Rule</th>
+  <th style="text-align:left">Selection Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-activity-from-known-suspicious-user-8a653912-657e-409e-a911-19e1d110baa1-81017a65.html">Activity from known suspicious user</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-malicious-mailbox-rules-bec-c2730362-f8e7-4369-85db-8ac7af65ee01-d12710ec.html">Malicious Mailbox Rules (BEC)</a></td>
+  <td style="text-align:left"><code>OfficeWorkload == &quot;Exchange&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-multiple-password-reset-by-user-562d91da-1cef-4cb6-9fdb-eacc1963ad9c-e29265f8.html">Multiple Password Reset by user</a></td>
+  <td style="text-align:left"><code>OfficeWorkload == &quot;AzureActiveDirectory&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-sharepointfileoperation-via-devices-with-previously-unseen-user-agents-f8c12791-4bf3-4134-8365-91abec544122-4e4b4a2c.html">SharePointFileOperation via devices with previously unseen user agents</a></td>
+  <td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="selection-criteria-summary">Selection Criteria Summary (2 criteria, 2 total references)</h2>
+<p>References by type: 0 connectors, 2 content items, 0 ASIM parsers, 0 other parsers.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Selection Criteria</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>OfficeWorkload == &quot;Exchange&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>OfficeWorkload == &quot;AzureActiveDirectory&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Total</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>2</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="officeworkload">OfficeWorkload</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>Exchange</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>AzureActiveDirectory</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

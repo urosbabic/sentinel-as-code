@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AADServicePrincipalSignInLogs &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="aadserviceprincipalsigninlogs">AADServicePrincipalSignInLogs</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for AADServicePrincipalSignInLogs table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Entra</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#content-items-using-this-table">Content Items</a></li>
+</ul>
+<h2 id="schema">Schema (46 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">AADTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID of the AAD tenant.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Agent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of agentic sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique GUID representing the app ID in the Azure Active Directory</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppOwnerTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The tenant identifier of the owenr of the application in Azure Active Directory</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationContextClassReferences</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The authentication contexts of the sign-in</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationProcessingDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Provides the details associated with authentication processor</td>
+</tr>
+<tr>
+  <td style="text-align:left">AutonomousSystemNumber</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Autonomous System Number for the network.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Category</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Category of the sign-in event</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientCredentialType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of client credential used. Examples include client assertion, client secret, etc.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConditionalAccessAudiences</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of the conditional access audiences being applied for the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConditionalAccessPolicies</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of the conditional access policies being applied for the sign-in</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConditionalAccessStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Status of all the conditionalAccess policies related to the sign-in</td>
+</tr>
+<tr>
+  <td style="text-align:left">CorrelationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID to provide sign-in trail</td>
+</tr>
+<tr>
+  <td style="text-align:left">CreatedDateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Datetime of the sign-in activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DurationMs</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The duration of the operation in milliseconds</td>
+</tr>
+<tr>
+  <td style="text-align:left">FederatedCredentialId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Th identifier of an application's federated identity credential if a federated identity credential was used to sign in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Id</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique ID representing the sign-in activity</td>
+</tr>
+<tr>
+  <td style="text-align:left">Identity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The identity from the token that was presented when you made the request. It can be a user account, system account, or service principal</td>
+</tr>
+<tr>
+  <td style="text-align:left">IPAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address of the client used to sign in</td>
+</tr>
+<tr>
+  <td style="text-align:left">Level</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The severity level of the event</td>
+</tr>
+<tr>
+  <td style="text-align:left">Location</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The region of the resource emitting the event</td>
+</tr>
+<tr>
+  <td style="text-align:left">LocationDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of the sign-in location</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkLocationDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Provides the details associated with Authentication processor.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">For sign-ins, this value is always Sign-in activity</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The REST API version that's requested by the client</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the resource that the service principal signed into</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceGroup</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Resource group for the logs</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceIdentity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID of the resource that the service principal signed into</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceOwnerTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The tenant identifier of the owner of the resource referenced in the sign in</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceServicePrincipalId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Service Principal Id of the resource</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Provides the error description for the sign-in operation</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultSignature</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Contains the error code, if any, for the sign-in operation</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The result of the sign-in operation can be Success or Failure</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServicePrincipalCredentialKeyId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Key id of the service principal that initiated the sign-in</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServicePrincipalCredentialThumbprint</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Thumbprint of the service principal that initiated the sign-in</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServicePrincipalId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID of the service principal who initiated the sign-in</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServicePrincipalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Service Principal Name of the service principal who initiated the sign-in</td>
+</tr>
+<tr>
+  <td style="text-align:left">SessionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Id of the session that was generated during the signIn.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The date and time of the event in UTC</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UniqueTokenIdentifier</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique token identifier for the request</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserAgent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User Agent for the sign-in</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs">AADServicePrincipalSignInLogs Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="content-items-using-this-table">Content Items Using This Table (1)</h2>
+<h3 id="analytic-rules">Analytic Rules (1)</h3>
+<p><strong>GitHub Only:</strong> <code>ResultType != &quot;0&quot;</code></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Analytic Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-azure-ad-service-principal-has-failed-authentication-d45ad7f1-5db6-4a65-89b4-7141f0b45619-9c543f43.html">Azure AD Service Principal has failed authentication</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="selection-criteria-summary">Selection Criteria Summary (1 criteria, 1 total references)</h2>
+<p>References by type: 0 connectors, 1 content items, 0 ASIM parsers, 0 other parsers.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Selection Criteria</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>ResultType != &quot;0&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Total</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>1</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="resulttype">ResultType</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>!= 0</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

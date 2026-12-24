@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IdentityAccountInfo &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="identityaccountinfo">IdentityAccountInfo</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Account information from various sources, including Microsoft Entra ID. This table also includes information and link to the identity that owns the account.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Security, XDR</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/identityaccountinfo">View Documentation</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Defender XDR Advanced Hunting Schema</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-identityaccountinfo-table">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (52 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/identityaccountinfo">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Internal identifier for the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The status of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountUpn</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User principal name (UPN) of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalFields</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional information about the entity or event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Address</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Address of the account user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AssignedRoles</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Role identifiers assigned to the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationMethod</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Authentication method used to allow the account user to sign in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationSourceAccountId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier of the federating account, if authentication method is Federated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">City</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">City where the account user is located.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Country</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Country or region where the account user is located.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CreatedDateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the user account was created.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CriticalityLevel</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The criticality score of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DefenderRiskLevel</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The risk level of the account as calculated by Microsoft Defender.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DefenderRiskUpdateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time Microsoft Defender last updated the risk level of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeletedDateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the user account was deleted.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Department</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the department that the account user belongs to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the account user displayed in the address book.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EligibleRoles</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Identifiers for roles the account is eligible to use.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SMTP address of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmployeeId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Employee identifier assigned to the user by the organization.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EnrolledMfas</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Configured multifactor authentication methods and status.</td>
+</tr>
+<tr>
+  <td style="text-align:left">GivenName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Given name or first name of the account user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">GroupMembership</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Group identifiers assigned to the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IdentityId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier for the identity that the account is linked to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IdentityLinkBy</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The entity that linked the account to the identity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IdentityLinkReason</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Reason for linking the account and identity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IdentityLinkTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time the account was linked to the identity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IdentityLinkType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of linkage between the account and identity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IdentityType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of identity - possible values: User, ServiceAccount</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsPrimary</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates if this account is considered as primary account for the linked identity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">JobTitle</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Job title of the account user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LastPasswordChangeTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time the account password was last changed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Manager</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The listed manager of the account user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Phone</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The listed phone number of the account user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReportId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Sid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Security identifier (SID) of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceProvider</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Source application or service of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceProviderAccountId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier for the account in the source provider.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceProviderInstanceDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Display name of the source application or service of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceProviderInstanceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier of the source application or service of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceProviderRiskLevel</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Risk level of the account as it appears in the source provider.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceProviderRiskLevelDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Additional details about the risk level of the account as it appears in the source provider.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">Surname</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Surname, family name, or last name of the account user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Tags</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Tags assigned to the account by Defender for Identity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantMembershipType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User type.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time (UTC) when the record was generated</td>
+</tr>
+<tr>
+  <td style="text-align:left">Timestamp</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time that the line was written to the database.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/identityaccountinfo">IdentityAccountInfo Schema Reference (Azure Monitor)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-identityaccountinfo-table">IdentityAccountInfo Schema Reference (Defender XDR)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

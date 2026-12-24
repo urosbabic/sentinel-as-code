@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGCAccessLogs &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="agcaccesslogs">AGCAccessLogs</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for AGCAccessLogs table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Azure Resources, Network</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/agcaccesslogs">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (33 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/agcaccesslogs">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">BackendHost</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Address of backend target with appended port. For example <ip>:<port></td>
+</tr>
+<tr>
+  <td style="text-align:left">BackendIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address of backend target Application Gateway for Containers proxies the request to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">BackendPort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Port number of the backend target.</td>
+</tr>
+<tr>
+  <td style="text-align:left">BackendResponseLatency</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">Time in milliseconds to receive first byte from Application Gateway for Containers to the backend target.</td>
+</tr>
+<tr>
+  <td style="text-align:left">BackendTimeTaken</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Time in milliseconds for the response to be transmitted from the backend target to Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address of the client initiating the request to the frontend of Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FrontendName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the Application Gateway for Containers frontend that received the request from the client.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FrontendPort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Port number the request was listened on by Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HostName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Host header value received from the client by Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HttpMethod</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">HTTP Method of the request received from the client by Application Gateway for Containers as per RFC 7231.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HttpStatusCode</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">HTTP Status code returned from Application Gateway for Containers to the client.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HttpVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">HTTP version of the request received from the client by Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Referrer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Referrer header of the request received from the client by Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Region</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The region where Application Gateway for Containers association is deployed</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestBodyBytes</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Size in bytes of the body payload of the request received from the client by Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestHeaderBytes</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Size in bytes of the headers of the request received from the client by Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestUri</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">URI of the request received from the client by Application Gateway for Containers (everything after <protocol>://<host> of the URL).</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseBodyBytes</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Size in bytes of the body payload of the response returned to the client by Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseHeaderBytes</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Size in bytes of the headers of the response returned to the client by Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Time (UTC) when the log was created.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeTaken</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">Time in milliseconds of the client request received by Application Gateway for Containers and the last byte returned to the client from Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TlsCipher</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">TLS cipher suite negotiated between the client and Application Gateway for Containers frontend.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TlsProtocol</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">TLS version negotiated between the client and Application Gateway for Containers frontend.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TrackingId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Generated guid by Application Gateway for Containers to help with tracking and debugging. This value correlates to the x-request-id header returned to the client from Application Gateway for Containers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserAgent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User-Agent header of the request received from the client by Application Gateway for Containers.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/agcaccesslogs">AGCAccessLogs Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.servicenetworking/trafficcontrollers</code></li>
+</ul>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

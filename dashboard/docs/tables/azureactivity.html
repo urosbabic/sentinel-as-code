@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AzureActivity &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="azureactivity">AzureActivity</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for AzureActivity table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Audit, Azure Resources, Security</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#content-items-using-this-table">Content Items</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (37 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActivityStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ActivityStatusValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Status of the operation in display-friendly format. Common values include Started, In Progress, Succeeded, Failed, Active, Resolved.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActivitySubstatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ActivitySubstatusValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Substatus of the operation in display-friendly format. E.g. OK (HTTP Status Code: 200).</td>
+</tr>
+<tr>
+  <td style="text-align:left">Authorization</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Blob of RBAC properties of the event. Usually includes the &quot;action&quot;, &quot;role&quot; and &quot;scope&quot; properties. Stored as string. The use of Authorization_d should be preferred going forward.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Authorization_d</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Blob of RBAC properties of the event. Usually includes the &quot;action&quot;, &quot;role&quot; and &quot;scope&quot; properties. Stored as dynamic column.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Caller</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">GUID of the caller.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CallerIpAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address of the user who has performed the operation UPN claim or SPN claim based on availability.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Category</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">CategoryValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Category of the activity log e.g. Administrative, Policy, Security.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Claims</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The JWT token used by Active Directory to authenticate the user or application to perform this operation in Resource Manager. The use of claims_d should be preferred going forward.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Claims_d</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">The JWT token used by Active Directory to authenticate the user or application to perform this operation in Resource Manager.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CorrelationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Usually a GUID in the string format. Events that share a correlationId belong to the same uber action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventDataId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier of an event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventSubmissionTimestamp</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Timestamp when the event became available for querying.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Hierarchy</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Management group hierarchy of the management group or subscription that event belongs to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HTTPRequest</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Blob describing the Http Request. Usually includes the &quot;clientRequestId&quot;, &quot;clientIpAddress&quot; and &quot;method&quot; (HTTP method. For example, PUT).</td>
+</tr>
+<tr>
+  <td style="text-align:left">Level</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Level of the event. One of the following values: Critical, Error, Warning, Informational and Verbose.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">GUID of the operation</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationNameValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier of the operation e.g. Microsoft.Storage/storageAccounts/listAccountSas/action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Properties</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Set of <Key Value> pairs (i.e. Dictionary) describing the details of the event. Stored as string. Usage of Properties_d is recommended instead.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Properties_d</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Set of <Key Value> pairs (i.e. Dictionary) describing the details of the event. Stored as dynamic column.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Resource</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceGroup</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Resource group name of the impacted resource.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceProvider</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceProviderValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Id of the resource provider for the impacted resource - e.g. Microsoft.Storage.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Subscription ID of the impacted resource.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Timestamp when the event was generated by the Azure service processing the request corresponding the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity">AzureActivity Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="content-items-using-this-table">Content Items Using This Table (12)</h2>
+<h3 id="analytic-rules">Analytic Rules (11)</h3>
+<p><strong>GitHub Only:</strong></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Analytic Rule</th>
+  <th style="text-align:left">Selection Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-a-new-lighthouse-service-provider-was-added-123778f9-1be4-4bb8-adcc-c47b9a0d8184-a522f832.html">A new Lighthouse service provider was added</a></td>
+  <td style="text-align:left"><code>OperationNameValue == &quot;Microsoft.ManagedServices/registrationAssignments/Write&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-azure-vm-run-command-or-custom-script-execution-detected-303e7728-b654-467c-a509-00211879716c-7d49d6bf.html">Azure VM Run Command or Custom Script execution detected</a></td>
+  <td style="text-align:left"><code>CategoryValue == &quot;Administrative&quot;</code><br><code>OperationNameValue == &quot;Microsoft.Compute/virtualMachines/runCommand/action&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-new-dcr-created-978adfdd-c5e6-4f27-87b2-259e23d8447c-07bf25ad.html">New DCR Created</a></td>
+  <td style="text-align:left"><code>ActivitySubstatusValue has &quot;OK&quot;</code><br><code>OperationNameValue has &quot;DATACOLLECTIONRULES/WRITE&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-new-dcr-created-7090645f-c96d-4edc-98bd-0dd1d0cbfa6a-8bd8361c.html">New DCR Created</a></td>
+  <td style="text-align:left"><code>ActivitySubstatusValue has &quot;OK&quot;</code><br><code>OperationNameValue has &quot;DATACOLLECTIONRULES/WRITE&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-new-data-connector-deployed-67768422-8df1-4b2e-a22a-ebecd28bafd1-c4d760b3.html">New Data Connector Deployed</a></td>
+  <td style="text-align:left"><code>ActivityStatusValue has &quot;Start&quot;</code><br><code>OperationNameValue has &quot;DATACONNECTORS/WRITE&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-new-data-connector-deployed-858903d9-0a3f-4ea1-b2b9-03ae139ad484-58b100ba.html">New Data Connector Deployed</a></td>
+  <td style="text-align:left"><code>ActivityStatusValue has &quot;Start&quot;</code><br><code>OperationNameValue has &quot;DATACONNECTORS/WRITE&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-new-source-added-to-dcr-f91b60e3-2e1e-4d73-beec-30a0b774c281-171cbb7e.html">New Source added to DCR</a></td>
+  <td style="text-align:left"><code>ActivitySubstatusValue has &quot;OK&quot;</code><br><code>OperationNameValue has &quot;DATACOLLECTIONRULEASSOCIATIONS/WRITE&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-new-source-added-to-dcr-9d1c9b03-f953-42f3-8308-a95179392df5-620d8497.html">New Source added to DCR</a></td>
+  <td style="text-align:left"><code>ActivitySubstatusValue has &quot;OK&quot;</code><br><code>OperationNameValue has &quot;DATACOLLECTIONRULEASSOCIATIONS/WRITE&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-new-data-received-from-new-data-connector-bd075525-0f70-431e-b643-0bfe5e6e24aa-218257c7.html">New data received from new data connector</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-new-data-received-from-new-data-connector-eaa69013-ec9b-41c5-a7cd-b9cdfa7bf7e8-c1525a3c.html">New data received from new data connector</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-testing-potential-tor-exit-node-detected-6abe19d7-09c0-4039-807a-86d789da5c9c-feabda2a.html">Testing - Potential TOR Exit Node Detected</a></td>
+  <td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<h3 id="workbooks">Workbooks (1)</h3>
+<p><strong>GitHub Only:</strong> <code>ActivityStatusValue has &quot;Start&quot;</code><br><code>ActivitySubstatusValue has &quot;OK&quot;</code><br><code>OperationNameValue has &quot;DATACOLLECTIONRULEASSOCIATIONS/WRITE&quot;</code><br><code>OperationNameValue has &quot;DATACOLLECTIONRULES/WRITE&quot;</code><br><code>OperationNameValue has &quot;DATACONNECTORS/WRITE&quot;</code></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Workbook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-microsoftsentinelmonitoring-83e5055e.html">MicrosoftSentinelMonitoring</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.aad/domainservices</code></li>
+<li><code>microsoft.azureadgraph/tenants</code></li>
+<li><code>microsoft.containerservice/managedclusters</code></li>
+<li><code>microsoft.apimanagement/service</code></li>
+<li><code>microsoft.appconfiguration/configurationstores</code></li>
+<li><code>microsoft.network/applicationgateways</code></li>
+<li><code>microsoft.servicenetworking/trafficcontrollers</code></li>
+<li><code>microsoft.web/sites</code></li>
+<li><code>microsoft.kubernetes/connectedclusters</code></li>
+<li><code>microsoft.toolchainorchestrator/diagnostics</code></li>
+<li><code>microsoft.attestation/attestationproviders</code></li>
+<li><code>microsoft.cache/redis</code></li>
+<li><code>microsoft.cdn/profiles</code></li>
+<li><code>microsoft.hardwaresecuritymodules/cloudhsmclusters</code></li>
+<li><code>microsoft.communication/communicationservices</code></li>
+<li><code>microsoft.documentdb/databaseaccounts</code></li>
+<li><code>microsoft.datacollaboration/workspaces</code></li>
+<li><code>microsoft.digitaltwins/digitaltwinsinstances</code></li>
+<li><code>microsoft.network/dnsresolverpolicies</code></li>
+<li><code>microsoft.eventgrid/namespaces</code></li>
+<li><code>microsoft.eventgrid/topics</code></li>
+<li><code>microsoft.eventhub/namespaces</code></li>
+<li><code>microsoft.network/azurefirewalls</code></li>
+<li><code>microsoft.dashboard/grafana</code></li>
+<li><code>microsoft.keyvault/vaults</code></li>
+<li><code>microsoft.loadtestservice/loadtests</code></li>
+<li><code>microsoft.managednetworkfabric/networkdevices</code></li>
+<li><code>microsoft.documentdb/cassandraclusters</code></li>
+<li><code>microsoft.documentdb/mongoclusters</code></li>
+<li><code>microsoft.dashboard/dashboard</code></li>
+<li><code>microsoft.networkcloud/baremetalmachines</code></li>
+<li><code>microsoft.networkcloud/clustermanagers</code></li>
+<li><code>microsoft.networkcloud/clusters</code></li>
+<li><code>microsoft.networkcloud/storageappliances</code></li>
+<li><code>microsoft.network/loadbalancers</code></li>
+<li><code>microsoft.purview/accounts</code></li>
+<li><code>microsoft.quantum/provideraccounts</code></li>
+<li><code>microsoft.quantum/workspaces</code></li>
+<li><code>microsoft.recoveryservices/vaults</code></li>
+<li><code>microsoft.relay/namespaces</code></li>
+<li><code>microsoft.servicebus/namespaces</code></li>
+<li><code>microsoft.sql/servers</code></li>
+<li><code>microsoft.networkfunction/azuretrafficcollectors</code></li>
+<li><code>microsoft.network/networkmanagers</code></li>
+<li><code>microsoft.botservice/botservices</code></li>
+<li><code>microsoft.chaos/experiments</code></li>
+<li><code>microsoft.cognitiveservices/accounts</code></li>
+<li><code>microsoft.connectedcache/cachenodes</code></li>
+<li><code>microsoft.connectedvehicle/platformaccounts</code></li>
+<li><code>microsoft.network/networkwatchers/connectionmonitors</code></li>
+<li><code>microsoft.app/managedenvironments</code></li>
+<li><code>microsoft.d365customerinsights/instances</code></li>
+<li><code>microsoft.databricks/workspaces</code></li>
+<li><code>microsoft.dbformysql/flexibleservers</code></li>
+<li><code>microsoft.dbforpostgresql/flexibleservers</code></li>
+<li><code>microsoft.devcenter/devcenters</code></li>
+<li><code>microsoft.devopsinfrastructure/pools</code></li>
+<li><code>microsoft.discovery/bookshelves</code></li>
+<li><code>microsoft.discovery/supercomputers</code></li>
+<li><code>microsoft.discovery/workspaces</code></li>
+<li><code>microsoft.durabletask/schedulers</code></li>
+<li><code>microsoft.experimentation/experimentworkspaces</code></li>
+<li><code>microsoft.hdinsight/clusters</code></li>
+<li><code>microsoft.compute/virtualmachines</code></li>
+<li><code>microsoft.logic/integrationaccounts</code></li>
+<li><code>microsoft.machinelearningservices/workspaces</code></li>
+<li><code>microsoft.machinelearningservices/registries</code></li>
+<li><code>microsoft.media/mediaservices</code></li>
+<li><code>microsoft.azureplaywrightservice/accounts</code></li>
+<li><code>microsoft.graph/tenants</code></li>
+<li><code>microsoft.networkanalytics/dataproducts</code></li>
+<li><code>microsoft.network/networkvirtualappliances</code></li>
+<li><code>microsoft.onlineexperimentation/workspaces</code></li>
+<li><code>microsoft.storage/storageaccounts</code></li>
+<li><code>microsoft.storagecache/amlfilesytems</code></li>
+<li><code>microsoft.storagemover/storagemovers</code></li>
+<li><code>microsoft.synapse/workspaces</code></li>
+<li><code>microsoft.edge/diagnostics</code></li>
+<li><code>microsoft.desktopvirtualization/hostpools</code></li>
+<li><code>microsoft.zerotrustsegmentation/segmentationmanagers</code></li>
+<li><code>default</code></li>
+<li><code>subscription</code></li>
+<li><code>resourcegroup</code></li>
+<li><code>microsoft.signalrservice/webpubsub</code></li>
+<li><code>microsoft.insights/components</code></li>
+<li><code>microsoft.desktopvirtualization/applicationgroups</code></li>
+<li><code>microsoft.desktopvirtualization/workspaces</code></li>
+<li><code>microsoft.timeseriesinsights/environments</code></li>
+<li><code>microsoft.workloadmonitor/monitors</code></li>
+<li><code>microsoft.analysisservices/servers</code></li>
+<li><code>microsoft.batch/batchaccounts</code></li>
+<li><code>microsoft.appplatform/spring</code></li>
+<li><code>microsoft.signalrservice/signalr</code></li>
+<li><code>microsoft.containerregistry/registries</code></li>
+<li><code>microsoft.kusto/clusters</code></li>
+<li><code>microsoft.blockchain/blockchainmembers</code></li>
+<li><code>microsoft.eventgrid/domains</code></li>
+<li><code>microsoft.eventgrid/partnernamespaces</code></li>
+<li><code>microsoft.eventgrid/partnertopics</code></li>
+<li><code>microsoft.eventgrid/systemtopics</code></li>
+<li><code>microsoft.conenctedvmwarevsphere/virtualmachines</code></li>
+<li><code>microsoft.azurestackhci/virtualmachines</code></li>
+<li><code>microsoft.scvmm/virtualmachines</code></li>
+<li><code>microsoft.compute/virtualmachinescalesets</code></li>
+<li><code>microsoft.hybridcontainerservice/provisionedclusters</code></li>
+<li><code>microsoft.insights/autoscalesettings</code></li>
+<li><code>microsoft.devices/iothubs</code></li>
+<li><code>microsoft.servicefabric/clusters</code></li>
+<li><code>microsoft.logic/workflows</code></li>
+<li><code>microsoft.automation/automationaccounts</code></li>
+<li><code>microsoft.datafactory/factories</code></li>
+<li><code>microsoft.datalakestore/accounts</code></li>
+<li><code>microsoft.datalakeanalytics/accounts</code></li>
+<li><code>microsoft.powerbidedicated/capacities</code></li>
+<li><code>microsoft.datashare/accounts</code></li>
+<li><code>microsoft.sql/managedinstances</code></li>
+<li><code>microsoft.sql/servers/databases</code></li>
+<li><code>microsoft.dbformysql/servers</code></li>
+<li><code>microsoft.dbforpostgresql/servers</code></li>
+<li><code>microsoft.dbforpostgresql/serversv2</code></li>
+<li><code>microsoft.dbformariadb/servers</code></li>
+<li><code>microsoft.devices/provisioningservices</code></li>
+<li><code>microsoft.network/expressroutecircuits</code></li>
+<li><code>microsoft.network/frontdoors</code></li>
+<li><code>microsoft.network/networkinterfaces</code></li>
+<li><code>microsoft.network/networksecuritygroups</code></li>
+<li><code>microsoft.network/publicipaddresses</code></li>
+<li><code>microsoft.network/trafficmanagerprofiles</code></li>
+<li><code>microsoft.network/virtualnetworkgateways</code></li>
+<li><code>microsoft.network/vpngateways</code></li>
+<li><code>microsoft.network/virtualnetworks</code></li>
+<li><code>microsoft.search/searchservices</code></li>
+<li><code>microsoft.streamanalytics/streamingjobs</code></li>
+<li><code>microsoft.network/bastionhosts</code></li>
+<li><code>microsoft.healthcareapis/services</code></li>
+</ul>
+<h2 id="selection-criteria-summary">Selection Criteria Summary (6 criteria, 9 total references)</h2>
+<p>References by type: 0 connectors, 9 content items, 0 ASIM parsers, 0 other parsers.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Selection Criteria</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>ActivityStatusValue has &quot;Start&quot;</code><br><code>OperationNameValue has &quot;DATACONNECTORS/WRITE&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">2</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>2</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>ActivitySubstatusValue has &quot;OK&quot;</code><br><code>OperationNameValue has &quot;DATACOLLECTIONRULES/WRITE&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">2</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>2</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>ActivitySubstatusValue has &quot;OK&quot;</code><br><code>OperationNameValue has &quot;DATACOLLECTIONRULEASSOCIATIONS/WRITE&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">2</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>2</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>CategoryValue == &quot;Administrative&quot;</code><br><code>OperationNameValue == &quot;Microsoft.Compute/virtualMachines/runCommand/action&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>OperationNameValue == &quot;Microsoft.ManagedServices/registrationAssignments/Write&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>ActivityStatusValue has &quot;Start&quot;</code><br><code>ActivitySubstatusValue has &quot;OK&quot;</code><br><code>OperationNameValue has &quot;DATACOLLECTIONRULEASSOCIATIONS/WRITE&quot;</code><br><code>OperationNameValue has &quot;DATACOLLECTIONRULES/WRITE&quot;</code><br><code>OperationNameValue has &quot;DATACONNECTORS/WRITE&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Total</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>9</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>9</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="activitystatusvalue">ActivityStatusValue</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>has Start</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">3</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="activitysubstatusvalue">ActivitySubstatusValue</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>has OK</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">5</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>5</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="categoryvalue">CategoryValue</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>Administrative</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="operationnamevalue">OperationNameValue</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>has DATACONNECTORS/WRITE</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">3</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>3</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>has DATACOLLECTIONRULES/WRITE</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">3</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>3</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>has DATACOLLECTIONRULEASSOCIATIONS/WRITE</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">3</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>3</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>Microsoft.Compute/virtualMachines/runCommand/action</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>Microsoft.ManagedServices/registrationAssignments/Write</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

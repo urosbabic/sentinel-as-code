@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PurviewDataSensitivityLogs &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="purviewdatasensitivitylogs">PurviewDataSensitivityLogs</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for PurviewDataSensitivityLogs table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Azure Resources, Security</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/purviewdatasensitivitylogs">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (33 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/purviewdatasensitivitylogs">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActivityType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of data sensitivity event: classification, labeling.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AssetCreationTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Time (UTC) at which the asset was created.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AssetLastScanTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Time (UTC) at which the asset was last scanned.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AssetModifiedTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Time (UTC) at which the asset was last modified.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AssetName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the asset scanned.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AssetPath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Path of the asset scanned in a source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AssetType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of asset that was scanned: file, column, table, generic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Classification</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Names of the classifications found.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClassificationDetails</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">List of classification details: ID, name, count, uniquecount, confidence.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClassificationTrigger</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The trigger for the classification event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileExtension</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">File extension of the asset scanned. Only populated when asset type is a file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileSize</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">File size of the asset scanned in bytes. Only populated when asset type is a file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PurviewAccountName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the Purview account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PurviewRegion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Region of the Purview account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PurviewTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Tenant ID associated with the Purview account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SensitivityLabel</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Names for the labels found.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SensitivityLabelDetails</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">List of label details: ID, name, order.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SensitivityLabelTrigger</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The trigger for the sensitivity label event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceCollectionName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the data source collection name in Purview.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the data source scanned as registered in Purview.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourcePath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Resource Path of the data source. Ex: ARM path for Azure resources and ARN for AWS resources.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceRegion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The location of the data source that was scanned.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceScanId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The associated Purview scan ID for the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Subscription ID associated with the data source. Account ID for AWS resources.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of data source scanned: azuredatalakegen1, azureblob, azuredataexplorer, amazons3 etc.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Time (UTC) when the log was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/purviewdatasensitivitylogs">PurviewDataSensitivityLogs Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.securityinsights/purview</code></li>
+<li><code>microsoft.purview/accounts</code></li>
+</ul>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

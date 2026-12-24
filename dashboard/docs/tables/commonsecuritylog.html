@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CommonSecurityLog &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="commonsecuritylog">CommonSecurityLog</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for CommonSecurityLog table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Syslog/CEF</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/commonsecuritylog">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#additional-information">Additional Information</a></li>
+<li><a href="#content-items-using-this-table">Content Items</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (163 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/commonsecuritylog">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">Activity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A string that represents a human-readable and understandable description of the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalExtensions</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A placeholder for additional fields. Fields are logged as key-value pairs.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ApplicationProtocol</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The protocol used in the application, such as HTTP, HTTPS, SSHv2, Telnet, POP, IMPA, IMAPS, and so on.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CollectorHostName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The hostname of the collector machine running the agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CommunicationDirection</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Any information about the direction the observed communication has taken. Valid values: 0 = Inbound, 1 = Outbound.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Computer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Host, from Syslog.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationDnsDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The DNS part of the fully-qualified domain name (FQDN).</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationHostName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The destination that the event refers to in an IP network. The format should be an FQDN associated with the destination node, when a node is available. For example: host.domain.com or host.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The destination IpV4 address that the event refers to in an IP network.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationMACAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The destination MAC address (FQDN).</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationNTDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Windows domain name of the destination address.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationPort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Destination port. Valid values: 0 - 65535.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationProcessId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The ID of the destination process associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the event's destination process, such as telnetd or sshd.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationServiceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The service that is targeted by the event. For example: sshd.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationTranslatedAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies the translated destination referred to by the event in an IP network, as an IPv4 IP address.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationTranslatedPort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Port after translation, such as a firewall Valid port numbers: 0 - 65535.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationUserID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies the destination user by ID. For example: in Unix, the root user is generally associated with the user ID 0.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationUserName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies the destination user by name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationUserPrivileges</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Defines the destination use's privileges. Valid values: Admninistrator, User, Guest.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceAction</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The action mentioned in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IPv4 address of the device generating the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomDate1</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of two timestamp fields available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomDate1Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomDate2</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of two timestamp fields available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomDate2Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomFloatingPoint1</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">One of four floating point fields available to map fields that do not apply to any other in this dictionary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomFloatingPoint1Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomFloatingPoint2</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">One of four floating point fields available to map fields that do not apply to any other in this dictionary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomFloatingPoint2Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomFloatingPoint3</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">One of four floating point fields available to map fields that do not apply to any other in this dictionary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomFloatingPoint3Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomFloatingPoint4</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">One of four floating point fields available to map fields that do not apply to any other in this dictionary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomFloatingPoint4Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomIPv6Address1</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of four IPv6 address fields available to map fields that do not apply to any other in this dictionary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomIPv6Address1Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomIPv6Address2</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of four IPv6 address fields available to map fields that do not apply to any other in this dictionary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomIPv6Address2Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomIPv6Address3</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of four IPv6 address fields available to map fields that do not apply to any other in this dictionary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomIPv6Address3Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomIPv6Address4</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of four IPv6 address fields available to map fields that do not apply to any other in this dictionary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomIPv6Address4Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomNumber1</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Soon to be a deprecated field. Will be replaced by FieldDeviceCustomNumber1.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomNumber1Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomNumber2</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Soon to be a deprecated field. Will be replaced by FieldDeviceCustomNumber2.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomNumber2Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomNumber3</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Soon to be a deprecated field. Will be replaced by FieldDeviceCustomNumber3.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomNumber3Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString1</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString1Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString2</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString2Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString3</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString3Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString4</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString4Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString5</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString5Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString6</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of six strings available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCustomString6Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">All custom fields have a corresponding label field. Each of these fields is a string and describes the purpose of the custom field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceDnsDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The DNS domain part of the full qualified domain name (FQDN).</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceEventCategory</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Represents the category assigned by the originating device. Devices often use their own categorization schema to classify event. Example: '/Monitor/Disk/Read'.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceEventClassID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">String or integer that serves as a unique identifier per event type.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceExternalID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A name that uniquely identifies the device generating the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceFacility</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The facility generating the event. For example: auth or local1.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceInboundInterface</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The interface on which the packet or data entered the device. For example: ethernet1/2.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceMacAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The MAC address of the device generating the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The FQDN associated with the device node, when a node is available. For example: host.domain.com or host.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceNtDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Windows domain of the device address.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceOutboundInterface</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Interface on which the packet or data left the device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DevicePayloadId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the payload associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceProduct</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">String that together with device product and version definitions, uniquely identifies the type of sending device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceTimeZone</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Timezone of the device generating the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceTranslatedAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies the translated device address that the event refers to, in an IP network. The format is an Ipv4 address.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceVendor</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">String that together with device product and version definitions, uniquely identifies the type of sending device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">String that together with device product and version definitions, uniquely identifies the type of sending device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EndTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time at which the activity related to the event ended.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventCount</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">A count associated with the event, showing how many times the same event was observed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOutcome</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Displays the outcome, usually as 'success' or 'failure'.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventType</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Event type. Value values include: 0: base event, 1: aggregated, 2: correlation event, 3: action event. Note: This event can be omitted for base events.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExternalID</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Soon to be a deprecated field. Will be replaced by ExtID.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExtID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">An ID used by the originating device (will replace legacy ExternalID). Typically, these values have increasing values that are each associated with an event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FieldDeviceCustomNumber1</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">One of three number fields available to map fields that do not apply to any other in this dictionary (will replace legacy DeviceCustomNumber1). Use sparingly and seek a more specific, dictionary supplied field when possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FieldDeviceCustomNumber2</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">One of three number fields available to map fields that do not apply to any other in this dictionary (will replace legacy DeviceCustomNumber2). Use sparingly and seek a more specific, dictionary supplied field when possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FieldDeviceCustomNumber3</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">One of three number fields available to map fields that do not apply to any other in this dictionary (will replace legacy DeviceCustomNumber3). Use sparingly and seek a more specific, dictionary supplied field when possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileCreateTime</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Time when the file was created.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileHash</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Hash of a file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">An ID associated with a file, such as the inode.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileModificationTime</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Time when the file was last modified.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The file's name, without the path.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FilePath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Full path to the file, including the filename. For example: C:\ProgramFiles\WindowsNT\Accessories\wordpad.exe or /usr/bin/zip.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FilePermission</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The file's permissions. For example: '2,1,1'.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileSize</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The size of the file in bytes.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">File type, such as pipe, socket, and so on.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FlexDate1</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A timestamp field available to map a timestamp that does not apply to any other defined timestamp field in this dictionary. Use all flex fields sparingly and seek a more specific, dictionary supplied field when possible. These fields are typically reserved for customer use and should not be set by vendors unless necessary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FlexDate1Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The label field is a string and describes the purpose of the flex field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FlexNumber1</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Number fields available to map Int data that does not apply to any other field in this dictionary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FlexNumber1Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The label that describes the value in FlexNumber1</td>
+</tr>
+<tr>
+  <td style="text-align:left">FlexNumber2</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Number fields available to map Int data that does not apply to any other field in this dictionary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FlexNumber2Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The label that describes the value in FlexNumber2</td>
+</tr>
+<tr>
+  <td style="text-align:left">FlexString1</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of four floating point fields available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible. These fields are typically reserved for customer use and should not be set by vendors unless necessary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FlexString1Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The label field is a string and describes the purpose of the flex field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FlexString2</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">One of four floating point fields available to map fields that do not apply to any other in this dictionary. Use sparingly and seek a more specific, dictionary supplied field when possible. These fields are typically reserved for customer use and should not be set by vendors unless necessary.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FlexString2Label</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The label field is a string and describes the purpose of the flex field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IndicatorThreatType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The threat type of the MaliciousIP according to our TI feed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogSeverity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A string or integer that describes the importance of the event. Valid string values: Unknown , Low, Medium, High, Very-High Valid integer values are: 0-3 = Low, 4-6 = Medium, 7-8 = High, 9-10 = Very-High.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MaliciousIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">If one of the IP in the message was correlate with the current TI feed we have it will show up here.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MaliciousIPCountry</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The country of the MaliciousIP according to the GEO information at the time of the record ingestion.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MaliciousIPLatitude</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The Latitude of the MaliciousIP according to the GEO information at the time of the record ingestion.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MaliciousIPLongitude</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The Longitude of the MaliciousIP according to the GEO information at the time of the record ingestion.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Message</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A message that gives more details about the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldFileCreateTime</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Time when the old file was created.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldFileHash</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Hash of the old file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldFileID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">And ID associated with the old file, such as the inode.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldFileModificationTime</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Time when the old file was last modified.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldFileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the old file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldFilePath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Full path to the old file, including the filename. For example: C:\ProgramFiles\WindowsNT\Accessories\wordpad.exe or /usr/bin/zip.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldFilePermission</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Permissions of the old file. For example: '2,1,1'.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldFileSize</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The size of the old file in bytes.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldFileType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">File type of the old file, such as a pipe, socket, and so on.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalLogSeverity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A non-mapped version of LogSeverity. For example: Warning/Critical/Info insted of the normilized Low/Medium/High in the LogSeverity Field</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessID</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Defines the ID of the process on the device generating the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Process name associated with the event. For example: in UNIX, the process generating the syslog entry.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Protocol</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Transport protocol that identifies the Layer-4 protocol used. Possible values include protocol names, such as TCP or UDP.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Reason</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The reason an audit event was generated. For example 'bad password' or 'unknown user'. This could also be an error or return code. Example: '0x1234'.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReceiptTime</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The time at which the event related to the activity was received. Different then the 'Timegenerated' field, which is when the event was recieved in the log collector machine.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReceivedBytes</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Number of bytes transferred inbound.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The remote IP address, derived from the event's direction value, if possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemotePort</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The remote port, derived from the event's direction value, if possible.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReportReferenceLink</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Link to the report of the TI feed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestClientApplication</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user agent associated with the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestContext</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Describes the content from which the request originated, such as the HTTP Referrer.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestCookies</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Cookies associated with the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestMethod</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The method used to access a URL. Valid values include methods such as POST, GET, and so on.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestURL</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The URL accessed for an HTTP request, including the protocol. For example: http://www/secure.com.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SentBytes</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Number of bytes transferred outbound.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SimplifiedDeviceAction</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A mapped version of DeviceAction, such as Denied &gt; Deny.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceDnsDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The DNS domain part of the complete FQDN.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceHostName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies the source that event refers to in an IP network. Format should be a fully qualified domain name (DQDN) associated with the source node, when a node is available. For example: host or host.domain.com.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The source that an event refers to in an IP network, as an IPv4 address.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceMACAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Source MAC address.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceNTDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Windows domain name for the source address.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourcePort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The source port number. Valid port numbers are 0 - 65535.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceProcessId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The ID of the source process associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the event's source process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceServiceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The service responsible for generating the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceTranslatedAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies the translated source that the event refers to in an IP network.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceTranslatedPort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Source port after translation, such as a firewall. Valid port numbers are 0 - 65535.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceUserID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies the source user by ID.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceUserName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies the source user by name. Email addresses are also mapped into the UserName fields. The sender is a candidate to put into this field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceUserPrivileges</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The source user's privileges. Valid values include: Administrator, User, Guest.</td>
+</tr>
+<tr>
+  <td style="text-align:left">StartTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time when the activity that the event refers to started.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatConfidence</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The threat confidence of the MaliciousIP according to our TI feed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The threat description of the MaliciousIP according to our TI feed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatSeverity</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The threat severity of the MaliciousIP according to our TI feed at the time of the record ingestion.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Event collection time in UTC.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/commonsecuritylog">CommonSecurityLog Schema Reference (Azure Monitor)</a></li>
+</ul>
+<h2 id="additional-information">Additional Information</h2>
+<ul>
+<li>📖 <strong>Related Documentation:</strong> <a href="https://learn.microsoft.com/azure/sentinel/cef-name-mapping">CEF and CommonSecurityLog field mapping</a> - Maps CEF field names to CommonSecurityLog column names</li>
+<li>📖 <strong>Related Documentation:</strong> <a href="https://techcommunity.microsoft.com/blog/microsoftsentinelblog/best-practices-for-common-event-format-cef-collection-in-azure-sentinel/969990">CEF collection best practices</a> - Performance tuning and collection recommendations</li>
+<li>📚 <strong>Vendor CEF Guide:</strong> <a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/use-syslog-for-monitoring/syslog-field-descriptions">Palo Alto PAN-OS</a> - Syslog field descriptions</li>
+<li>📚 <strong>Vendor CEF Guide:</strong> <a href="https://docs.fortinet.com/document/fortigate/7.4.0/fortios-log-message-reference/357866/log-message-fields">Fortinet FortiGate</a> - Log message fields reference</li>
+<li>📚 <strong>Vendor CEF Guide:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html">Cisco ASA</a> - Syslog messages reference</li>
+<li>📚 <strong>Vendor CEF Guide:</strong> <a href="https://support.checkpoint.com/results/sk/sk144192">Check Point</a> - Log fields description</li>
+<li>📚 <strong>Vendor CEF Guide:</strong> <a href="https://campus.barracuda.com/product/webapplicationfirewall/doc/168300161/how-to-export-logs-from-the-barracuda-web-application-firewall">Barracuda WAF</a> - How to export logs</li>
+<li>📚 <strong>Vendor CEF Guide:</strong> <a href="https://docs.netscaler.com/en-us/citrix-adc/current-release/application-firewall/logs.html">Citrix/NetScaler WAF</a> - Application Firewall logs</li>
+<li>📚 <strong>Vendor CEF Guide:</strong> <a href="https://techdocs.broadcom.com/us/en/symantec-security-software/endpoint-security-and-management/endpoint-protection/all/Monitoring-Reporting-and-Enforcing-Compliance/viewing-logs-v7522439-d37e464/about-the-types-of-logs-v8156418-d37e6.html">Symantec Endpoint Protection</a> - Log types reference</li>
+</ul>
+<hr />
+<h2 id="content-items-using-this-table">Content Items Using This Table (1)</h2>
+<h3 id="workbooks">Workbooks (1)</h3>
+<p><strong>GitHub Only:</strong> <code>Activity in &quot;AccessRequestCreated,PasswordCheckFailed,PasswordReleased&quot;</code><br><code>DeviceVendor == &quot;OneIdentity&quot;</code></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Workbook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-safegaurd-cc6d725e.html">SafeGaurd</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.securityinsights/cef</code></li>
+<li><code>microsoft.compute/virtualmachines</code></li>
+<li><code>microsoft.conenctedvmwarevsphere/virtualmachines</code></li>
+<li><code>microsoft.azurestackhci/virtualmachines</code></li>
+<li><code>microsoft.scvmm/virtualmachines</code></li>
+<li><code>microsoft.compute/virtualmachinescalesets</code></li>
+</ul>
+<h2 id="selection-criteria-summary">Selection Criteria Summary (1 criteria, 1 total references)</h2>
+<p>References by type: 0 connectors, 1 content items, 0 ASIM parsers, 0 other parsers.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Selection Criteria</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>Activity in &quot;AccessRequestCreated,PasswordCheckFailed,PasswordReleased&quot;</code><br><code>DeviceVendor == &quot;OneIdentity&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Total</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>1</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="deviceproduct-devicevendor">DeviceProduct / DeviceVendor</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">DeviceProduct</th>
+  <th style="text-align:left">DeviceVendor</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"></td>
+  <td style="text-align:left"><code>OneIdentity</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="activity">Activity</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>AccessRequestCreated</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>PasswordCheckFailed</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>PasswordReleased</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

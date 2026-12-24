@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DnsAuditEvents &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="dnsauditevents">DnsAuditEvents</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for DnsAuditEvents table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Security</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/dnsauditevents">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (99 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/dnsauditevents">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">Action</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">If a query meets the criteria of a policy, the action is the response that the policy requires.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActiveKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Signing key of the KSK's active key.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalData</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional information not already scoped into its own dedicated field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Base64Data</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Key data.</td>
+</tr>
+<tr>
+  <td style="text-align:left">BufferSize</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Size of the buffer used for logging the event data.(in bytes)</td>
+</tr>
+<tr>
+  <td style="text-align:left">ChildZone</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of a child zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientSubnetList</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The list of IPv4 and IPv6 of the client subnet.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientSubnetRecord</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Then name of the client subnet.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Condition</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specific circumstances or requirements that trigger certain actions or policies.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Criteria</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Criteria or conditions that triggered the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CryptoAlgorithm</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The cryptographic algorithm used for securing DNS-related operations.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CurrentRolloverStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The state of the key rollover process from one key to another.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CurrentState</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The current status of a DNS key or zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DenialOfExistence</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The method used to prove that a certain DNS record does not exist.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Digest</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A secure fingerprint, allowing DNS resolvers to validate the authenticity of the trust anchor information.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DigestType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies the type of cryptographic hash algorithm used for generating the digest (hash) value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DistributeTrustAnchor</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Relates to the distribution of a trust anchor for DNSSEC, which is a secure public key that helps in the validation of DNS data.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DnsKeyRecordSetTtl</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The time-to-live (TTL) value assigned to DNSKEY records when signing a DNS zone. This value determines how long a DNSKEY record will be considered valid before it needs to be refreshed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DnsKeySignatureValidityPeriod</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The duration in seconds that a DNSKEY record's signature is considered valid.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DnsQuery</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The domain that needs to be resolved.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DnsQueryType</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The DNS resource record type codes as defined by the Internet Assigned Numbers Authority (IANA).</td>
+</tr>
+<tr>
+  <td style="text-align:left">DSRecordGenerationAlgorithm</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The algorithm used to generate the Delegation Signer (DS) record from the DNSKEY record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DSRecordSetTtl</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The time-to-live (TTL) value for the DS (Delegation Signer) record set.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DSSignatureValidityPeriod</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The period in seconds that a DS (Delegation Signer) record's signature is considered valid.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EnableRfc5011KeyRollover</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The process of automating the update and rollover of DNSSEC keys in accordance with RFC 5011 standards.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventGuid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the specific event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier for the underlying Windows event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventString</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Human-readable description of the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of DNS event (e.g., zone transfer, dynamic update, DNSSEC signing).</td>
+</tr>
+<tr>
+  <td style="text-align:left">FilePath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The location of a file or directory that the DNS server is interacting with.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Forwarders</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">DNS forwarders used by the server.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitialRolloverOffset</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The initial time delay (in seconds) before the first rollover action is triggered for a DNSSEC key.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsEnabled</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">This parameter indicates whether the policy or exception list is currently active.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsKeyMasterServer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Whether the DNS server is the primary key for a DNSSEC-signed zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KeyId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of a DNSSEC signing key.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KeyLength</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The length of the cryptographic key used in DNSSEC signing operations.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KeyMasterServer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The DNS server that is responsible for generating and managing the DNSSEC keys for a zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KeyOrZone</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The signing key used for authentication and data integrity in a specific DNS zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KeyProtocol</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Protocol used for DNSSEC key management (e.g., DNSKEY, DS).</td>
+</tr>
+<tr>
+  <td style="text-align:left">KeyStorageProvider</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The system or service that is responsible for securely storing the DNSSEC keys.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KeyTag</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">A numeric identifier for the cryptographic key used by the DS record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KeyType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of DNSSEC signing key being used.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KskOrZsk</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of signing key used in a specific DNS zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LastRolloverTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The last time a rollover process took place.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ListenAddresses</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP addresses on which the DNS server listens.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LookupValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of DNS lookup (e.g., recursive, iterative).</td>
+</tr>
+<tr>
+  <td style="text-align:left">MasterServer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The primary DNS server from which a secondary DNS server obtains zone data.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NameServer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name server responsible for the DNS event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewPropertyValues</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The set of properties after they were updated for a specific policy or exception list in the DNS server or zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The updated value assigned to a specific property key within the DNS zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NextKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The upcoming key that will be used in the DNS zone signing process after the current active and standby keys.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NextRolloverAction</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The rollover action performed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NextRolloverTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The next time a rollover process should happen.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NodeName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The node name within the DNS zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NSec3HashAlgorithm</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The cryptographic hash algorithm used in the NSEC3 protocol for DNSSEC.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NSec3Iterations</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The number of additional hashing iterations a DNSSEC-enabled DNS server uses.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NSec3OptOut</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates if the DNSSEC NSEC3 protocol is configured to allow unsigned delegations.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NSec3RandomSaltLength</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The length of the random salt value used in the NSEC3 protocol for DNSSEC.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NSec3UserSalt</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user-defined salt value used in the NSEC3 protocol for DNSSEC.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldPropertyValues</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The set of properties before they were updated for a specific policy or exception list in the DNS server or zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ParentHasSecureDelegation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Whether the parent zone has a secure delegation to the child zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Policy</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Defines rules or guidelines for managing specific aspects of DNS behavior.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessingOrder</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Determines the sequence in which policies are applied.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PropagationTime</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Time taken for the event information to propagate. Duration (e.g., milliseconds) or &quot;Immediate&quot; if no delay.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PropertyKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specific property or setting affected by the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RDATA</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Represents the data of the resource record that was created, deleted, or scavenged in the DNS zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RecursionScope</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A specific area or set of conditions under which DNS recursion is allowed or applied on a DNS server.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReplicationScope</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Scope of DNS replication (e.g., forest-wide, domain-specific).</td>
+</tr>
+<tr>
+  <td style="text-align:left">RolloverPeriod</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Time interval for log rollover (e.g., daily, weekly).</td>
+</tr>
+<tr>
+  <td style="text-align:left">RolloverType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of rollover (e.g., overwrite, append).</td>
+</tr>
+<tr>
+  <td style="text-align:left">ScavengeServers</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Servers involved in DNS scavenging (aging and cleanup of stale records).</td>
+</tr>
+<tr>
+  <td style="text-align:left">Scope</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The scope of the event (e.g., server-wide, zone-specific).</td>
+</tr>
+<tr>
+  <td style="text-align:left">Scopes</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">DNS scopes impacted by the event (e.g., global, local).</td>
+</tr>
+<tr>
+  <td style="text-align:left">SecureDelegationPollingPeriod</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Interval for polling secure delegation information. Numeric value (e.g., minutes) or &quot;Disabled&quot; if not applicable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SeizedOrTransferred</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Refers to the action taken, either a seizure (when control is forcibly transferred) or a voluntary transfer of the key master role.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServerName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Represents the DNS server where the policy or exception list is being configured.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Setting</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specific DNS configuration setting modified by the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SignatureInceptionOffset</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Offset time for DNSSEC signature inception. Duration (e.g., seconds) or &quot;Immediate&quot; if no delay.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Source</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Source of the DNS event (e.g., server, client).</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">StandbyKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">the backup key that will be used if the current active key is compromised or needs to be replaced in the DNS zone signing process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">StoreKeysInAD</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether the keys are stored in Active Directory Domain Services (AD DS). This setting applies only to Active Directory-integrated zones when the vendor of KeyStorageProvider is Microsoft.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubTreeAging</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Mechanism that affects the aging (expiration) of DNS records within a specific subtree or branch of a DNS zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The timestamp (UTC) of when the event was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TTL</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The time-to-live for the DNS record, indicating how long the record should be cached before it is discarded or refreshed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">VirtualizationID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique key to manage and coordinate activities within the virtualized environment.</td>
+</tr>
+<tr>
+  <td style="text-align:left">WithNewKeys</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates whether new DNSSEC keys were generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">WithWithout</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Whether key signing key (KSK) metadata is included or excluded when exporting DNSSEC settings for a specific zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Zone</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The zone related to the activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ZoneFile</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the zone file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ZoneName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of a DNS zone on which the zone which the event relates to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ZoneScope</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A list of scopes and weights for the zone.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ZoneSignatureValidityPeriod</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The amount of time that signatures that cover all other record sets are valid.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/dnsauditevents">DnsAuditEvents Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.securityinsights/securityinsights</code></li>
+</ul>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

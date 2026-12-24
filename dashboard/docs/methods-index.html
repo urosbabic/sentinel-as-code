@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collection Methods Index &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../css/page.css">
+
+</head>
+<body>
+<nav class="navbar">
+    <a href="../index.html" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="collection-methods-index">Collection Methods Index</h1>
+<p>Data connectors use different collection methods to ingest data into Microsoft Sentinel. This page provides an overview of all collection methods and the connectors that use each method.</p>
+<p>📚 <strong>Learn more:</strong> <a href="https://learn.microsoft.com/azure/sentinel/connect-data-sources">Microsoft Sentinel data connectors overview</a></p>
+<p><strong>Browse:</strong> <a href="../index.html">🏠</a> · <a href="../index.html#solutions">Solutions</a> · <a href="../index.html#connectors">Connectors</a> · <strong>Methods</strong> · <a href="../index.html#tables">Tables</a> · <a href="../index.html#content">Content</a> · <a href="../index.html#parsers">Parsers</a> · <a href="../index.html#asim">ASIM Parsers</a> · <a href="../index.html#asim">ASIM Products</a> · <a href="../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="statistics.html">📊</a></p>
+<hr />
+<h2 id="collection-methods-summary">Collection Methods Summary</h2>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Collection Method</th>
+  <th style="text-align:right">Total</th>
+  <th style="text-align:right">Active</th>
+  <th style="text-align:right">Deprecated 🚫</th>
+  <th style="text-align:right">Unpublished ⚠️</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Total</strong></td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p>🚫 <strong>Deprecated:</strong> This connector has been deprecated and may be removed in future versions.</p>
+</blockquote>
+<blockquote>
+<p>⚠️ <strong>Unpublished:</strong> This item is from a solution that is not yet published on Azure Marketplace or not installed in Content Hub.</p>
+</blockquote>
+<h2 id="how-collection-methods-are-assigned-to-tables">How collection methods are assigned to tables</h2>
+<p>Each table's <code>collection_method</code> is resolved in this order:</p>
+<ol>
+<li><p><strong>ASIM short-circuit</strong> — tables whose name starts with <code>ASim</code> (case-insensitive) are classified as <strong><code>Various</code></strong>, since ASIM is a normalization layer that aggregates events from many heterogeneous sources.</p>
+</li>
+<li><p><strong>Intrinsic value</strong> from <code>tables_reference.csv</code> (e.g. <code>AMA</code> for tables with VM resource types). The shared agent-collected tables — <code>Syslog</code>, <code>CommonSecurityLog</code>, <code>SecurityEvent</code>, and <code>Event</code> — are intrinsically classified as <strong><code>AMA</code></strong> since AMA is the supported modern collection path, even though some legacy connectors that feed them still use MMA.</p>
+</li>
+<li><p><strong>Defender XDR override</strong> — tables flagged <code>source_defender_xdr=Yes</code> are classified as <code>Defender</code>.</p>
+</li>
+<li><p><strong>Azure Resources override</strong> — tables in the <code>Azure Resources</code> category are classified as <code>Azure Diagnostics</code>.</p>
+</li>
+<li><p><strong>Inherited from feeding connectors</strong> when all of them use the same atomized method (1:1). Connector <code>collection_method</code> values are split on <code>|</code> before comparison.</p>
+</li>
+<li><p><strong>Published-connector trump</strong> — when feeding connectors disagree but only some are published in the marketplace, the unpublished connectors are dropped from inference. If that yields a single method, it is used.</p>
+</li>
+<li><p><strong>Precedence collapse</strong> when feeding connectors still disagree and the disagreement is a known generation overlap. Newer / canonical technology wins:</p>
+<p>| Co-feeding methods | Inferred method |
+|:-------------------|:----------------|
+| <code>AMA</code> + <code>MMA</code> | <code>AMA</code> |
+| <code>CCF</code> + <code>CCF (Legacy)</code> | <code>CCF</code> |
+| <code>Azure Function</code> + <code>CCF</code> | <code>CCF</code> |</p>
+</li>
+</ol>
+<p>If steps 2–4 produced an intrinsic value that disagrees with what step 5–7 would infer, the intrinsic value wins and the disagreement is logged in the analyzer's exceptions report with <code>reason=table_method_conflict</code>. If feeding connectors still disagree after the published-trump filter and precedence collapse, no method is back-propagated and the table is logged with <code>reason=table_method_ambiguity</code> (only when no intrinsic value was set).</p>
+<p><code>tables.csv</code> records the resolution path on every row via the <code>collection_method_source</code>, <code>collection_method_candidates</code>, and <code>feeding_connector_ids</code> columns.</p>
+<hr />
+<p><strong>Browse:</strong> <a href="../index.html">🏠</a> · <a href="../index.html#solutions">Solutions</a> · <a href="../index.html#connectors">Connectors</a> · <strong>Methods</strong> · <a href="../index.html#tables">Tables</a> · <a href="../index.html#content">Content</a> · <a href="../index.html#parsers">Parsers</a> · <a href="../index.html#asim">ASIM Parsers</a> · <a href="../index.html#asim">ASIM Products</a> · <a href="../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="statistics.html">📊</a></p>
+
+</div>
+
+</body>
+</html>

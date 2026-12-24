@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOpsOperationsAudit &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="devopsoperationsaudit">DevOpsOperationsAudit</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for DevOpsOperationsAudit table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Audit</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/devopsoperationsaudit">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (61 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/devopsoperationsaudit">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID of the audit action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActionName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the audit action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalInformation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique information that only applies to a single event is returned as XML.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AffectedRows</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Number of rows affected by the executed statement.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ApplicationName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of client application which executed the statement that caused the audit event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuditSchemaVersion</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The audit logs schema version.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Category</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The category of the log.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClassType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of auditable entity that the audit occurs on.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClassTypeDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The description of the class type.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Source IP of the client application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientTlsVersion</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Client TLS version.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConnectionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID of the connection in the server.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DatabaseName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The database context in which the action occurred.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DatabasePrincipalId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">ID of the database user context that the action is performed in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DatabasePrincipalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Current user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DatabaseTransactionId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Database Transaction ID.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DataSensitivityInformation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information types and sensitivity labels returned by the audited query, based on the classified columns in the database.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DurationMs</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Query execution duration in milliseconds.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique Guid identifying each audit event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time (UTC) the event was fired at.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HostName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The host name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsColumnPermission</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Flag indicating if this is a column level permission.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsLocalSecondaryReplica</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Is Local Secondary Replica.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsServerLevelAudit</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Boolean indicating whether this was generated from a server level audit or database level audit.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LedgerStartSequenceNumber</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Ledger Start Sequence Number.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogicalServerName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Logical server name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ObjectId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The ID of the entity on which the audit occurred.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ObjectName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the entity on which the audit occurred.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The operation name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PermissionBitmask</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">In some actions, this is the permissions that were grant, denied, or revoked.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceGroup</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Resource group of the SQL resoruce.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseRows</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Number of rows returned in the result set.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SchemaName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The schema context in which the action occurred.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SecurableClassType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of auditable entity that the audit occurs on.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SequenceGroupId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SequenceNumber</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Tracks the sequence of records within a single audit record that was too large to fit in the write buffer for audits.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServerInstanceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Server Instance Name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServerPrincipalId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">ID of the login context that the action is performed in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServerPrincipalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Current login. Is nullable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServerPrincipalSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Current login SID.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SessionContext</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Session context key value content. provided as an XML.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SessionId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">ID of the session on which the event occurred.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SessionServerPrincipalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Server principal for session. Is nullable. Returns the identity of the original login which was connected to the instance of SQL Server in case there were explicit or implicit context switches.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">Statement</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">TSQL statement if it exists.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Succeeded</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the action that triggered the event succeeded. Is not nullable. For all events other than login events, this only reports whether the permission check succeeded or failed, not the operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetDatabasePrincipalId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The database principal the GRANT/DENY/REVOKE operation is performed on.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetDatabasePrincipalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Target user of action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetServerPrincipalId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Server principal that the GRANT/DENY/REVOKE operation is performed on.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetServerPrincipalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Target login of action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetServerPrincipalSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SID of target login.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The timestamp (UTC) of when the log was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TransactionId</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Unique identifier to identify multiple audit events in one transaction.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserDefinedEventId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">User defined event id passed as an argument to sp_audit_write.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserDefinedInformation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Used to record any extra information the user wants to record in audit log by using the sp_audit_write stored procedure.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/devopsoperationsaudit">DevOpsOperationsAudit Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.sql/servers</code></li>
+</ul>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

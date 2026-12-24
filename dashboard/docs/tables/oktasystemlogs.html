@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OktaSystemLogs &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="oktasystemlogs">OktaSystemLogs</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for OktaSystemLogs table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Security</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/oktasystemlogs">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (62 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/oktasystemlogs">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActingAppName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the application initiating the action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActingAppType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the application initiating the action (e.g., Browser, API client).</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorDetailEntry</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Detailed information about the actor performing the action, if available.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The display name of the actor performing the action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorSessionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The session ID associated with the actor performing the action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user ID of the actor performing the action, if applicable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUserIdType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of user ID for the actor (e.g., OktaId).</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUsername</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The username of the actor performing the action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUsernameType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of username for the actor (e.g., UPN).</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUserType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the actor (e.g., Regular, System Principal).</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationContextAuthenticationProvider</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The authentication provider used in the context of the action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationContextAuthenticationStep</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The step in the authentication process when the action occurred.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationContextCredentialProvider</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The credential provider used during the authentication process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationContextInterface</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The interface used during the authentication process (e.g., web, mobile).</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationContextIssuerId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the issuer involved in the authentication process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationContextIssuerType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the issuer involved in the authentication process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DebugData</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional debugging data related to the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcAction</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The result of the device action (e.g., Allow, Deny, Partial).</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventMessage</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A descriptive message associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalResultDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of the original result of the event outcome.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original type of the event before transformation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalUid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier for the original event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventResult</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The high-level result of the event (e.g., Success, Failure).</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventSeverity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The severity level of the event (e.g., Informational, High).</td>
+</tr>
+<tr>
+  <td style="text-align:left">HttpUserAgent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The raw user-agent string of the client initiating the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LegacyEventType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The legacy type identifier for the event, if applicable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogonMethod</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The method used for logging in (e.g., password, token).</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalActorAlternateId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The alternate ID of the actor in the original event data.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalClientDevice</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of client device initiating the event (e.g., Computer).</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalOutcomeResult</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The raw outcome result of the original event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalSeverity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The raw severity level of the original event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalTarget</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">The original target(s) involved in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalUserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original user ID in the event data.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalUserType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of user in the original event data.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Request</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Details of the request associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SecurityContextAsNumber</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The autonomous system (AS) number in the security context.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SecurityContextAsOrg</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The organization associated with the AS number in the security context.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SecurityContextDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The domain involved in the security context.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SecurityContextIsProxy</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether a proxy is used in the security context.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcDeviceType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the source device (e.g., Computer).</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcDvcId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier for the source device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcDvcIdType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of source device ID (e.g., OktaId).</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcDvcOs</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The operating system of the source device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcGeoCity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The city of the source device's geographic location.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcGeoCountry</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The country of the source device's geographic location.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcGeoLatitude</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The latitude of the source device's geographic location.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcGeoLongtitude</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The longitude of the source device's geographic location.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcGeoPostalCode</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The postal code of the source device's geographic location.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcGeoRegion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The region/state of the source device's geographic location.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcIpAddr</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP address of the source device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcIsp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Internet Service Provider (ISP) of the source device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcZone</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The network zone of the source device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time the event was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TransactionDetail</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Details about the transaction associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TransactionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the transaction.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TransactionType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of transaction associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">Version</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The version of the event format or schema.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/oktasystemlogs">OktaSystemLogs Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

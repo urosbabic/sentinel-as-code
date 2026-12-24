@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIEventsOperational &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="cieventsoperational">CIEventsOperational</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for CIEventsOperational table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Azure Resources</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/cieventsoperational">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (44 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/cieventsoperational">Azure Monitor documentation</a></p>
+<p>| Column Name | Type | Description |
+|:------------|:-----|:------------|
+| _BilledSize | real | The record size in bytes |
+| _IsBillable | string | Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account |
+| _ResourceId | string | A unique identifier for the resource that the record is associated with |
+| _SubscriptionId | string | A unique identifier for the subscription that the record is associated with |
+| AdditionalInformation | string | Contains AffectedEntities, MessageCode and entityCount. |
+| Audience | string | The audience for which the accessToken was requested for. |
+| CallerIPAddress | string | Caller IP address, if the operation corresponds to an API call that would come from an entity with a publicly available IP address. |
+| CallerObjectId | string | Azure Active Directory ObjectId of the caller. |
+| Category | string | Log category of the event. Either Operational or Audit. All POST/PUT/PATCH/DELETE HTTP Requests are tagged with Audit, everything else with Operational. |
+| Claims | string | Claims of the user or app JSON web token (JWT). Claim properties vary per organization and the Azure Active Directory configuration. |
+| CorrelationId | string | The ID for the correlated events. Can be used to identify correlated events between multiple tables. |
+| DurationMs | long | Duration of the operation in milliseconds. |
+| EndTime | datetime | Specifies the date and time that the workflow job ended (UTC) |
+| Error | string | Error Message with more details. |
+| EventType | string | The type of the event. Either ApiEvent or WorkflowEvent |
+| FriendlyName | string | User friendly Name of the Export or the Entity which is processed. |
+| Identifier | string | Depending on the OperationType in can be: the guid of the export configuration, the guid of the Enrichment, the Entity Name. |
+| InstanceId | string | Customer Insights instance ID. |
+| Level | string | Severity level of the event, is one of: Informational, Warning or Error. |
+| Method | string | HTTP method: GET/POST/PUT/PATCH/HEAD |
+| OperationName | string | Name of the operation represented by this event. {OperationType}.[WorkFlow|Task][Started|Completed]. |
+| OperationStatus | string | Success for HTTP Status code &lt; 400, ClientError for HTTP Status code &lt; 500, Error for HTTP Status &gt;= 500. |
+| OperationType | string | Identifier of the operation. |
+| Origin | string | URI indicating where a fetch originates from or unknown. |
+| Path | string | Relative path of the request. |
+| RequiredRoles | string | Required roles to do the operation. Admin role is allowed to do all operations. |
+| ResultSignature | string | Sub status of the event. If the operation corresponds to a REST API call, it's the HTTP status code. |
+| ResultType | string | Status of the event. Running, Skipped, Successful, Failure. |
+| SourceSystem | string | The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics |
+| StartTime | datetime | Specifies the date and time that the workflow job was started (UTC) |
+| SubmittedBy | string | Workflow events only. The Azure Active Directory objectId of the user who triggered the workflow, see also properties.workflowSubmissionKinds. |
+| SubmittedTime | datetime | Specifies the date and time that the workflow job was submitted (UTC) |
+| TasksCount | int | Workflow only. Number of tasks the Workflow triggers. |
+| TenantId | string | The Log Analytics workspace ID |
+| TimeGenerated | datetime | Timestamp of the event (UTC). |
+| Type | string | The name of the table |
+| Uri | string | Absolute request URI. |
+| UserAgent | string | Browser agent sending the request or unknown. |
+| UserPrincipalName | string | The UserPrincipalName is the Azure AD username for the user accounts. |
+| UserRole | string | Assigned role for the user or app. |
+| WorkflowJobId | string | Identifier of the workflow run. All Workflow and Tasks events within the workflow execution have the same workflowJobId. |
+| WorkflowStatus | string | Running, Successful. |
+| WorkflowSubmissionKind | string | OnDemand or Scheduled. |
+| WorkflowType | string | Full or incremental refresh. |</p>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/cieventsoperational">CIEventsOperational Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.d365customerinsights/instances</code></li>
+</ul>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+
+</body>
+</html>

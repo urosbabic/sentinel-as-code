@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AzureDiagnostics &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="azurediagnostics">AzureDiagnostics</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for AzureDiagnostics table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Various</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Custom Log V1</strong></td>
+  <td style="text-align:left">Yes 🔶 — uses type-suffixed column names</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azurediagnostics">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#content-items-using-this-table">Content Items</a></li>
+</ul>
+<h2 id="schema">Schema (169 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azurediagnostics">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">action_id_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">action_name_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">action_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ActivityId_g</td>
+  <td style="text-align:left">Guid</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalFields</td>
+  <td style="text-align:left"></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">AdHocOrScheduledJob_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">application_name_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">audit_schema_version_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">avg_cpu_percent_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">avg_mean_time_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">backendHostname_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">Caller_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">callerId_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">CallerIPAddress</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">calls_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">Category</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">client_ip_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">clientInfo_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">clientIP_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">clientIpAddress_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">clientPort_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">code_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">collectionName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">conditions_destinationIP_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">conditions_destinationPortRange_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">conditions_None_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">conditions_protocols_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">conditions_sourceIP_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">conditions_sourcePortRange_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">CorrelationId</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">count_executions_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">cpu_time_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">database_name_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">database_principal_name_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">DatabaseName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">db_id_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">direction_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">dop_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">duration_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">duration_milliseconds_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">DurationMs</td>
+  <td style="text-align:left">BigInt</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ElasticPoolName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">endTime_t</td>
+  <td style="text-align:left">DateTime</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">Environment_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">error_code_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">error_message_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">errorLevel_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">event_class_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">event_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">event_subclass_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">event_time_t</td>
+  <td style="text-align:left">DateTime</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">EventName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">execution_type_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">executionInfo_endTime_t</td>
+  <td style="text-align:left">DateTime</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">executionInfo_exitCode_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">executionInfo_startTime_t</td>
+  <td style="text-align:left">DateTime</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">host_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">httpMethod_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">httpStatus_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">httpStatusCode_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">httpStatusCode_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">httpVersion_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">id_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">identity_claim_appid_g</td>
+  <td style="text-align:left">Guid</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">identity_claim_ipaddr_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">instanceId_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">interval_end_time_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">interval_start_time_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ip_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">is_column_permission_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">isAccessPolicyMatch_b</td>
+  <td style="text-align:left">Bool</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">JobDurationInSecs_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">JobFailureCode_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">JobId_g</td>
+  <td style="text-align:left">Guid</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">jobId_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">JobOperation_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">JobOperationSubType_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">JobStartDateTime_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">JobStatus_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">JobUniqueId_g</td>
+  <td style="text-align:left">Guid</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">Level</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">log_bytes_used_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">logical_io_reads_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">logical_io_writes_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">LogicalServerName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">macAddress_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">matchedConnections_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">max_cpu_time_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">max_dop_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">max_duration_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">max_log_bytes_used_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">max_logical_io_reads_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">max_logical_io_writes_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">max_num_physical_io_reads_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">max_physical_io_reads_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">max_query_max_used_memory_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">max_rowcount_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">max_time_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">mean_time_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">Message</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">min_time_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">msg_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">num_physical_io_reads_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">object_id_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">object_name_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationName</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationVersion</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">partitionKey_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">physical_io_reads_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">plan_id_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">policy_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">policyMode_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">primaryIPv4Address_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">priority_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">properties_enabledForDeployment_b</td>
+  <td style="text-align:left">Bool</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">properties_enabledForDiskEncryption_b</td>
+  <td style="text-align:left">Bool</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">properties_enabledForTemplateDeployment_b</td>
+  <td style="text-align:left">Bool</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">properties_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">properties_sku_Family_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">properties_sku_Name_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">properties_tenantId_g</td>
+  <td style="text-align:left">Guid</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">query_hash_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">query_id_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">query_max_used_memory_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">query_plan_hash_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">query_time_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">querytext_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">receivedBytes_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">Region_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">requestCharge_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">requestQuery_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">requestResourceId_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">requestResourceType_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">requestUri_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">reserved_storage_mb_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">Resource</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resource_actionName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resource_location_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resource_originRunId_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resource_resourceGroupName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resource_runId_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resource_subscriptionId_g</td>
+  <td style="text-align:left">Guid</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resource_triggerName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resource_workflowId_g</td>
+  <td style="text-align:left">Guid</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resource_workflowName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceGroup</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceProvider</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceType</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">response_rows_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resultCode_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultDescription</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resultDescription_ChildJobs_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resultDescription_ErrorJobs_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">resultMessage_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultSignature</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultType</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">rootCauseAnalysis_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">routingRuleName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">rowcount_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">ruleName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">RunbookName_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">RunOn_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">schema_name_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">sentBytes_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">sequence_group_id_g</td>
+  <td style="text-align:left">Guid</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">sequence_number_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">server_principal_sid_s</td>
+  <td style="text-align:left">String</td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left">session_id_d</td>
+  <td style="text-align:left">Double</td>
+  <td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azurediagnostics">AzureDiagnostics Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="content-items-using-this-table">Content Items Using This Table (1)</h2>
+<h3 id="analytic-rules">Analytic Rules (1)</h3>
+<p><strong>GitHub Only:</strong></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Analytic Rule</th>
+  <th style="text-align:left">Selection Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-several-deny-actions-registered-f277ffe7-7e87-4a52-ab31-25fbd8b50d01-b9c6c6ad.html">Several deny actions registered</a></td>
+  <td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

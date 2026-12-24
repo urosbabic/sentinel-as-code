@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anomalies &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="anomalies">Anomalies</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for Anomalies table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Internal</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/anomalies">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#content-items-using-this-table">Content Items</a></li>
+</ul>
+<h2 id="schema">Schema (38 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/anomalies">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActivityInsights</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Insights about the activites corresponding to the generated anomaly as JSON.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AnomalyDetails</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">JSON object containing general information about the rule and algorithm that generated the anomaly as well as explanations for the anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AnomalyReasons</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">The detailed explanation of the generated anomaly as JSON.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AnomalyTemplateId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the Anomaly template that generated this anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AnomalyTemplateName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the Anomaly template that generated this anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AnomalyTemplateVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The version of the Anomaly template that generated this anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Description</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The description of the anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationDevice</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The destination device for which the anomaly was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationIpAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The destination ip address for which the anomaly was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationLocation</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Info about the destination location for which the anomaly was generated as JSON.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceInsights</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Insights about the devices corresponding to the generated anomaly as JSON.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EndTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time (UTC) when the anomaly ended.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Entities</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">JSON object containing all entities involved in the generated anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExtendedLinks</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">List of links pointing to the data that generated the anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExtendedProperties</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">JSON object with additional data on the anomaly as key-value pairs.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Id</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the generated anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RuleConfigVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The configuration version of the Anomaly analytics rule that generated this anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RuleId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the Anomaly analytics rule that generated this anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RuleName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the Anomaly analytics rule that generated this anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RuleStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The status (Flighting/Production) of the Anomaly analytics rule that generated this anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Score</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The score of the anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceDevice</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The source device for which the anomaly was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceIpAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The source ip address for which the anomaly was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceLocation</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Info about the source location for which the anomaly was generated as JSON.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">StartTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time (UTC) when the anomaly started.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Tactics</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">List of MITRE ATT&amp;CK tactics (strings) corresponding to the anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Techniques</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">List MITRE ATT&amp;CK techniques (strings) corresponding to the anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The timestamp (UTC) of when the anomaly was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserInsights</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Insights about the users corresponding to the generated anomaly as JSON.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The username for which the anomaly was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserPrincipalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The UPN of the user for which the anomaly was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">VendorName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the vendor that generated this anomaly.</td>
+</tr>
+<tr>
+  <td style="text-align:left">WorkspaceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the Sentinel workspace.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/anomalies">Anomalies Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="content-items-using-this-table">Content Items Using This Table (1)</h2>
+<h3 id="analytic-rules">Analytic Rules (1)</h3>
+<p><strong>GitHub Only:</strong></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Analytic Rule</th>
+  <th style="text-align:left">Selection Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-privileged-accounts-sign-in-failure-spikes-b75f46db-21e9-4ee4-8460-6a6aea41db53-f50d95e7.html">Privileged Accounts - Sign in Failure Spikes</a></td>
+  <td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

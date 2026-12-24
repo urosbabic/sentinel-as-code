@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecurityEvent &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="securityevent">SecurityEvent</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for SecurityEvent table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Windows</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/securityevent">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#content-items-using-this-table">Content Items</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (228 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/securityevent">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccessMask</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Hexadecimal mask for the requested or performed operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Account</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Security context for services or users.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Subject's domain or computer name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountExpires</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The date when the account expires.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the account that requested the &quot;remove domain trust&quot; operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountSessionIdentifier</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier that is generated by the machine when the session is created.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies whether the account is a computer account (machine) or a user's.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Activity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The descriptive title of the event occurred.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalInfo</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Additional information that is provided by the source, which do not mapped to other fields, represented by list.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalInfo2</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Additional information that is provided by the source, which do not mapped to other fields, represented by list.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AllowedToDelegateTo</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The list of SPNs to which this account can present delegated credentials.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Attributes</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Additional information about the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuditPolicyChanges</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Events that are generated when changes are made to the system audit policy or audit settings on a file or registry key.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuditsDiscarded</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Number of audit messages that were discarded.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationLevel</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Number of audit messages that were discarded.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationPackageName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">the name of loaded Authentication Package. The format is: DLL_PATH_AND_NAME: AUTHENTICATION_PACKAGE_NAME.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationProvider</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The identity of the provider responsible for the authentication process (can include a certificate authority, a username, a password authentication system, etc).</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationServer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The server in which located the authentication provider.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationService</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The service in which located the authentication provider.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">the type of authentication that was used for the event (two-factor authentication, biometric authentication, etc).</td>
+</tr>
+<tr>
+  <td style="text-align:left">AzureDeploymentID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Azure deployment ID of the cloud service the log belongs to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CACertificateHash</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The hash value of the certificate authority's (CA) certificate that was used to authenticate the user who performed the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CalledStationID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about the ID of the station that initiated the action that led to the security event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CallerProcessId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Hexadecimal Process ID of the process that attempted the logon. Process ID (PID) is a number used by the operating system to uniquely identify an active process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CallerProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Full path and the name of the executable for the process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CallingStationID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about the ID of the station that initiated the action that led to the security event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CAPublicKeyHash</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Hash value that identifies the public key of a certification authority (CA) that issued a certificate.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CategoryId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The category of the security event that occurred (login attempt, data breach, etc).</td>
+</tr>
+<tr>
+  <td style="text-align:left">CertificateDatabaseHash</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Hash value that identifies the database that issued a certificate.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Channel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The channel to which the event was logged.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClassId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">'Class Guid' attribute of device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClassName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">'Class' attribute of device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address of the computer from which the TGT request was received.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientIPAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address of the computer that initiated the action that led to the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">computer name from which the user was reconnected. Has 'Unknown' value for console session.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CommandLine</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The command line arguments that were passed to an application or process that was involved in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CompatibleIds</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">'Compatible Ids' attribute of device. To see device properties, start Device Manager, open specific device properties, and click 'Details':</td>
+</tr>
+<tr>
+  <td style="text-align:left">Computer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the computer on which the event occurred.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Correlation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The activity identifiers that consumers can use to group related events together.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DCDNSName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The DNS name of the domain controller that was involved in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">the description of the device that was involved in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the device that was involved in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">It is a name, displayed in the address book for a particular account. This is usually the combination of the user's first name, middle initial, and last name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Disposition</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The event outcome/ resolution, such as whether the event was resolved or whether any action was taken in response to the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DomainBehaviorVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">msDS-Behavior-Version domain attribute was modified. Numeric value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DomainName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of removed trusted domain.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DomainPolicyChanged</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates whether any domain policies have been changed as part of the event (password policies, security policies, etc).</td>
+</tr>
+<tr>
+  <td style="text-align:left">DomainSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SID of the trust partner. This parameter might not be captured in the event, and in that case appears as 'NULL SID'.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EAPType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of Extensible Authentication Protocol (EAP) that was used for the event authentication process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ElevatedToken</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A 'Yes' or 'No' flag. If 'Yes', then the session this event represents is elevated and has administrator privileges.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ErrorCode</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Contains error code for Failure events. For Success events this parameter has '0x0' value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventData</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Event specific data associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventID</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The identifier that the provider used to identify the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventLevelName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The rendered message string of the level specified in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventRecordId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The record number assigned to the event when it was logged.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventSourceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the software that logs the event (applicationor a succomponent).</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExtendedQuarantineState</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The state of the network quarantine process, if applicable. Network quarantine is a process by which unauthorized devices are prevented from accessing a network until they meet certain security requirements or have been checked for malware.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FailureReason</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">textual explanation of Status field value. For this event, it typically has 'Account locked out' value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileHash</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The hash value for any files that are were accessed or modified as part of the event, or any files that were used in the authentication or authorization process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FilePath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Full path and filename of the key file on which the operation was performed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FilePathNoUser</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The path of any files that are related to the event, excluding the username or other user-specific information.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Filter</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Filters that are used in the performed event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ForceLogoff</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">'\Security Settings\Local Policies\Security Options\Network security: Force logoff when logon hours expire' group policy.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Fqbn</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The fully qualified binary name (FQBN) for any files that are related to the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FullyQualifiedSubjectMachineName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The fully qualified domain name (FQDN) of the machine that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FullyQualifiedSubjectUserName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The username of the user or service that initiated the event in FQDN format.</td>
+</tr>
+<tr>
+  <td style="text-align:left">GroupMembership</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The list of group SIDs which logged account belongs to (member of). Event Viewer automatically tries to resolve SIDs and show the account name. If the SID cannot be resolved, you will see the source data in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HandleId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Hexadecimal value of a handle to Object Name. This field can be used for correlation with other events.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HardwareIds</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">'Hardware Ids' attribute of device. To see device properties, start Device Manager, open specific device properties, and click 'Details':</td>
+</tr>
+<tr>
+  <td style="text-align:left">HomeDirectory</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User's home directory. If homeDrive attribute is set and specifies a drive letter, homeDirectory should be a UNC path. The path must be a network UNC of the form \Server\Share\Directory.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HomePath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User's home path. The path must be a network UNC of the form \Server\Share\Directory.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InterfaceUuid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier (UUID) for the network interface that was used for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IpAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">the network address (usually IPv4 or IPv6) associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IpPort</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The network port number associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KeyLength</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The length of NTLM Session Security key. Typically it has 128 bit or 56 bit length.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Keywords</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A bitmask of the keywords defined in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Level</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Windows categorizes every event with a severity level. The levels in order of severity are information, verbose, warning, error and critical expressed in numbers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LmPackageName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the package or software component that is currently using the Local Security Authority (LSA) on the machine where the event is being generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LocationInformation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">'Location information' attribute of device. To see device properties, start Device Manager, open specific device properties, and click 'Details':</td>
+</tr>
+<tr>
+  <td style="text-align:left">LockoutDuration</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">'\Security Settings\Account Policies\Account Lockout Policy\Account lockout duration' group policy. Numeric value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LockoutObservationWindow</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">'\Security Settings\Account Policies\Account Lockout Policy\Reset account lockout counter after' group policy. Numeric value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LockoutThreshold</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">'\Security Settings\Account Policies\Account Lockout Policy\Account lockout threshold' group policy. Numeric value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LoggingResult</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The result of the logon process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogonGuid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A GUID that can help you correlate this event with another event that can contain the same Logon GUID.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogonHours</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Hours that the account is allowed to logon to the domain.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogonID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Hexadecimal value that can help you correlate this event with recent events that might contain the same Logon ID.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogonProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of registered logon process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogonType</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The type of logon which was performed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogonTypeName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of logon or authentication event that is being captured by the event log (common values:Interactive, Network, RemoteInteractive, Unlock).</td>
+</tr>
+<tr>
+  <td style="text-align:left">MachineAccountQuota</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ms-DS-MachineAccountQuota domain attribute was modified. Numeric value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MachineInventory</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about the hardware configuration and software environment of the computer where the event is being generated. It can include different data points, for instance: the make and model of the computer, the amount of RAM or storage space available, the version numbers of various software applications, etc).</td>
+</tr>
+<tr>
+  <td style="text-align:left">MachineLogon</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about a successful logon event in the machine.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ManagementGroupName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Additional information based on the resource type.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MandatoryLabel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID of integrity label which was assigned to the new process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MaxPasswordAge</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The period of time (in days) that a password can be used before the system requires the user to change it.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MemberName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user account that was involved in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MemberSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The security identifier (SID) associated with the user account that was involved in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MinPasswordAge</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The period of time (in days) that a password must be used before the system requires the user to change it.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MinPasswordLength</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The least number of characters that can make up a password for a user account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MixedDomainMode</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The domain mode of a system or domain controller.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NASIdentifier</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The identifier of the network access server (NAS) that was involved in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NASIPv4Address</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IPv4Address of the network access server (NAS) that was involved in the event, if applicable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NASIPv6Address</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IPv6Address of the network access server (NAS) that was involved in the event, if applicable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NASPort</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">the port on the network access server that was used in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NASPortType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">the type of network access server (NAS) used in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkPolicyName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the network policy associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewDate</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">New date in UTC time zone. The format is YYYY-MM-DD.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewMaxUsers</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The new maximum number of users allowed for a resource in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewProcessId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Hexadecimal Process ID of the new process. Process ID (PID) is a number used by the operating system to uniquely identify an active process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Full path and the name of the executable for the new process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewRemark</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The new value of network share 'Comments:' field. Has 'N/A' value if it isn't set.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewShareFlags</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The share flags associated with a resource in the event, for instance: information on whether the resource is read-only or read/write, whether it is hidden, and other parameters that can affect access and permissions.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewTime</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">New time that was set in UTC time zone. The format is YYYY-MM-DDThh:mm:ss.nnnnnnnZ</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewUacValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies flags that control password, lockout, disable/enable, script, and other behavior for the user account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">New value for changed registry key value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NewValueType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">New type of changed registry key value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ObjectName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name and other identifying information for the object for which access was requested. For example, for a file, the path would be included.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ObjectServer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Contains the name of the Windows subsystem calling the routine.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ObjectType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of an object that was accessed during the operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ObjectValueName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of modified registry key value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OemInformation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original equipment manufacturer (OEM) associated with a device or system in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldMaxUsers</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The previous maximum number of users allowed for a resource in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldRemark</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">the old value of network share 'Comments:' field. Has 'N/A' value if it isn't set.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldShareFlags</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The previous share flags associated with a resource in the event, for instance: information on whether the resource is read-only or read/write, whether it is hidden, and other parameters that can affect access and permissions.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldUacValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies flags that control password, lockout, disable/enable, script, and other behavior for the user account. This parameter contains the previous value of userAccountControl attribute of user object.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Old value for changed registry key value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OldValueType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Old type of changed registry key value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Opcode</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The opcode element is defined by the SystemPropertiesType complex type.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of operation which was performed on an object</td>
+</tr>
+<tr>
+  <td style="text-align:left">PackageName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the LAN Manager sub-package (NTLM-family protocol name) that was used during logon.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ParentProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the parent process associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PasswordHistoryLength</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">\Security Settings\Account Policies\Password Policy\Enforce password history&quot; group policy. Numeric value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PasswordLastSet</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Last time the account's password was modified.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PasswordProperties</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The password policies or properties associated with the event, for example: password length, complexity and expiration date.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PreviousDate</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The previous date associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PreviousTime</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Previous time in UTC time zone. The format is YYYY-MM-DDThh:mm:ss.nnnnnnnZ.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PrimaryGroupId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Relative Identifier (RID) of user's object primary group.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PrivateKeyUsageCount</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The number of times a private key has been used.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PrivilegeList</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The privileges, including user, group, or system privileges associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Process</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the process that generates the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies the process that generated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Full path and the name of the executable for the process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProfilePath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies a path to the account's profile. This value can be a null string, a local absolute path, or a UNC path.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Properties</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Depends on Object Type. This field can be empty or contain the list of the object properties that were accessed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProtocolSequence</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about the protocol used for an authentication attempt.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProxyPolicyName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the policy that was used to configure the proxy server for connecting to the network.</td>
+</tr>
+<tr>
+  <td style="text-align:left">QuarantineHelpURL</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">URL that provides help with troubleshooting a network quarantine issue.</td>
+</tr>
+<tr>
+  <td style="text-align:left">QuarantineSessionID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier of the session where the file was assessed for quarantine.</td>
+</tr>
+<tr>
+  <td style="text-align:left">QuarantineSessionIdentifier</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier of the session where the file was assessed for quarantine.</td>
+</tr>
+<tr>
+  <td style="text-align:left">QuarantineState</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">It shows whether the file is quarantined.</td>
+</tr>
+<tr>
+  <td style="text-align:left">QuarantineSystemHealthResult</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Report that shows the status of the files that have been quarantined.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RelativeTargetName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Relative name of the accessed target file or folder. This file-path is relative to the network share. If access was requested for the share itself, then this field appears as &quot;&quot;.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteIpAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP address of the computer that initiated a remote connection.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemotePort</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The port number of the remote computer that initiated a connection.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Requester</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The event requester identifier.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier that's associated with particular requests, such as those made over HTTP.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RestrictedAdminMode</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Only populated for RemoteInteractive logon type sessions. This is a Yes/No flag indicating if the credentials provided were passed using Restricted Admin mode. Restricted Admin mode was added in Win8.1/2012R2 but this flag was added to the event in Win10.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RowsDeleted</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The number of rows that were deleted as a part of a particular operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SamAccountName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">logon name for account used to support clients and servers from previous versions of Windows (pre-Windows 2000 logon name).</td>
+</tr>
+<tr>
+  <td style="text-align:left">ScriptPath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies the path of the account's logon script.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SecurityDescriptor</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about the security settings and permissions of a particular object or resource.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceAccount</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The security context that the service will run as when started.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceFileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates the type of service that was registered with the Service Control Manager.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of installed service.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceStartType</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Contains information about how a particular service should be started, whether it should be started automatically or manually.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates the type of service that was registered with the Service Control Manager.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SessionName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the session to which the user was reconnected.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShareLocalPath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The local path of accessed network share.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShareName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of accessed network share. The format is: *\SHARE_NAME.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SidHistory</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Contains previous SIDs used for the object if the object was moved from another domain.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceComputerId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier assigned to each computer in a Windows domain.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">Status</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The reason why logon failed. For this event, it typically has '0xC0000234' value. The most common status codes are listed in Table 12. Windows logon status codes.</td>
+</tr>
+<tr>
+  <td style="text-align:left">StorageAccount</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Sets the storage account access key.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubcategoryGuid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique GUID of changed subcategory.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubcategoryId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for a specific type of the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Subject</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about the security principal (for instance: user account) that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubjectAccount</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about the account that is initiating the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubjectDomainName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about the domain or workgroup to which the subject account belongs.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubjectKeyIdentifier</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for a particular certificate subject.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubjectLogonId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the logon session associated with the subject account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubjectMachineName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information about the machine or system from which the event was created.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubjectMachineSID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The security identifier (SID) for the machine that generated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubjectUserName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the user account that generated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubjectUserSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The security identifier (SID) for the user account that generated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SubStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Additional information about logon failure. The most common substatus codes listed in the 'Table 12. Windows logon status codes'.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SystemProcessId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Identifies the process that generated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SystemThreadId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Identifies the thread that generated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SystemUserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the user who is responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TableId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The specific data table identifier the event data is stored in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetAccount</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The account targeted by the event (user name, computer name, etc).</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetDomainName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the domain that the target account belongs to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetInfo</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Additional information about the event target (for example: the path to a file or folder, the name of a registry key, etc).</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetLinkedLogonId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information that helps to link related events together by their logon attempt IDs. It can be useful in keeping all relevant events organized, tracking activity across multiple sessions, and identifying the attack source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetLogonGuid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A globally unique identifier (GUID) associated with the logon session related to the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetLogonId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier associated with the logon session related to the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetOutboundDomainName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The domain that the account specified in the TargetAccount field was authenticated against during an outbound authentication attempt.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetOutboundUserName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the user account that was authenticated during an outbound authentication attempt.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetServerName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the server on which the new process was run. Has &quot;localhost&quot; value if the process was run locally.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The security identifier (SID) of the server on which the new process was run.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetUser</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user account identifier that generated the new process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetUserName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the user account that generated the new process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetUserSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The security identifier (SID) associated with the user or resource involved in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Task</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The task defined in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TemplateContent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The content of the event message or notification in a structured form.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TemplateDSObjectFQDN</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">FQDN of the DS object that represents the GPO template.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TemplateInternalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The internal name of the GPO template.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TemplateOID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">the unique identifier for the template that was used to create the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TemplateSchemaVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Version of the template schema that defines the data to include with an event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TemplateVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Version of the template that defines the data to include with an event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time stamp when the event was generated on the computer.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TokenElevationType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of token that was assigned to a new process in accordance with User Account Control Policy.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TransmittedServices</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The list of transmitted services. Transmitted services are populated if the logon was a result of a S4U (Service For User) logon process. S4U is a Microsoft extension to the Kerberos Protocol to allow an application service to obtain a Kerberos service ticket on behalf of a user - most commonly done by a front-end website to access an internal resource on behalf of a user. For more information about S4U, seehttps://msdn.microsoft.com/library/cc246072.aspx.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserAccountControl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Shows the list of changes in userAccountControl attribute. You will see a line of text for each change.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserParameters</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">If you change any setting using Active Directory Users and Computers management console in Dial-in tab of user's account properties, then you will see &lt;value changed, but not displayed&gt; in this field. For local accounts, this field is not applicable and always has <value not set> value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserPrincipalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Internet-style login name for the account, based on the Internet standard RFC 822. By convention this should map to the account's email name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserWorkstations</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Contains the list of NetBIOS or DNS names of the computers from which the user can logon. Each computer name is separated by a comma. The name of a computer is the sAMAccountName property of a computer object.</td>
+</tr>
+<tr>
+  <td style="text-align:left">VendorIds</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">'Hardware Ids' attribute of device. To see device properties, start Device Manager, open specific device properties, and click 'Details'.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Version</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Contains the version number of the event's definition.</td>
+</tr>
+<tr>
+  <td style="text-align:left">VirtualAccount</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A 'Yes' or 'No' flag, which indicates if the account is a virtual account (e.g., 'Managed Service Account'), which was introduced in Windows 7 and Windows Server 2008 R2 to provide the ability to identify the account that a given Service uses, instead of just using 'NetworkService'.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Workstation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the machine that was used to perform the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">WorkstationName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Machine name from which a logon attempt was performed.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/securityevent">SecurityEvent Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="content-items-using-this-table">Content Items Using This Table (5)</h2>
+<h3 id="analytic-rules">Analytic Rules (5)</h3>
+<p><strong>GitHub Only:</strong></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Analytic Rule</th>
+  <th style="text-align:left">Selection Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-ad-user-enabled-and-password-not-set-within-48-hours-b47c429c-2ee2-4411-ab27-bee65587b3a8-098e47a9.html">AD user enabled and password not set within 48 hours</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-multiple-password-reset-by-user-562d91da-1cef-4cb6-9fdb-eacc1963ad9c-e29265f8.html">Multiple Password Reset by user</a></td>
+  <td style="text-align:left"><code>EventID in &quot;4723,4724&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-non-domain-controller-active-directory-replication-d3997945-0ac4-4917-afa1-b40c4a4f9f5c-81af4508.html">Non Domain Controller Active Directory Replication</a></td>
+  <td style="text-align:left"><code>AccountType != &quot;Machine&quot;</code><br><code>EventID in &quot;4624,4662&quot;</code><br><code>LogonType == &quot;3&quot;</code><br><code>ObjectServer == &quot;DS&quot;</code><br><code>Properties has &quot;1131f6aa-9c07-11d1-f79f-00c04fc2dcd2&quot;</code><br><code>Properties has &quot;1131f6ad-9c07-11d1-f79f-00c04fc2dcd2&quot;</code><br><code>Properties has &quot;89e95b76-444d-4c62-991a-0facbeda640c&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-security-event-log-cleared-aed11b0b-c1a0-4ea5-9d33-2e02f06f5bdc-8ee34c39.html">Security Event Log Cleared</a></td>
+  <td style="text-align:left"><code>EventID == &quot;1102&quot;</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-user-account-added-to-built-in-domain-local-or-global-group-120d393a-5a36-4e98-84d6-53e4178c1e09-dfda0e65.html">User account added to built in domain local or global group</a></td>
+  <td style="text-align:left"><code>AccountType == &quot;User&quot;</code><br><code>EventID in &quot;4728,4732,4756&quot;</code><br><code>MemberName != &quot;-&quot;</code><br><code>MemberName contains &quot;-&quot;</code><br><code>TargetSid != &quot;S-1-5-32-545&quot;</code><br><code>TargetSid !in &quot;S-1-5-32-555&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.securityinsights/securityinsights</code></li>
+<li><code>microsoft.compute/virtualmachines</code></li>
+<li><code>microsoft.conenctedvmwarevsphere/virtualmachines</code></li>
+<li><code>microsoft.azurestackhci/virtualmachines</code></li>
+<li><code>microsoft.scvmm/virtualmachines</code></li>
+<li><code>microsoft.compute/virtualmachinescalesets</code></li>
+</ul>
+<h2 id="selection-criteria-summary">Selection Criteria Summary (4 criteria, 4 total references)</h2>
+<p>References by type: 0 connectors, 4 content items, 0 ASIM parsers, 0 other parsers.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Selection Criteria</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>EventID in &quot;4723,4724&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>AccountType != &quot;Machine&quot;</code><br><code>EventID in &quot;4624,4662&quot;</code><br><code>LogonType == &quot;3&quot;</code><br><code>ObjectServer == &quot;DS&quot;</code><br><code>Properties has &quot;1131f6aa-9c07-11d1-f79f-00c04fc2dcd2&quot;</code><br><code>Properties has &quot;1131f6ad-9c07-11d1-f79f-00c04fc2dcd2&quot;</code><br><code>Properties has &quot;89e95b76-444d-4c62-991a-0facbeda640c&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>EventID == &quot;1102&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>AccountType == &quot;User&quot;</code><br><code>EventID in &quot;4728,4732,4756&quot;</code><br><code>MemberName != &quot;-&quot;</code><br><code>MemberName contains &quot;-&quot;</code><br><code>TargetSid != &quot;S-1-5-32-545&quot;</code><br><code>TargetSid !in &quot;S-1-5-32-555&quot;</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Total</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>4</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>0</strong></td>
+  <td style="text-align:center"><strong>4</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="accounttype">AccountType</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>!= Machine</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>User</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="eventid">EventID</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>4723</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>4724</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>4624</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>4662</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>1102</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>4728</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>4732</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>4756</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="logontype">LogonType</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>3</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="membername">MemberName</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>!= -</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>contains -</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="objectserver">ObjectServer</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>DS</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>has 1131f6aa-9c07-11d1-f79f-00c04fc2dcd2</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>has 1131f6ad-9c07-11d1-f79f-00c04fc2dcd2</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>has 89e95b76-444d-4c62-991a-0facbeda640c</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="targetsid">TargetSid</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>!= S-1-5-32-545</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>!= S-1-5-32-555</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>
