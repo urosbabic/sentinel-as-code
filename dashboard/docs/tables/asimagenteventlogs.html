@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASimAgentEventLogs &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="asimagenteventlogs">ASimAgentEventLogs</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for ASimAgentEventLogs table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Normalized</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/asimagenteventlogs">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (80 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/asimagenteventlogs">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActingAppId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The identifier of the application that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActingApplicationEntityKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The entity key associated with the acting application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActingAppName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the application that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActingAppType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the application that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUserAdditionalIds</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional identifiers associated with the actor user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUserEntityKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The entity key associated with the actor user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the actor user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUserIdType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the actor user identifier.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUsername</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The username of the actor.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUsernameType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the actor username.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUserScope</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The scope of the actor user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActorUserScopeId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The scope identifier of the actor user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalEntities</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional entities associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalFields</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional information not covered by other fields, stored as key-value pairs.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcEntityKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The entity key associated with the device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventCount</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The number of events aggregated in this record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventEndTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time at which the event ended.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventErrorDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details about any error that occurred during the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventFinishReasons</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">The reasons for the event completion.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalErrorType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original error type as provided by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalRequestDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original request details as provided by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalResultDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original result details as provided by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original event type as provided by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalUid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original unique identifier of the event as provided by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOutputType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the event output.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventProduct</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The product that generated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventRequestFrequencyPenalty</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The frequency penalty parameter used in the event request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventRequestId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the request associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventRequestPresencePenalty</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The presence penalty parameter used in the event request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventRequestSeed</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The seed parameter used in the event request for reproducibility.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventRequestTemperature</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The temperature parameter used in the event request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventRequestTopP</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The top-p (nucleus sampling) parameter used in the event request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventResponseId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the response associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventSchema</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the ASIM schema for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventSchemaVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The version of the ASIM schema used.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventSessionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the event session.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventSessionName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the event session.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventStartTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time at which the event started.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventThoughtProcessDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details about the thought process or reasoning during the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventThoughtProcessId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the thought process associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventUid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventVendor</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The vendor of the product that generated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InputTokensUsed</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of input tokens consumed during the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ModelName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the model used in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ModelProviderName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the model provider.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OutputTokensUsed</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of output tokens generated during the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PlatformTargetAgentDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A description of the platform target agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PlatformTargetAgentId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the platform target agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PlatformTargetAgentName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the platform target agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PlatformTargetOriginalAgentType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original type of the platform target agent as reported by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcAgentBlueprintId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The blueprint identifier of the source agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcAgentDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A description of the source agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcAgentEntityKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The entity key associated with the source agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcAgentId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the source agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcAgentName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the source agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcAgentOriginalType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original type of the source agent as reported by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcFQDN</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The fully qualified domain name of the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcIpAddr</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP address of the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcPortNumber</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The port number of the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetAgentBlueprintId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The blueprint identifier of the target agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetAgentDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A description of the target agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetAgentEntityKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The entity key associated with the target agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetAgentId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the target agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetAgentName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the target agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetAgentOriginalType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original type of the target agent as reported by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetAgentUserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user identifier associated with the target agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetAgentUsername</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The username associated with the target agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The timestamp (UTC) of when the log was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ToolDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A description of the tool used in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ToolId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the tool used in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ToolName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the tool used in the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ToolOriginalType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original type of the tool as reported by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/asimagenteventlogs">ASimAgentEventLogs Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.securityinsights/agenteventnormalized</code></li>
+</ul>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

@@ -9,6 +9,26 @@ Automated **Detection-as-Code** and Content Deployment pipeline for **Microsoft 
 
 ---
 
+## Solutions Analyzer dashboard
+
+The [dashboard snapshot](dashboard/index.html) is based on Microsoft
+[Solutions Analyzer](https://github.com/Azure/Azure-Sentinel/tree/master/Tools/Solutions%20Analyzer)
+and was generated from repository commit `b742592` on December 24, 2026.
+Once GitHub Pages is enabled with **GitHub Actions** as the source, it is
+published at <https://urosbabic.github.io/sentinel-as-code/>.
+
+This is a static snapshot, not an automatically refreshed analysis. It covers
+the `MicrosoftSentinel/Detections` YAML files (excluding the template), its
+workbooks, and the UniFi workbook. The UniFi directories are treated as
+solutions for this experiment; connectors, parsers, and other repository
+content are not comprehensively analyzed. The table inventory also includes
+Microsoft reference data. Marketplace availability was not checked.
+
+The analyzer is provided by Microsoft under the
+[MIT License](dashboard/MICROSOFT-LICENSE.txt).
+
+---
+
 ## 🎯 Project Overview
 
 This repository implements a production-grade **Detection-as-Code** operating model for Microsoft Sentinel. Instead of manually authoring, tuning, and deploying detection rules directly in the Azure / Defender portal, all security content is treated as code:

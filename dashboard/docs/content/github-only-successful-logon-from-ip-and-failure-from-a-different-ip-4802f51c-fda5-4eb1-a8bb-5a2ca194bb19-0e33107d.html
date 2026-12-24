@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Successful logon from IP and failure from a different IP &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#content" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="successful-logon-from-ip-and-failure-from-a-different-ip">Successful logon from IP and failure from a different IP</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#content">Back to Content Index</a></p>
+<hr />
+<p>Identifies when a user account successfully logs onto an Azure App from one IP and within 10 mins failed to logon to the same App via a different IP. This may indicate a malicious attempt at password guessing based on knowledge of the users account.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Type</strong></td>
+  <td style="text-align:left">Analytic Rule</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Solution</strong></td>
+  <td style="text-align:left">GitHub Only</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>ID</strong></td>
+  <td style="text-align:left"><code>4802f51c-fda5-4eb1-a8bb-5a2ca194bb19</code></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Severity</strong></td>
+  <td style="text-align:left">Medium</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Status</strong></td>
+  <td style="text-align:left">Disabled</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Kind</strong></td>
+  <td style="text-align:left">Scheduled</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Tactics</strong></td>
+  <td style="text-align:left">CredentialAccess, InitialAccess</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Techniques</strong></td>
+  <td style="text-align:left">T1110, T1078</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Required Connectors</strong></td>
+  <td style="text-align:left"><span>AzureActiveDirectory</span></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Source</strong></td>
+  <td style="text-align:left"><a href="https://github.com/urosbabic/sentinel-as-code/blob/b7425920817935860050f186a9a158aee1a9839d/MicrosoftSentinel/Detections/MicrosoftEntraID/successful_logon_different_ip_failure_detection_rule.yaml">View on GitHub</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="analytic-rules.html">Back to Analytic Rules</a></p>
+
+</div>
+
+</body>
+</html>

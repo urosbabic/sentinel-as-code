@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCPIAM &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="gcpiam">GCPIAM</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for GCPIAM table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">GCP</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/gcpiam">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (97 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/gcpiam">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationInfoPrincipalSubject</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Subject associated with the authenticated principal in the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthInfoPrincipalEmail</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email address associated with the principal (e.g., user, service account) performing the action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthInfoPrincipalSubject</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The subject or identifier associated with the principal performing the action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthInfoServiceAccountDelegationInfo</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Delegation information for a service account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthorizationInfo</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Information related to the authorization of the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">GCPResourceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the resource involved in the request or logged event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">GCPResourceType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of resource involved in the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InsertId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the log entry, typically used for deduplication.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LogName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the log in which the entry resides.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MetadataIdentityDelegationChain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A chain of delegated identities for the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MetadataMappedPrincipal</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Mapped principal in the metadata.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MetadataType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of metadata being provided.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MethodName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the method being invoked.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NumResponseItems</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The number of items returned in the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationFirst</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Boolean indicating whether this is the first operation in a sequence.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationLast</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Boolean indicating whether this is the last operation in a sequence.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationProducer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The producer (system or service) that initiated the operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PayloadType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of payload being processed or transmitted.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReceiveTimestamp</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Timestamp representing the time when the log entry was received by the system.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestAccountId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Account ID associated with the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestFullResourceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Full name of the resource requested.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestGrantType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The grant type associated with the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestIncludeInactiveApiRoles</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Boolean indicating whether inactive API roles should be included in the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestKeyTypes</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Types of keys involved in the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestMetadataCallerIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP address from which the request originated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestMetadataCallerSuppliedUserAgent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user-agent String provided by the caller during the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestMetadataRequestAttributesTime</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Time-related attributes of the request metadata.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestOptionsRequestedPolicyVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The version of the policy requested.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestPageSize</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The size of the page requested in a paginated request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestPageToken</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Token for pagination in the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestParent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The parent resource of the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestPolicyAuditConfigs</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Configuration for auditing in the request policy.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestPolicyBindings</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Binding configurations associated with the request policy.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestPolicyEtag</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ETag value for the request policy.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestPrivateKeyType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of private key being used in the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestRemoveDeletedServiceAccounts</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Boolean indicating if deleted service accounts should be removed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestRequestedTokenType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of token requested.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestResource</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The resource being requested.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestRoleDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Description of the role being requested.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestRoleId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier for the role.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestRoleIncludedPermissions</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Permissions included in the role in the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestRoleTitle</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Title of the role being requested.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestServiceAccountDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Description of the service account being requested.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestServiceAccountDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Display name of the service account being requested.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestShowDeleted</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Boolean indicating if deleted items should be included in the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestSkipVisibilityCheck</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Boolean indicating whether the visibility check for the request should be skipped.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestSubjectTokenType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of subject token being used in the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of request being made.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestUpdateMaskPaths</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The paths to be updated in the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestView</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The view or perspective for the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceLabelsEmailId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Email identifier associated with the resource.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceLabelsLocation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The geographical or logical location of the resource.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceLabelsMethod</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The method associated with the resource, often used for filtering or categorization.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceLabelsProjectId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Project ID for the resource being accessed or logged.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceLabelsRoleName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the role associated with the resource.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceLabelsService</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The service to which the resource belongs.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceLabelsTopicId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The topic ID associated with the resource.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceLabelsUniqueId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceLabelsVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The version of the resource being logged.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseAuditConfigs</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Audit configurations in the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseBindings</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The bindings used in the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Description of the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Display name associated with the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseEmail</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Email associated with the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseEtag</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ETag value for the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseGroupName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The group name for the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseGroupTitle</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The title of the group in the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseIncludedPermissions</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Permissions included in the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseKeyAlgorithm</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The key algorithm used in the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseKeyOrigin</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The origin of the key in the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseKeyType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of key used in the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name associated with the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseOauth2ClientId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">OAuth2 client ID associated with the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponsePrivateKeyType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of private key used in the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseProjectId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Project ID associated with the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseTitle</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Title associated with the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of response being returned.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseUniqueId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseValidAfterTimeSeconds</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Time in seconds after which the response becomes valid.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseValidBeforeTimeSeconds</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Time in seconds before the response becomes valid.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceDataPermissionDeltaAddedPermissions</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Permissions that were added in the service data policy.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceDataPermissionDeltaRemovedPermissions</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Permissions that were removed in the service data policy.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceDataPolicyDeltaBindingDeltas</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Changes to policy bindings in the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceDataType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of service data being logged.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the service that generated the log entry.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Severity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The severity level of the log entry or request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">StatusCode</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The HTTP or operation status code for the response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">StatusMessage</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The message associated with the status code.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Timestamp representing the time at which the log entry was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Timestamp</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The timestamp when the log entry or event occurred.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/gcpiam">GCPIAM Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

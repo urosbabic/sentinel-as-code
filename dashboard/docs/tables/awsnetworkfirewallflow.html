@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWSNetworkFirewallFlow &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="awsnetworkfirewallflow">AWSNetworkFirewallFlow</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for AWSNetworkFirewallFlow table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">AWS</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/awsnetworkfirewallflow">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (32 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/awsnetworkfirewallflow">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">Ack</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the ACK flag is set in the TCP packet (true/false).</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppProto</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The application layer protocol detected (e.g., HTTP, HTTPS, DNS).</td>
+</tr>
+<tr>
+  <td style="text-align:left">AvailabilityZone</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The AWS Availability Zone where the firewall instance is located.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The destination IP address of the packet.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestPort</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The destination port to which the packet was sent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Ecn</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the ECN flag is set in the TCP packet (true/false).</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventTimestamp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The epoch timestamp of when the event occurred.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of event recorded (e.g., flow, alert, drop, pass).</td>
+</tr>
+<tr>
+  <td style="text-align:left">Fin</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the FIN flag is set in the TCP packet (true/false).</td>
+</tr>
+<tr>
+  <td style="text-align:left">FirewallName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the AWS Network Firewall instance generating the log.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FlowId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the network flow related to this event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetFlowAge</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The duration of the network flow in seconds.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetFlowBytes</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The total number of bytes transferred in the network flow.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetFlowEnd</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The timestamp when the network flow ended.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetFlowMaxttl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The maximum Time-to-Live (TTL) observed in the network flow.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetFlowMinttl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The minimum Time-to-Live (TTL) observed in the network flow.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetFlowPkts</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The number of packets in the network flow.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetFlowStart</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The timestamp when the network flow started.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Proto</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The protocol used (e.g., TCP, UDP, ICMP).</td>
+</tr>
+<tr>
+  <td style="text-align:left">Psh</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the PSH flag is set in the TCP packet (true/false).</td>
+</tr>
+<tr>
+  <td style="text-align:left">Rst</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the RST flag is set in the TCP packet (true/false).</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The source IP address of the packet that triggered the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SrcPort</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The source port from which the packet originated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Syn</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the SYN flag is set in the TCP packet (true/false).</td>
+</tr>
+<tr>
+  <td style="text-align:left">TCPFlags</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The TCP flags observed in the packet</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The timestamp when the log entry was created in AWS Network Firewall.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Timestamp</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The exact timestamp when the event was captured.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/awsnetworkfirewallflow">AWSNetworkFirewallFlow Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

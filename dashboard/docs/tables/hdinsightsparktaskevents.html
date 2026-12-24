@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HDInsightSparkTaskEvents &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="hdinsightsparktaskevents">HDInsightSparkTaskEvents</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for HDInsightSparkTaskEvents table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Azure Resources</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/hdinsightsparktaskevents">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (55 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/hdinsightsparktaskevents">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">ApplicationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The application ID of the application producing the record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AttemptId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of task attempt.</td>
+</tr>
+<tr>
+  <td style="text-align:left">BytesRead</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number bytes read during the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">BytesWritten</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of bytes written by the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClusterDnsName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The DNS name of the cluster running the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClusterTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The tenant ID of the cluster running the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DiskBytesSpilled</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of disk bytes spilled.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EndReason</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Reason why the task ended.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExecutorCPUTime</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The CPU time consumed by the task executor.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExecutorDeserializeCPUTime</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The CPU time the task executor spent deserializing.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExecutorDeserializeTime</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The time the task executor spent deserializing.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExecutorId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID executor.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExecutorRunTime</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The time task executor spent running.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Failed</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Boolean describing whether the task failed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FinishTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time (UTC) the task finished.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Host</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The FQDN of the host running the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InputMetrics</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The metrics associated with the task input.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IpAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP Address of the node running the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">JvmGcTime</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The time the JVM spent garbage collecting.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Killed</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Boolean describing whether the task was killed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LaunchTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time (UTC) the task was launched.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MemoryBytesSpilled</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The bytes of memory spilled.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NumUpdatedBlockStatuses</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number updated block statuses during the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OutputMetrics</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The metrics associated with the task output.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PeakExecutionMemory</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The peak amount of memory used during execution.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RecordsRead</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of records read during the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RecordsWritten</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of records written by the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Region</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The region of the cluster running the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultSerializationTime</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The serialization time spent while getting the result.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultSize</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Size of the result.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Role</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of node running the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SchedulerDelay</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The amount of delay the scheduler experienced.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShuffleBytesWritten</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The bytes written during the shuffle task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShuffleFetchWaitTime</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The time spent waitng for fetching.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShuffleLocalBlocksFetched</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of local blocks fethced during the shuffle task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShuffleReadMetrics</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The metrics associated with shuffle reads.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShuffleRecordsWritten</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of records written during the shuffle task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShuffleRemoteBlocksFetched</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of remote blocks fethced during the shuffle task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShuffleTotalBlocksFetched</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of blocks fethced during the shuffle task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShuffleTotalBytesRead</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number bytes read during the shuffle task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShuffleWriteMetrics</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The metrics associated with shuffle writes.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShuffleWriteTime</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The time spent writing during the shuffle task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">StageId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the stage associated with the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TaskId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the task.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TaskType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The task type.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The timestamp (UTC) of when the log was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UpdatedBlocks</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of updated blocks.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserSubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The subscription ID of the cluster running the task</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/hdinsightsparktaskevents">HDInsightSparkTaskEvents Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.hdinsight/clusters</code></li>
+</ul>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

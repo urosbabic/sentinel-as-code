@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCServiceUpdateStatus &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="ucserviceupdatestatus">UCServiceUpdateStatus</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for UCServiceUpdateStatus table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">-</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/ucserviceupdatestatus">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (37 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/ucserviceupdatestatus">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">AzureADDeviceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A GUID corresponding to the AAD Tenant to which the device belongs.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AzureADTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A GUID corresponding to this device's AAD Device ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">CatalogId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Catalog ID for update.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeploymentApprovedTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The datetime of when the update deployment was approved.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeploymentId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The identifier of the Deployment that is targeting this update to this device, else empty.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeploymentIsExpedited</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Whether this content is being expedited by WUfB DS.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeploymentName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Friendly name of the created deployment.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeploymentRevokeTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The datetime of when the update deployment was Revoked.</td>
+</tr>
+<tr>
+  <td style="text-align:left">GlobalDeviceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Microsoft internal Global Device Identifier</td>
+</tr>
+<tr>
+  <td style="text-align:left">OfferReadyTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">DateTime of OfferReady transition. If empty, not yet been Offered.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PolicyCreatedTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The datetime of when the policy was created.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PolicyId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The policy identifier targeting the update to this device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PolicyName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Friendly name of the created update policy.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProjectedOfferReadyTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Projected time update will be Offered to device. If empty, unknown.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceState</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">High-level state of update's status relative to device, service-side.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceSubstate</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Last-known state of this update relative to the device, from the client (the device's WDD).</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceSubstateRank</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Ranking of Substates for sequential ordering in funnel-type views. The rankings between ServiceSubstate and ClientSubstate can be used together.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceSubstateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">DateTime of last ServiceSubstate transition.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetBuild</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The full build of the content this DeviceUpdateEvent is tracking. For Windows 10 updates, this would correspond to the full build (10.0.14393.385).</td>
+</tr>
+<tr>
+  <td style="text-align:left">TargetVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The target OS Version - eg, 1909.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Time at which this event is generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UdpateIsSystemManifest</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Signifies if update is a system manifest.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UpdateCategory</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of content this DeviceUpdateEvent is tracking.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UpdateClassification</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Whether this content is an Upgrade (FU), Security (QU), NonSecurity (QU).</td>
+</tr>
+<tr>
+  <td style="text-align:left">UpdateDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The long-form display name for the given update. Varies on content type (FU/QU).</td>
+</tr>
+<tr>
+  <td style="text-align:left">UpdateId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Update ID of the targeted update.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UpdateManufacturer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Manufacturer of update. Microsoft for WU FU/QU, for D&amp;F name of driver manufacturer e.g. NVIDIA.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UpdateProvider</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Update provider of drivers and firmware, eg. Microsoft.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UpdateRecommendedTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The datetime of when the update was recomemnded to the device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UpdateReleaseTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">DateTime of update's release date.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UpdateVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Update version of drivers and firmware.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UpdateVersionTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Update version time of drivers and firmware.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/ucserviceupdatestatus">UCServiceUpdateStatus Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

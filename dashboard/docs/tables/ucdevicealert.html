@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCDeviceAlert &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="ucdevicealert">UCDeviceAlert</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for UCDeviceAlert table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">-</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/ucdevicealert">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (25 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/ucdevicealert">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertClassification</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Whether this Alert is an Error, a Warning, or Informational.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertData</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">An optional string formatted as a json payload containing metadata for the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of this Alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertRank</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Integer ranking of Alert for prioritization during troubleshooting.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Whether this Alert is Active, Resolved, or Deleted.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertSubtype</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Subtype of Alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of Alert this is, ClientUpdateAlert, ServiceUpdateAlert. Indicates which fields will be present.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AzureADDeviceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A GUID corresponding to the AAD Tenant to which the device belongs.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AzureADTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A GUID corresponding to this device's AAD Device ID.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Description</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A localized string translated from a combination of other Alert fields + language preference that describes the issue in detail.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Device's given name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ErrorCode</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Error Code, if any, that triggered this Alert. In the case of Client-based explicit alerts, error codes can have extended error codes, which are appended to the error code with a underscore separator.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ErrorSymName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The symbolic name that maps to the Error Code, if any. Otherwise empty.</td>
+</tr>
+<tr>
+  <td style="text-align:left">GlobalDeviceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Microsoft internal Global Device Identifier.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Recommendation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A localized string translated from RecommendedAction, Message, and other fields (depending on source of Alert) that provides a recommended action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResolvedTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time this alert was resolved, else empty.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SCCMClientId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A GUID corresponding to the SCCM Client ID on the device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">StartTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time this alert was activated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Time at which this event is generated and logged.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">URL</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">An optional URL to get more in-depth information related to this alert.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/ucdevicealert">UCDeviceAlert Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

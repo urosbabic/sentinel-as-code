@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetworkAccessTraffic &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="networkaccesstraffic">NetworkAccessTraffic</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for NetworkAccessTraffic table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">IT &amp; Management Tools, Network, Security</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (95 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccessType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of accessed application. Access type options: QuickAccess, PrivateAccess.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Action</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The action taken on the network session. Allowed, Denied.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AgentVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The version of the agent connecting.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AIAgentId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the AI agent associated with the traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AIAgentName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the AI agent associated with the traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AIDetectionConfidence</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Confidence level of the AI detection result.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AIDetectionEvidence</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Evidence details for the AI detection result.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Destination Application ID accessed in Azure AD during the transaction.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppSegmentId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Destination Application segment ID from Azure AD accessed during the transaction.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CloudAppCatalogId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The id of the application in the saas application catalog.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CloudAppCategories</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The category list of the cloud application (i.e social media, search, generative AI).</td>
+</tr>
+<tr>
+  <td style="text-align:left">CloudAppCategory</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The category of the cloud application (i.e social media, search, generative AI).</td>
+</tr>
+<tr>
+  <td style="text-align:left">CloudAppComplianceScore</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The compliance score of the application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CloudAppGeneralScore</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The general score of the application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CloudAppLegalScore</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The legal score of the application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CloudAppLoginUser</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The username that was used to log into the application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CloudAppName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the application (i.e chatGPT, SalesForce, Bing).</td>
+</tr>
+<tr>
+  <td style="text-align:left">CloudAppRiskScore</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The risk score of the application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConnectionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier representing the connection this traffic log was initiated from.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConnectionStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Status of a connection. Status options: Open, Active, Closed.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConnectorId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Private access connector ID.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConnectorIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Private access connector IP.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConnectorName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Private access connector name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Description</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Additional details describing the traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationFqdn</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The destination device hostname, including domain information when available.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP address of the connection or session destination.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationPort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The destination IP port.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationUrl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Url link of the connection or session destination.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationWebCategories</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The destination FQDN's Web Categories.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceCategory</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Device type the transaction originated from. Client, Branch.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the source device as reported in the record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceOperatingSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The client connecting operating system type.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceOperatingSystemVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The client connecting operating system version.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DnsResponseOrigin</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The origin of the DNS response for the traffic. Possible values: Cache, Onprem.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FilteringProfileId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the Filtering Profile associated with the action performed on traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FilteringProfileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the Filtering Profile associated with the action performed on traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HttpMethod</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The http method used in the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HttpRequestContentType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The content type specified in the HTTP request header.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HttpResponseContentType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The content type specified in the HTTP response header.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HttpUserAgent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user agent string from the HTTP request header.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The process initiating the traffic transaction.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsAgentic</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the traffic was detected as agentic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsTokenAgentic</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the token used in the traffic was issued to an AI agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KerberosClientName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name associated with client during authentication.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KerberosErrorCode</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Kerberos error code (0-81). See KerberosErrorCodeName for corresponding error name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KerberosErrorCodeName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Kerberos error code name. Possible values: KDC_ERR_NONE (0), KDC_ERR_NAME_EXP (1), KDC_ERR_SERVICE_EXP (2), KDC_ERR_BAD_PVNO (3), KDC_ERR_C_OLD_MAST_KVNO (4), KDC_ERR_S_OLD_MAST_KVNO (5), KDC_ERR_C_PRINCIPAL_UNKNOWN (6), KDC_ERR_S_PRINCIPAL_UNKNOWN (7), KDC_ERR_PRINCIPAL_NOT_UNIQUE (8), KDC_ERR_NULL_KEY (9), KDC_ERR_CANNOT_POSTDATE (10), KDC_ERR_NEVER_VALID (11), KDC_ERR_POLICY (12), KDC_ERR_BADOPTION (13), KDC_ERR_ETYPE_NOSUPP (14), KDC_ERR_SUMTYPE_NOSUPP (15), KDC_ERR_PADATA_TYPE_NOSUPP (16), KDC_ERR_TRTYPE_NOSUPP (17), KDC_ERR_CLIENT_REVOKED (18), KDC_ERR_SERVICE_REVOKED (19), KDC_ERR_TGT_REVOKED (20), KDC_ERR_CLIENT_NOTYET (21), KDC_ERR_SERVICE_NOTYET (22), KDC_ERR_KEY_EXPIRED (23), KDC_ERR_PREAUTH_FAILED (24), KDC_ERR_PREAUTH_REQUIRED (25), KDC_ERR_SERVER_NOMATCH (26), KDC_ERR_MUST_USE_USER2USER (27), KDC_ERR_PATH_NOT_ACCEPTED (28), KDC_ERR_SVC_UNAVAILABLE (29), KRB_AP_ERR_BAD_INTEGRITY (31), KRB_AP_ERR_TKT_EXPIRED (32), KRB_AP_ERR_TKT_NYV (33), KRB_AP_ERR_REPEAT (34), KRB_AP_ERR_NOT_US (35), KRB_AP_ERR_BADMATCH (36), KRB_AP_ERR_SKEW (37), KRB_AP_ERR_BADADDR (38), KRB_AP_ERR_BADVERSION (39), KRB_AP_ERR_MSG_TYPE (40), KRB_AP_ERR_MODIFIED (41), KRB_AP_ERR_BADORDER (42), KRB_AP_ERR_BADKEYVER (44), KRB_AP_ERR_NOKEY (45), KRB_AP_ERR_MUT_FAIL (46), KRB_AP_ERR_BADDIRECTION (47), KRB_AP_ERR_METHOD (48), KRB_AP_ERR_BADSEQ (49), KRB_AP_ERR_INAPP_CKSUM (50), KRB_AP_PATH_NOT_ACCEPTED (51), KRB_ERR_RESPONSE_TOO_BIG (52), KRB_ERR_GENERIC (60), KRB_ERR_FIELD_TOOLONG (61), KDC_ERR_CLIENT_NOT_TRUSTED (62), KDC_ERR_KDC_NOT_TRUSTED (63), KDC_ERR_INVALID_SIG (64), KDC_ERR_DH_KEY_PARAMETERS_NOT_ACCEPTED (65), KDC_ERR_CERTIFICATE_MISMATCH (66), KRB_AP_ERR_NO_TGT (67), KDC_ERR_WRONG_REALM (68), KRB_AP_ERR_USER_TO_USER_REQUIRED (69), KDC_ERR_CANT_VERIFY_CERTIFICATE (70), KDC_ERR_INVALID_CERTIFICATE (71), KDC_ERR_REVOKED_CERTIFICATE (72), KDC_ERR_REVOCATION_STATUS_UNKNOWN (73), KDC_ERR_REVOCATION_STATUS_UNAVAILABLE (74), KDC_ERR_CLIENT_NAME_MISMATCH (75), KDC_ERR_KDC_NAME_MISMATCH (76), KDC_ERR_INCONSISTENT_KEY_PURPOSE (77), KDC_ERR_DIGEST_IN_CERT_NOT_ACCEPTED (78), KDC_ERR_PA_CHECKSUM_MUST_BE_INCLUDED (79), KDC_ERR_DIGEST_IN_SIGNED_DATA_NOT_ACCEPTED (80), KDC_ERR_PUBLIC_KEY_ENCRYPTION_NOT_SUPPORTED (81).</td>
+</tr>
+<tr>
+  <td style="text-align:left">KerberosErrorText</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Kerberos error text description.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KerberosMsgType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Kerberos message type number (AS/TGS). Possible values: 10 (AS_REQ), 11 (AS_REP), 12 (TGS_REQ), 13 (TGS_REP).</td>
+</tr>
+<tr>
+  <td style="text-align:left">KerberosNonce</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Random number for request/reply matching.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkProtocol</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The network protocol, IPv6 or IPv4.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OnPremAccount</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Client principal name requesting the ticket.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginHeader</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The origin header value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PolicyId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the policy for which the request was denied by its rule.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PolicyName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the filtering policy associated with the action performed on traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PolicyRuleId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the rule for which the request was denied by.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessArgs</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The process arguments associated with the network request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessingRegion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Region where the request was processed by the backend service.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessTree</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The process tree associated with the network request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Realm</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Kerberos realm of the target service.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReceivedBytes</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of bytes received.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReferrerHeader</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Referer header value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteNetworkId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID from which traffic was sent or received, providing visibility into the origin of the traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Tenant ID that owns the resource.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseCode</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The response code returned from the server.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RuleName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the rule associated with the action performed on traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SentBytes</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The number of bytes sent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServicePrincipalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Target service the client is trying to access.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SessionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier representing the session.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP address from which the connection or session originated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourcePort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The IP port from which the connection originated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The identified threat type associated with the traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The date and time (UTC) that the event was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TlsAction</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The TLS action taken on the traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TlsPolicyId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique token identifier of the TLS policy applied to the traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TlsPolicyName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name for the TLS policy applied to the traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TlsRuleId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier of the TLS rule applied to the traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TlsRuleName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the TLS rule applied to the traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TlsStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The status of the Tls option.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Token3PExpiry</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The expiry date of the access token used to access the private access application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Token3PIssuedAt</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The issued date of the access token used to access the private access application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Token3PUniqueId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique token identifier of the access token used to access the private access application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Token3PValidFrom</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The validity date of the access token used to access the private access application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TrafficType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the target destination traffic.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TransactionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier that representing a roundtrip of request response.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TransportProtocol</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP protocol used by the connection or session as listed in IANA protocol assignment.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UniqueTokenId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique token identifier.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A machine-readable, alphanumeric, unique representation of the source user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserPrincipalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The source username, including domain information when available.</td>
+</tr>
+<tr>
+  <td style="text-align:left">VendorNames</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the vendors who detected the threat.</td>
+</tr>
+<tr>
+  <td style="text-align:left">XForwardedFor</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">X-Forwarded-For header of the HTTP request.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccesstraffic">NetworkAccessTraffic Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

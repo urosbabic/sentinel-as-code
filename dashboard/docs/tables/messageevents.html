@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MessageEvents &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="messageevents">MessageEvents</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Messages sent and received within your organization at the time of delivery</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Security, XDR</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/messageevents">View Documentation</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Defender XDR Advanced Hunting Schema</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-messageevents-table">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (37 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/messageevents">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConfidenceLevel</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">List of confidence levels for each threat type identified</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeliveryAction</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Delivery action of the message: Delivered, Blocked</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeliveryLocation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Location of the message at the time of delivery</td>
+</tr>
+<tr>
+  <td style="text-align:left">DetectionMethods</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Methods used to detect malware, phishing, or other threats found in the message</td>
+</tr>
+<tr>
+  <td style="text-align:left">GroupId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier for the team or group that the message was sent to</td>
+</tr>
+<tr>
+  <td style="text-align:left">GroupName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the team or group that the message was sent to</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsExternalThread</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates if there are external recipients in the thread (1) or none (0)</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsOwnedThread</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Boolean value indicating whether the message is owned by your organization or not (only the messages owned by your organization can be remediated)</td>
+</tr>
+<tr>
+  <td style="text-align:left">LastEditedTime</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Date and time when the message was last edited</td>
+</tr>
+<tr>
+  <td style="text-align:left">MessageFormatSubtype</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Subtype of message format, for example, HTML</td>
+</tr>
+<tr>
+  <td style="text-align:left">MessageFormatType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of message format; possible values: RichText, Text</td>
+</tr>
+<tr>
+  <td style="text-align:left">MessageId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier for the message (non-unique)</td>
+</tr>
+<tr>
+  <td style="text-align:left">MessageSubject</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Subject of the message, if it exists</td>
+</tr>
+<tr>
+  <td style="text-align:left">MessageSubtype</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Subtype of the message</td>
+</tr>
+<tr>
+  <td style="text-align:left">MessageType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of the message</td>
+</tr>
+<tr>
+  <td style="text-align:left">MessageVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Version number of the message</td>
+</tr>
+<tr>
+  <td style="text-align:left">ParentMessageId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier for the message that the current message was a reply to, otherwise this is the same as the MessageId</td>
+</tr>
+<tr>
+  <td style="text-align:left">RecipientDetails</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Array of recipient data (RecipientSmtpAddress, RecipientDisplayName, RecipientType, RecipientObjectId)</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReportId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the event</td>
+</tr>
+<tr>
+  <td style="text-align:left">SafetyTip</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The safety tip that has been added on a message, if any</td>
+</tr>
+<tr>
+  <td style="text-align:left">SenderDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the sender displayed in the address book, typically a combination of a first name, a middle initial, and a last name or surname</td>
+</tr>
+<tr>
+  <td style="text-align:left">SenderEmailAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Email address of the sender</td>
+</tr>
+<tr>
+  <td style="text-align:left">SenderObjectId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the sender's account</td>
+</tr>
+<tr>
+  <td style="text-align:left">SenderType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of user that sent the message, for example, User, Group, Anonymous</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">Subject</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Subject of the message</td>
+</tr>
+<tr>
+  <td style="text-align:left">TeamsMessageId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the message, as generated by Microsoft 365</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreadId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier of the channel or chat thread that the message is part of</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreadName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the thread that the message is part of</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreadSubType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates the channel type, possible values: None, PrivateChannel</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreadType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of the thread that the message is part of</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatTypes</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Verdict from the filtering stack on whether the message contains malware, phishing, or other threats</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time (UTC) when the record was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/messageevents">MessageEvents Schema Reference (Azure Monitor)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-messageevents-table">MessageEvents Schema Reference (Defender XDR)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

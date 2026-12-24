@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTelEvents &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="otelevents">OTelEvents</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for OTelEvents table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Applications</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/otelevents">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (40 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/otelevents">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">Attributes</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">A collection of key-value pairs representing properties of the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientBrowser</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name and version of the web browser used by the client that triggered this span.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientCity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">City where the client device is located.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientCountryOrRegion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Country or region where the client device is located.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address of the client device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientModel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Model of the client device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientOS</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Operating system of the client device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientStateOrProvince</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">State or province where the client device is located.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of the client device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DroppedAttributesCount</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The number of attributes that were discarded by the data source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EndUserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Persistent string that uniquely represents an authenticated user of the service.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExceptionMessage</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">If this event is an exception, this is the message associated with the exception.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExceptionProblem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">If the event is an exception, this is a summarized identifier for it.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExceptionStackTrace</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">If the event is an exception, this is the stack trace associated with it.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExceptionType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">If this event is an exception, this is the type of the exception.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ItemCount</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The number of spans represented by this record. This value is greater than 1 when sampling is in effect.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Measurements</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Application-defined measurements associated with this event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Service-defined name of the overall operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReferencedItemId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">This is the item id for the the span that this event is associated with.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceAttributes</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Resource attributes emitted by an OpenTelemetry source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RoleName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A human-readable name of the service emitting this span. This is a simplified service identifier combining ServiceNamespace and ServiceName.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SDKVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name and version of the SDK, agent, or other source that emitted this record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceInstanceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the instance of the service.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Logical name of the service.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceNamespace</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A namespace for ServiceName.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Version information associated with the service.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SessionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Service-defined session id.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">SpanId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The identifier of the span this event is about.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SyntheticSource</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Upstream source of this event if it is well-known to be synthetic (ex. web crawlers).</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the event's span began.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TraceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The identifier of the trace this span belongs to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserAccountId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Service-defined account associated with the user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Anonymous ID of a user accessing the service.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/otelevents">OTelEvents Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.operationalinsights/workspaces</code></li>
+</ul>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

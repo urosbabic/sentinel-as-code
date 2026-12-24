@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeviceFileEvents &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="devicefileevents">DeviceFileEvents</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>File creation, modification, and other file system events</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">MDE</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/devicefileevents">View Documentation</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Defender XDR Advanced Hunting Schema</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#content-items-using-this-table">Content Items</a></li>
+</ul>
+<h2 id="schema">Schema (64 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/devicefileevents">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActionType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of activity that triggered the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalFields</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional information about the entity or event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppGuardContainerId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier for the virtualized container used by Application Guard to isolate browser activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the device in the service.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Fully qualified domain name (FQDN) of the device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the file that the recorded action was applied to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileOriginIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address where the file was downloaded from.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileOriginReferrerUrl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">URL of the web page that links to the downloaded file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileOriginUrl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">URL where the file was downloaded from.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileSize</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Size of the file in bytes.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FolderPath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Folder containing the file that the recorded action was applied to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessAccountDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Domain of the account that ran the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessAccountName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User name of the account that ran the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessAccountObjectId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Azure AD object ID of the user account that ran the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessAccountSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Security Identifier (SID) of the account that ran the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessAccountUpn</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User principal name (UPN) of the account that ran the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessCommandLine</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Command line used to run the process that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessCreationTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the process that initiated the event was started.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessFileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the process that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessFileSize</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Size in bytes of the process (image file) that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessFolderPath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Folder containing the process (image file) that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessId</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Process ID (PID) of the process that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessIntegrityLevel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Integrity level of the process that initiated the event. Windows assigns integrity levels to processes based on certain characteristics, such as if they were launched from an internet download. These integrity levels influence permissions to resources.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessMD5</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">MD5 hash of the process (image file) that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessParentCreationTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the parent of the process responsible for the event was started.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessParentFileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the parent process that spawned the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessParentId</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Process ID (PID) of the parent process that spawned the process responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessRemoteSessionDeviceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Device name of the remote device from which the initiating process's RDP session was initiated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessRemoteSessionIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address of the remote device from which the initiating process's RDP session was initiated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessSessionId</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Windows session ID of the initiating process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessSHA1</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SHA-1 hash of the process (image file) that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessSHA256</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SHA-256 hash of the process (image file) that initiated the event. This field is usually not populated - use the SHA1 column when available.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessTokenElevation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Token type indicating the presence or absence of User Access Control (UAC) privilege elevation applied to the process that initiated the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessUniqueId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier of the initiating process; this is equal to the Process Start Key in Windows devices.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessVersionInfoCompanyName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Company name from the version information of the process (image file) responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessVersionInfoFileDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Description from the version information of the process (image file) responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessVersionInfoInternalFileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Internal file name from the version information of the process (image file) responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessVersionInfoOriginalFileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Original file name from the version information of the process (image file) responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessVersionInfoProductName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Product name from the version information of the process (image file) responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InitiatingProcessVersionInfoProductVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Product version from the version information of the process (image file) responsible for the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsAzureInfoProtectionApplied</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the file is encrypted by Azure Information Protection.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsInitiatingProcessRemoteSession</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the initiating process was run under a remote desktop protocol (RDP) session (true) or locally (false).</td>
+</tr>
+<tr>
+  <td style="text-align:left">MachineGroup</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Machine group of the machine. This group is used by role-based access control to determine access to the machine.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MD5</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">MD5 hash of the file that the recorded action was applied to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PreviousFileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Original name of the file that was renamed as a result of the action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PreviousFolderPath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Original folder containing the file before the recorded action was applied.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ReportId</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Event identifier based on a repeating counter. To identify unique events, this column must be used in conjunction with the ComputerName and EventTime columns.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestAccountDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Domain of the account used to remotely initiate the activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestAccountName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User name of account used to remotely initiate the activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestAccountSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Security Identifier (SID) of the account used to remotely initiate the activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestProtocol</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Network protocol, if applicable, used to initiate the activity: Unknown, Local, SMB, or NFS.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestSourceIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IPv4 or IPv6 address of the remote device that initiated the activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestSourcePort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Source port on the remote device that initiated the activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SensitivityLabel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Label applied to an email, file, or other content to classify it for information protection.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SensitivitySubLabel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Sublabel applied to an email, file, or other content to classify it for information protection; sensitivity sublabels are grouped under sensitivity labels but are treated independently.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SHA1</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SHA-1 hash of the file that the recorded action was applied to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SHA256</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SHA-256 of the file that the recorded action was applied to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ShareName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of shared folder containing the file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time the event was recorded by the MDE agent on the endpoint.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/devicefileevents">DeviceFileEvents Schema Reference (Azure Monitor)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table">DeviceFileEvents Schema Reference (Defender XDR)</a></li>
+</ul>
+<hr />
+<h2 id="content-items-using-this-table">Content Items Using This Table (3)</h2>
+<h3 id="analytic-rules">Analytic Rules (3)</h3>
+<p><strong>GitHub Only:</strong></p>
+<p>| Analytic Rule | Selection Criteria |
+|:-------------|:-------------------|
+| <a href="../content/github-only-bumblebee-stings-with-ransomware-malicious-export-functions-in-bumblebee-dll-2e99f0c6-8b52-46a0-9ea4-eb84d11a2b2a-3163a11a.html">Bumblebee stings with ransomware - Malicious export functions in Bumblebee DLL</a> |  |
+| <span>CVE-2022-41040 &amp; CVE-2022-41082 - Suspicious files in Exchange directories</span> | <code>InitiatingProcessCommandLine contains &quot;MSExchange&quot;</code><br><code>InitiatingProcessFileName == &quot;w3wp.exe&quot;</code> |
+| <a href="../content/github-only-potential-unauthorised-code-executed-from-the-browser-2a9f2173-94f8-4b0c-b085-a53fb512da28-f8621d17.html">Potential unauthorised code executed from the browser</a> | <code>ActionType in &quot;FileCreated,FileDeleted,FileModified,FileOpened&quot;</code><br><code>FolderPath matchesregex &quot;(Downloads|OneDrive|Users)&quot;</code><br><code>InitiatingProcessFileName has_any &quot;chrome.exe&quot;</code> |</p>
+<h2 id="selection-criteria-summary">Selection Criteria Summary (2 criteria, 2 total references)</h2>
+<p>References by type: 0 connectors, 2 content items, 0 ASIM parsers, 0 other parsers.</p>
+<p>| Selection Criteria | Connectors | Content Items | ASIM Parsers | Other Parsers | Total |
+|:-------------------|:----------:|:-------------:|:------------:|:-------------:|:-----:|
+| <code>ActionType in &quot;FileCreated,FileDeleted,FileModified,FileOpened&quot;</code><br><code>FolderPath matchesregex &quot;(Downloads|OneDrive|Users)&quot;</code><br><code>InitiatingProcessFileName has_any &quot;chrome.exe&quot;</code> | - | 1 | - | - | <strong>1</strong> |
+| <code>InitiatingProcessCommandLine contains &quot;MSExchange&quot;</code><br><code>InitiatingProcessFileName == &quot;w3wp.exe&quot;</code> | - | 1 | - | - | <strong>1</strong> |
+| <strong>Total</strong> | <strong>0</strong> | <strong>2</strong> | <strong>0</strong> | <strong>0</strong> | <strong>2</strong> |</p>
+<h3 id="actiontype">ActionType</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>FileCreated</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>FileDeleted</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>FileModified</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>FileOpened</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="initiatingprocesscommandline">InitiatingProcessCommandLine</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>contains MSExchange</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="initiatingprocessfilename">InitiatingProcessFileName</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Value</th>
+  <th style="text-align:center">Connectors</th>
+  <th style="text-align:center">Content Items</th>
+  <th style="text-align:center">ASIM Parsers</th>
+  <th style="text-align:center">Other Parsers</th>
+  <th style="text-align:center">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><code>has_any chrome.exe</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left"><code>w3wp.exe</code></td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center">-</td>
+  <td style="text-align:center"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

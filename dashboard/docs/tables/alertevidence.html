@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlertEvidence &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="alertevidence">AlertEvidence</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Files, IP addresses, URLs, users, or devices associated with alerts</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Internal</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/alertevidence">View Documentation</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Defender XDR Advanced Hunting Schema</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertevidence-table">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (47 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/alertevidence">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Domain of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User name of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountObjectId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the account in Azure Active Directory.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountSid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Security Identifier (SID) of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AccountUpn</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User principal name (UPN) of the account.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalFields</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional information about the event in JSON array format.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Application</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Application that performed the recorded action.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ApplicationId</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Unique identifier for the application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AttackTechniques</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">MITRE ATT&amp;CK techniques associated with the activity that triggered the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AzureResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier of the cloud resource associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AzureResourceType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of the cloud resource associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AzureSubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier of the Azure subscription associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Categories</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">List of categories that the information belongs to, in JSON array format.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CloudPlatform</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The cloud platform that the resource belongs to, can be Azure, Amazon Web Services, or Google Cloud Platform.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CloudResource</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Cloud resource name.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DetectionSource</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Detection technology or sensor that identified the notable component or activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the device in the service.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Fully qualified domain name (FQDN) of the machine.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailSubject</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Subject of the email.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EntityType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of object, such as a file, a process, a device, or a user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EvidenceDirection</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates whether the entity is the source or the destination of a network connection.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EvidenceRole</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">How the entity is involved in an alert, indicating whether it is impacted or is merely related.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the file that the recorded action was applied to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileSize</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Size of the file in bytes.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FolderPath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Folder containing the file that the recorded action was applied to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LocalIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address assigned to the local device used during communication.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkMessageId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the email, generated by Office 365.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OAuthApplicationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier of the third-party OAuth application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessCommandLine</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Command line used to create the new process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RegistryKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Registry key that the recorded action was applied to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RegistryValueData</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Data of the registry value that the recorded action was applied to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RegistryValueName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the registry value that the recorded action was applied to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address that was being connected to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteUrl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">URL or fully qualified domain name (FQDN) that was being connected to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceSource</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Product or service that provided the alert information.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Severity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates the potential impact (high, medium, or low) of the threat indicator or breach activity identified by the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SHA1</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SHA-1 of the file that the recorded action was applied to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SHA256</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SHA-256 of the file that the recorded action was applied to. This field is usually not populated-use the SHA1 column when available.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatFamily</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Malware family that the suspicious or malicious file or process has been classified under.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time (UTC) when the record was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Title</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Title of the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/alertevidence">AlertEvidence Schema Reference (Azure Monitor)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertevidence-table">AlertEvidence Schema Reference (Defender XDR)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

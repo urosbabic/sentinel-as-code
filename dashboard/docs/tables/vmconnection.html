@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VMConnection &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="vmconnection">VMConnection</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for VMConnection table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">VMinsights</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/vmconnection">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (44 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/vmconnection">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">AgentId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique agent GUID for the agent reporting data on the server.</td>
+</tr>
+<tr>
+  <td style="text-align:left">BytesReceived</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Total number of bytes that have been received during the reporting time window.</td>
+</tr>
+<tr>
+  <td style="text-align:left">BytesSent</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Total number of bytes that have been sent during the reporting time window.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Computer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the server from the ServiceMapComputer_CL table.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Confidence</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Values are 0 - 100.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConnectionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique Id for the connection record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Description</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Description of the observed threat.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address of the destination.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DestinationPort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Port number of the destination.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Direction</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Direction of the connection value is inbound or outbound</td>
+</tr>
+<tr>
+  <td style="text-align:left">FirstReportedDateTime</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The first time the provider reported the indicator.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IndicatorThreatType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Threat indicator detected. Possible values are Botnet C2 CryptoMining Darknet DDos MaliciousUrl Malware Phishing Proxy PUA Watchlist.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsActive</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The last time the indicator was seen by Interflow.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LastReportedDateTime</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates indicators are deactivated with True or False value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LinksEstablished</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Number of physical network connections that have been established during the reporting time window.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LinksFailed</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Number of physical network connections that have failed during the reporting time window. This information is currently available only for outbound connections.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LinksLive</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Number of physical network connections that were open at the end of the reporting time window.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LinksTerminated</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Number of physical network connections that have been terminated during the reporting time window.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Machine</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">FQDN of the computer.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MaliciousIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Remote IP address.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Process</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identity of process or groups of processes initiating or accepting the connection.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the process in the ServiceMapProcess_CL table.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Protocol</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Protocol used for the connection. Only possible value is tcp.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteClassification</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A classification of the remote endpoint based on its ip and dns names and the corresponding Azure service.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteCountry</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the country or region hosting RemoteIp.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteDnsCanonicalNames</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A JSON array of canonical names that came back from the DNS server. For example when using traffic manager you issue a question to foo.trafficmanage.net and get a canonical name as something.myservice.com together with an ip address.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteDnsQuestions</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A JSON array of DNS questions (lookups) that were performed on the machine and resolved to the RemoteIp listed in the record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP address of the remote end of a connection is included in the RemoteIp property. For inbound connections RemoteIp is the same as SourceIp while for outbound connections it is the same as DestinationIp.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteLatitude</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">Geolocation latitude. An example would be 47.68.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RemoteLongitude</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">Geolocation longitude. An example would be -122.12.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Responses</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Number of responses observed during the reporting time window.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseTimeMax</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Largest response time observed during the reporting time window in milliseconds. If no value the property is blank.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseTimeMin</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Smallest response time observed during the reporting time windowin milliseconds. If no value the property is blank.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResponseTimeSum</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Sum of all response times observed during the reporting time window in milliseconds. If no value the property is blank.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Severity</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Possible values are 0 - 5 where 5 is the most severe and 0 is not severe at all. Default value is 3.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address of the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time the record was created.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TLPLevel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Traffic Light Protocol (TLP) Level. Possible values are White Green Amber Red.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/vmconnection">VMConnection Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.compute/virtualmachines</code></li>
+<li><code>microsoft.conenctedvmwarevsphere/virtualmachines</code></li>
+<li><code>microsoft.azurestackhci/virtualmachines</code></li>
+<li><code>microsoft.scvmm/virtualmachines</code></li>
+<li><code>microsoft.compute/virtualmachinescalesets</code></li>
+</ul>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

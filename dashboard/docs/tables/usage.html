@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usage &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="usage">Usage</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for Usage table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Azure Monitor</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/usage">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#content-items-using-this-table">Content Items</a></li>
+</ul>
+<h2 id="schema">Schema (23 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/usage">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">AvgLatencyInSeconds</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">Deprecated</td>
+</tr>
+<tr>
+  <td style="text-align:left">BatchesCapped</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Deprecated</td>
+</tr>
+<tr>
+  <td style="text-align:left">BatchesOutsideSla</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Deprecated</td>
+</tr>
+<tr>
+  <td style="text-align:left">BatchesWithinSla</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Deprecated</td>
+</tr>
+<tr>
+  <td style="text-align:left">Computer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Deprecated</td>
+</tr>
+<tr>
+  <td style="text-align:left">DataType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Table that usage is being reported about.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EndTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">End time of the one hour aggregation window.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsBillable</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Logical flag to indicate whether we bill for this data record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LinkedMeterId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Deprecated</td>
+</tr>
+<tr>
+  <td style="text-align:left">LinkedResourceUri</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Deprecated</td>
+</tr>
+<tr>
+  <td style="text-align:left">MeterId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">GUID of the meter used for billing.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Plan</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Plan of this table (Analytics, Basic or Auxiliary).</td>
+</tr>
+<tr>
+  <td style="text-align:left">Quantity</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">Size of data in Mbytes.</td>
+</tr>
+<tr>
+  <td style="text-align:left">QuantityUnit</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Value is alwais Mbytes.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceUri</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The URI of the workspace. This will be same for all records in this table in workspace.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Solution</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Solution about which usage is being reported.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">StartTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Start time of the 1 hour aggregation window (same as TimeGenerated).</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time the record was created.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TotalBatches</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">Deprecated</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/usage">Usage Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="content-items-using-this-table">Content Items Using This Table (9)</h2>
+<h3 id="analytic-rules">Analytic Rules (8)</h3>
+<p><strong>GitHub Only:</strong></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Analytic Rule</th>
+  <th style="text-align:left">Selection Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-data-ingestion-missing-66d91ab7-6d97-4194-b7f8-ffa326fc15f8-0d14cafe.html">Data ingestion Missing</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-data-ingestion-missing-21f96b21-25e7-4bfc-ae54-ebe13f4c6d9c-ff463144.html">Data ingestion Missing</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-data-ingestion-above-average-for-last-7d-e1e6cbd5-7ee3-43fa-af58-8eb8f50ead36-b3cd02df.html">Data ingestion above average for last 7d</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-data-ingestion-above-average-for-last-7d-e178542f-43e9-426c-8517-6b800ba7c8ff-c8e1f2c1.html">Data ingestion above average for last 7d</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-data-ingestion-below-average-for-last-30d-138b1f92-2d9e-4547-b6ba-9d3738517f1a-62f2a6c3.html">Data ingestion below average for last 30d</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-data-ingestion-below-average-for-last-30d-4acb6593-6110-4cac-a410-b8bfa0b95257-47ec6d5d.html">Data ingestion below average for last 30d</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-new-data-received-from-new-data-connector-bd075525-0f70-431e-b643-0bfe5e6e24aa-218257c7.html">New data received from new data connector</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-new-data-received-from-new-data-connector-eaa69013-ec9b-41c5-a7cd-b9cdfa7bf7e8-c1525a3c.html">New data received from new data connector</a></td>
+  <td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<h3 id="workbooks">Workbooks (1)</h3>
+<p><strong>GitHub Only:</strong></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Workbook</th>
+  <th style="text-align:left">Selection Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-microsoftsentinelmonitoring-83e5055e.html">MicrosoftSentinelMonitoring</a></td>
+  <td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

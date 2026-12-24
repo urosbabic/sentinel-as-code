@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AADNonInteractiveUserSignInLogs &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="aadnoninteractiveusersigninlogs">AADNonInteractiveUserSignInLogs</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for AADNonInteractiveUserSignInLogs table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Entra</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadnoninteractiveusersigninlogs">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#content-items-using-this-table">Content Items</a></li>
+</ul>
+<h2 id="schema">Schema (86 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadnoninteractiveusersigninlogs">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">AADTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The AADTenantId GUID that's associated with the logs</td>
+</tr>
+<tr>
+  <td style="text-align:left">Agent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of agentic sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlternateSignInName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Provides the on-premises UPN of the user sign-ing into Azure AD.e.g. Phone number sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">App name displayed in the Azure portal.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique GUID representing the app ID in the Azure Active Directory.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppliedEventListeners</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Detailed information about the applied event listeners or listeners that are triggered by the corresponding events in an authentication activity. It's called appliedEventListeners in ALP and MSGraph, but use Authentication Events to match name on UX.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppOwnerTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The tenant identifier of the owenr of the application in Azure Active Directory.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationContextClassReferences</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The authentication contexts of the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A record of each step of authentication undertaken in the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationMethodsUsed</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">List of authentication methods used.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationProcessingDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Provides the details associated with authentication processor.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationProtocol</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Lists the protocol type or grant type used in the authentication. The possible values are: none, oAuth2, ropc, wsFederation, saml20, deviceCode, unknownFutureValue. For authentications that use protocols other than the possible values listed, the protocol type is listed as none.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationRequirement</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of authentication required for the sign-in. If set to multiFactorAuthentication, an MFA step was required. If set to singleFactorAuthentication, no MFA was required.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticationRequirementPolicies</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Set of CA policies that apply to this sign-in, each as CA: policy name, and/or MFA: Per-user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AuthenticatorAppLocation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The location of the authenticator app.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AutonomousSystemNumber</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Autonomous System Number for the network.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Category</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Category of the sign-in event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientAppUsed</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details outlining app auth used (Legacy vs non Legacy) Eg: Modern Browser, Native App, Exchange Activty Sync and Older Clients.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientCredentialType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of client credential used. Examples include client assertion, client secret, etc.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientSessionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The client session ID associated with the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConditionalAccessAudiences</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of the conditional access audiences being applied for the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConditionalAccessPolicies</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of the conditional access policies being applied for the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConditionalAccessStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Status of all the conditionalAccess policies related to the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CorrelationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID to provide sign-in trail.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CreatedDateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Datetime of the sign-in activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CrossTenantAccessType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Describes the type of cross-tenant access used by the actor to access the resource. Possible values are: none, b2bCollaboration, b2bDirectConnect, microsoftSupport, serviceProvider, unknownFutureValue. If the sign in did not cross tenant boundaries, the value is none.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DeviceDetail</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of the device used for the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DurationMs</td>
+  <td style="text-align:left">long</td>
+  <td style="text-align:left">The duration of the operation in milliseconds.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FederatedCredentialId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Federated Credential Id.</td>
+</tr>
+<tr>
+  <td style="text-align:left">GlobalSecureAccessIpAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Global secure IP address that user signed in from.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HomeTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The home tenant ID for cross-tenant scenarios.</td>
+</tr>
+<tr>
+  <td style="text-align:left">HomeTenantName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The tenant name of the external tenant who homes the entitity taking action in the customer's tenant.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Id</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique ID representing the sign-in activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Identity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The identity from the token that was presented when you made the request. It can be a user account, system account, or service principal.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IncomingTokenType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of token utilized to signIn (examples: primary refresh token, saml assertion).</td>
+</tr>
+<tr>
+  <td style="text-align:left">IPAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">IP address of the client used to sign in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsInteractive</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates if a sign-in is interactive or not.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsRisky</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates if a sign-in is considered risky or not.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsTenantRestricted</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates if a signIn is under a tenant restrictions policy or not.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IsThroughGlobalSecureAccess</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Displays whether or not a user came through Global Secure Access service or not.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Level</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The severity level of the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Location</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The region of the resource emitting the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LocationDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of the sign-in location.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MfaDetail</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of the Multi-factor authentication.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkLocationDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Provides the details associated with authentication processor.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">For sign-ins, this value is always Sign-in activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The REST API version that's requested by the client.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalRequestId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The request id of the first request in the authentication sequence.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalTransferMethod</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Transfer method used to initiate a session throughout all subsequent requests.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessingTimeInMs</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Request processing time in milliseconds in AD STS.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the resource that the user signed into.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceGroup</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Resource group for the logs.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceIdentity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID of the resource that the user signed into.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceOwnerTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The tenant identifier of the owner of the resource referenced in the sign in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceServicePrincipalId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Service Principal Id of the resource.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResourceTenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The resource tenant ID for cross-tenant scenarios.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Provides the error description for the sign-in operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultSignature</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Contains the error code, if any, for the sign-in operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The result of the sign-in operation can be Success or Failure.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RiskDetail</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Risky user state details.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RiskEventTypes</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The list of risk event types associated with the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RiskEventTypes_V2</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The list of risk event types associated with the sign-in. These are strings.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RiskLevelAggregated</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Aggregated risk level.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RiskLevelDuringSignIn</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Risk level during sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RiskState</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Risky user state.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServicePrincipalId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID of the service principal who initiated the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SessionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Id of the session that was generated during the signIn.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SessionLifetimePolicies</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Policies and settings that applied to the sign-in that enforced or revoked a session lifetime.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SignInEventTypes</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The types that are associated with the sign-in. Examples include &quot;interactive&quot;, &quot;refreshToken&quot;, &quot;managedIdentity&quot;, &quot;continuousAccessEvaluation&quot; and many more.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SignInIdentifierType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of sign in identifier. Possible values are: userPrincipalName, phoneNumber, proxyAddress, qrCode, onPremisesUserPrincipalName, unknownFutureValue.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">Status</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of the sign-in status.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The date and time of the event in UTC.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TokenIssuerName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the identity provider (e.g. sts.microsoft.com ).</td>
+</tr>
+<tr>
+  <td style="text-align:left">TokenIssuerType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of identityProvider (Azure AD, AD Federation Services).</td>
+</tr>
+<tr>
+  <td style="text-align:left">TokenProtectionStatusDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Token protection creates a cryptographically secure tie between the token and the device it's issued to. This field indicates whether the signin token was bound to the device or not.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UniqueTokenIdentifier</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique token identifier for the request.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserAgent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User Agent for the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Display name of the user that initiated the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID of the user that initiated the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserPrincipalName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">User principal name of the user that initiated the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifies whether the user is a member or guest in the tenant. Possible values are: member, guest, unknownFutureValue.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadnoninteractiveusersigninlogs">AADNonInteractiveUserSignInLogs Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="content-items-using-this-table">Content Items Using This Table (2)</h2>
+<h3 id="analytic-rules">Analytic Rules (2)</h3>
+<p><strong>GitHub Only:</strong></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Analytic Rule</th>
+  <th style="text-align:left">Selection Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-attempts-to-sign-into-disabled-accounts-110fcb93-6520-41a7-a17e-eb45e3ada76d-309fedf9.html">Attempts to sign into disabled accounts</a></td>
+  <td style="text-align:left"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="../content/github-only-privileged-accounts-sign-in-failure-spikes-b75f46db-21e9-4ee4-8460-6a6aea41db53-f50d95e7.html">Privileged Accounts - Sign in Failure Spikes</a></td>
+  <td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

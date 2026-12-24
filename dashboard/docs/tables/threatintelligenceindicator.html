@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThreatIntelligenceIndicator &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="threatintelligenceindicator">ThreatIntelligenceIndicator</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for ThreatIntelligenceIndicator table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Security</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/threatintelligenceindicator">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (64 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/threatintelligenceindicator">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">Action</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Action to take on indicator match.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Active</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether indicator is active.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActivityGroupNames</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Activity groups associated with indicator.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalInformation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Free text additional information for indicator.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ConfidenceScore</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">Confidence rating of the indicator, from 0 to 100.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Description</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Description of the indicator.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DiamondModel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Diamond model value for the indicator, one of adversary, capability, infrastructure or victim.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DomainName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The domain name observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailEncoding</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email encoding observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailLanguage</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email language observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailRecipient</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email recipient observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailSenderAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email sender address observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailSenderName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email sender name observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailSourceDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email source domain observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailSourceIpAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email source IP address observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailSubject</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email subject observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailXMailer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The email X-Mailer observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExpirationDateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Time of indicator expiration.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ExternalIndicatorId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Identifier for indicator from submitting system.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileCompileDateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The file compilation time observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileCreatedDateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The file creation time observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileHashType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The file hash type observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileHashValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The file hash value observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileMutexName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The file mutex name observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The file name observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FilePacker</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The file packer observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FilePath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The file path observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileSize</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The file size observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The file type observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IndicatorId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for indicator, calculated by receiving system.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IndicatorProvider</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the entity that provided the indicator.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KillChainActions</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether kill chain value 'actions' is set.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KillChainC2</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether kill chain value 'C2' is set.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KillChainDelivery</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether kill chain value 'delivery' is set.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KillChainExploitation</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether kill chain value 'exploitation' is set.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KillChainReconnaissance</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether kill chain value 'reconniassance' is set.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KillChainWeaponization</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether kill chain value 'weaponization' is set.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KnownFalsePositives</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Text describing situations where indicator may cause false positives.</td>
+</tr>
+<tr>
+  <td style="text-align:left">MalwareNames</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">List of malware names associated with indicator</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkCidrBlock</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The network CIDR block observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkDestinationAsn</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The network destination autonomous system number observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkDestinationCidrBlock</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The network destination CIDR block observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkDestinationIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The network destination IP address.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkDestinationPort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The network destination port observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The network IP address observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkPort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The network port observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkProtocol</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The network protocol observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkSourceAsn</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The network source autonomous system number observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkSourceCidrBlock</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The network source CIDR block observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkSourceIP</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The network source IP address observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">NetworkSourcePort</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The network source port observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">PassiveOnly</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the indicator should trigger an event that is visible to a user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">Tags</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Free form tags.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatSeverity</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Indicator severity rating from 0 to 5. Higher value indicates greater severity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Threat type of indicator.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Time of indicator ingestion.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TrafficLightProtocolLevel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Industry standard traffic light protocol level, one of white, green, amber or red.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">Url</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The url observable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserAgent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user agent observable.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/threatintelligenceindicator">ThreatIntelligenceIndicator Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

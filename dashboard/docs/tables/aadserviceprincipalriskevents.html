@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AADServicePrincipalRiskEvents &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="aadserviceprincipalriskevents">AADServicePrincipalRiskEvents</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for AADServicePrincipalRiskEvents table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Entra</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalriskevents">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema (28 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalriskevents">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">Activity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates the activity type the detected risk is linked to.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ActivityDateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the risky activity occurred in UTC.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalInfo</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional information associated with the risk detection in JSON format.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AppId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier for the associated application.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CorrelationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Correlation ID of the sign-in activity associated with the risk detection. Nullable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DetectedDateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the risk was detected in UTC.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DetectionTimingType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Timing of the detected risk , whether real-time or offline.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Id</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier of the risk detection. Inherited from entity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IpAddress</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Provides the IP address of the client from where the risk occurred.</td>
+</tr>
+<tr>
+  <td style="text-align:left">KeyIds</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">The unique identifier (GUID) for the key credential associated with the risk detection.</td>
+</tr>
+<tr>
+  <td style="text-align:left">LastUpdatedDateTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the risk detection was last updated in UTC.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Location</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Location of the sign-in.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OperationName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the operation.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RequestId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Request identifier of the sign-in activity associated with the risk detection. Nullable.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RiskDetail</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Details of the detected risk. Note: Details for this property are only available for Azure AD Premium P2 customers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RiskEventType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of risk event detected.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RiskLevel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Level of the detected risk. Note: details for this property are only available for Azure AD Premium P2 customers.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RiskState</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The state of a detected risky service principal or sign-in activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServicePrincipalDisplayName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The display name for the service principal.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServicePrincipalId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique identifier for the service principal.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Source</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Source of the risk detection. For example, identityProtection.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The date and time of the event in UTC.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TokenIssuerType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates the type of token issuer for the detected sign-in risk.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalriskevents">AADServicePrincipalRiskEvents Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

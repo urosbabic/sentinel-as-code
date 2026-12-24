@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataverseActivity &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="dataverseactivity">DataverseActivity</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for DataverseActivity table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Audit, Security</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/dataverseactivity">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#additional-information">Additional Information</a></li>
+</ul>
+<h2 id="schema">Schema (32 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/dataverseactivity">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClientIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP address of the device that was used when the activity was logged.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CorrelationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique value used to associate related rows.</td>
+</tr>
+<tr>
+  <td style="text-align:left">CrmOrganizationUniqueName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique name of the organization.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EntityId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier of the entity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EntityName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the entity in the organization.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Fields</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">JSON of Key Value pair reflecting the values that were created or updated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">InstanceUrl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">URL to the instance.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ItemType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of object that was accessed or modified. See the ItemType table for details on the types of objects.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ItemUrl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">URL to the record emitting the log.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Message</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the message called in the Dynamics 365 SDK.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Operation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the operation that the user is performing.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OrganizationId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The GUID for your organization's Office 365 tenant. This value will always be the same for your organization.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalObjectId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ObjectId for Dataverse operation or business activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Query</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The query filter parameters used while executing the FetchXML.</td>
+</tr>
+<tr>
+  <td style="text-align:left">QueryResults</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">One or multiple unique records returned by the Retrieve and Retrieve Multiple SDK message call.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ResultStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates whether the action (specified in the Operation property) was successful or not.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceContextId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique id associated with service context.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceContextIdType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Application defined token to define context use.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the Service generating the log.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceRecordId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier of an audit record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">SystemUserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier of the user GUID in the organization.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The date and time in (UTC) when the user performed the activity.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserAgent</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user agent.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Dataverse user ID of the user who performed the action (specified in the Operation property) that resulted in the record being logged.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">An alternative ID for the user identified in the UserId property.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of user that performed the operation. See the UserType table in Office 365 management activity api schema documentation for details on the types of users.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserUpn</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The UPN (User Principal Name) of the user who performed the action (specified in the Operation property) that resulted in the record being logged.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/dataverseactivity">DataverseActivity Schema Reference (Azure Monitor)</a></li>
+</ul>
+<h2 id="additional-information">Additional Information</h2>
+<p>📖 <strong>Related Documentation:</strong> <a href="https://learn.microsoft.com/power-platform/admin/enable-use-comprehensive-auditing">Microsoft Dataverse activity logging</a> - Enable and configure Dataverse auditing</p>
+<hr />
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

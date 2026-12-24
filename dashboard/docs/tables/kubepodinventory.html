@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KubePodInventory &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="kubepodinventory">KubePodInventory</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for KubePodInventory table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Containers</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✗ No</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/kubepodinventory">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (30 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/kubepodinventory">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClusterId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID of the kubernetes cluster from which the event was sourced</td>
+</tr>
+<tr>
+  <td style="text-align:left">ClusterName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">ID of the kubernetes cluster from which the event was sourced</td>
+</tr>
+<tr>
+  <td style="text-align:left">Computer</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Computer/node name in the cluster that has this pod/container. Unscheduled pods will have this as empty.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ContainerCreationTimeStamp</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Container creation time</td>
+</tr>
+<tr>
+  <td style="text-align:left">ContainerID</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Container's ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">ContainerLastStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Container's last observed last status</td>
+</tr>
+<tr>
+  <td style="text-align:left">ContainerName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Container name. This is in poduid/containername format.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ContainerRestartCount</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Restart count for the container</td>
+</tr>
+<tr>
+  <td style="text-align:left">ContainerStartTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Time container started.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ContainerStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Container's last observered current state [container.state]</td>
+</tr>
+<tr>
+  <td style="text-align:left">ContainerStatusReason</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Reason if any for container's status.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ControllerKind</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Container/Pod's controller kind. For example: ReplicaSet</td>
+</tr>
+<tr>
+  <td style="text-align:left">ControllerName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Container/Pod's controller Name. Ex;- kubernetes-dashboard-9f5bf9974</td>
+</tr>
+<tr>
+  <td style="text-align:left">InstanceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Not used currently[for future use]</td>
+</tr>
+<tr>
+  <td style="text-align:left">Namespace</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Kubernetes Namespace for the pod/container</td>
+</tr>
+<tr>
+  <td style="text-align:left">PodCreationTimeStamp</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Pod creation time</td>
+</tr>
+<tr>
+  <td style="text-align:left">PodIp</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Pod's IP Address</td>
+</tr>
+<tr>
+  <td style="text-align:left">PodLabel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Pod Labels</td>
+</tr>
+<tr>
+  <td style="text-align:left">PodRestartCount</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">Restart count for the pod. [Sum of all restarts of all containers in the pod]</td>
+</tr>
+<tr>
+  <td style="text-align:left">PodStartTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Pod's start time (for started pods)</td>
+</tr>
+<tr>
+  <td style="text-align:left">PodStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Last observed Pod Status [pod.status.phase]</td>
+</tr>
+<tr>
+  <td style="text-align:left">PodUid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique ID of the pod</td>
+</tr>
+<tr>
+  <td style="text-align:left">ServiceName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Kubernetes Service the pod belongs to (if any)</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time the record was created.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/kubepodinventory">KubePodInventory Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.containerservice/managedclusters</code></li>
+<li><code>microsoft.kubernetes/connectedclusters</code></li>
+<li><code>microsoft.hybridcontainerservice/provisionedclusters</code></li>
+</ul>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

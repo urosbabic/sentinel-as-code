@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASimAlertEventLogs &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../../css/page.css">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="../../index.html#tables" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="asimalerteventlogs">ASimAlertEventLogs</h1>
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+<hr />
+<p>Reference for ASimAlertEventLogs table in Azure Monitor Logs.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Attribute</th>
+  <th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Category</strong></td>
+  <td style="text-align:left">Normalized</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Basic Logs Eligible</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Supports Transformations</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Ingestion API Supported</strong></td>
+  <td style="text-align:left">✓ Yes</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Azure Monitor Tables Reference</strong></td>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/asimalerteventlogs">View Documentation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#schema">Schema</a></li>
+<li><a href="#schema-references">Schema References</a></li>
+<li><a href="#resource-types">Resource Types</a></li>
+</ul>
+<h2 id="schema">Schema (107 columns)</h2>
+<p><strong>Source:</strong> <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/asimalerteventlogs">Azure Monitor documentation</a></p>
+<table id="schema-table">
+<thead>
+<tr>
+  <th style="text-align:left">Column Name</th>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">_BilledSize</td>
+  <td style="text-align:left">real</td>
+  <td style="text-align:left">The record size in bytes</td>
+</tr>
+<tr>
+  <td style="text-align:left">_IsBillable</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether ingesting the data is billable. When _IsBillable isfalseingestion isn't billed to your Azure account</td>
+</tr>
+<tr>
+  <td style="text-align:left">_ResourceId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the resource that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">_SubscriptionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique identifier for the subscription that the record is associated with</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalEntities</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional entities associated with the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AdditionalFields</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional information, represented using key/value pairs provided by the source which do not map to ASim.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Alias or friendly name for EventMessage field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Alias or friendly name for EventUid field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Title or name of the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertOriginalStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The status of the alert as reported by the originating system.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertStatus</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Indicates the current state or progress of the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AlertVerdict</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The final determination or outcome of the alert, indicating whether the alert was confirmed as a threat, deemed suspicious, or resolved as a false positive.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AttackRemediationSteps</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Recommended actions or steps to mitigate or remediate the identified attack or threat.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AttackTactics</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The attack tactics (name, ID, or both) associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">AttackTechniques</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The attack techniques (name, ID, or both) associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DetectionMethod</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Provides detailed information about the specific detection method, technology, or data source that contributed to the generation of the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcAction</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">For reporting security systems, the action taken by the system.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A descriptive text associated with the device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcDomain</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The domain of the device reporting the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcDomainType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of DvcDomain.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcEntityKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The entity key associated with the device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcFQDN</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The hostname of the device on which the event occurred or which reported the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcHostname</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The hostname of the device reporting the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique ID of the device on which the event occurred or which reported the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcIdType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of DvcId.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcInterface</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The network interface on which data was captured.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcIpAddr</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The IP Address of the device reporting the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcMacAddr</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The MAC address of the device on which the event occurred or which reported the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcOriginalAction</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original DvcAction as provided by the reporting device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcOs</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The operating system running on the device on which the event occurred or which reported the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcOsVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The version of the operating system on the device on which the event occurred or which reported the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcScope</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The cloud platform scope the device belongs to. DvcScope map to a subscription ID on Azure and to an account ID on AWS.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcScopeId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The cloud platform scope ID the device belongs to. DvcScopeId map to a subscription ID on Azure and to an account ID on AWS.</td>
+</tr>
+<tr>
+  <td style="text-align:left">DvcZone</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The network on which the event occurred or which reported the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailMessageId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Unique identifier for the email message, associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EmailSubject</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Subject of the email.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventCount</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The number of events described by the record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventEndTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time (UTC) in which the event ended. If the source supports aggregation and the record represents multiple events, the time that the last event was generated. If not provided by the source record, this field aliases the TimeGenerated field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventMessage</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A general message or description.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalResultDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original result details provided by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalSeverity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original severity as provided by the reporting device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalSubType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original event subtype or ID, if provided by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The original event type or ID, if provided by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOriginalUid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A unique ID of the original record, if provided by the source.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventOwner</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The owner of the event, which is usually the department or subsidiary in which it was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventProduct</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The product generating the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventProductVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The version of the product generating the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventReportUrl</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A URL provided in the event for a resource that provides more information about the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventResult</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The outcome of the event, represented by one of the following values: Success, Partial, Failure, NA (Not Applicable). The value may not be provided directly by the sources, in which case it is derived from other event fields, for example, the EventResultDetails field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventResultDetails</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Reason or details for the result reported in the EventResult field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventSchemaVersion</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The version of the schema.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventSeverity</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The severity of the event. Valid values are: Informational, Low, Medium, or High.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventStartTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The time (UTC) in which the event started. If the source supports aggregation and the record represents multiple events, the time that the first event was generated. If not provided by the source record, this field aliases the TimeGenerated field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventSubType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Describes a subdivision of the operation reported in the EventType field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Describes the operation reported by the record.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventUid</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A machine-readable, alphanumeric string that uniquely identifies an alert within a system.</td>
+</tr>
+<tr>
+  <td style="text-align:left">EventVendor</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The vendor of the product generating the event.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileEntityKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The entity key associated with the file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileMD5</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">MD5 hash of the file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the file associated with the alert, without path or a location.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FilePath</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The full, normalized path of the target file, including the folder or location, the file name, and the extension.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileSHA1</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SHA1 hash of the file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileSHA256</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">SHA256 hash of the file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">FileSize</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Size of the file in bytes.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IndicatorAssociation</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies whether the indicator is linked to or directly impacted by the threat.</td>
+</tr>
+<tr>
+  <td style="text-align:left">IndicatorType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type or category of the indicator.</td>
+</tr>
+<tr>
+  <td style="text-align:left">OriginalUserType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The user type as reported by the reporting device.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessCommandLine</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Command line used to start the process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessEntityKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The entity key associated with the process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessFileCompany</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Company that created the process image file.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The process ID (PID) associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ProcessName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the process.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RegistryKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The registry key associated with the alert, normalized to standard root key naming conventions.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RegistryValue</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Registry value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RegistryValueData</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Data of the registry value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RegistryValueType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Type of the registry value.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Rule</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Either the value of RuleName or the value of RuleNumber.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RuleDescription</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Description of the rule associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RuleName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name or ID of the rule associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">RuleNumber</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The number of the rule associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">SourceSystem</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of agent the event was collected by. For example,OpsManagerfor Windows agent, either direct connect or Operations Manager,Linuxfor all Linux agents, orAzurefor Azure Diagnostics</td>
+</tr>
+<tr>
+  <td style="text-align:left">TenantId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The Log Analytics workspace ID</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatCategory</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The category of the threat or malware identified in the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatConfidence</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The confidence level of the threat identified, normalized to a value between 0 and a 100.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatFirstReportedTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the threat was first reported.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The ID of the threat or malware identified in the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatIsActive</td>
+  <td style="text-align:left">bool</td>
+  <td style="text-align:left">Indicates whether the threat is currently active.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatLastReportedTime</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">Date and time when the threat was last reported.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatName</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the threat or malware identified in the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatOriginalCategory</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The category of the threat as reported by the originating system.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatOriginalConfidence</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The confidence level as reported by the originating system.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatOriginalRiskLevel</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The risk level as reported by the originating system.</td>
+</tr>
+<tr>
+  <td style="text-align:left">ThreatRiskLevel</td>
+  <td style="text-align:left">int</td>
+  <td style="text-align:left">The risk level associated with the threat. The level should be a number between 0 and 100.</td>
+</tr>
+<tr>
+  <td style="text-align:left">TimeGenerated</td>
+  <td style="text-align:left">datetime</td>
+  <td style="text-align:left">The timestamp (UTC) reflecting the time in which the event was generated.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Type</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The name of the table</td>
+</tr>
+<tr>
+  <td style="text-align:left">Url</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The URL string captured in the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">User</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Alias or friendly name for Username field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserAdditionalIds</td>
+  <td style="text-align:left">dynamic</td>
+  <td style="text-align:left">Additional identifiers associated with the user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserEntityKey</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The entity key associated with the user.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">A machine-readable, alphanumeric, unique representation of the user associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserIdType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the user ID, such as GUID, SID, or Email.</td>
+</tr>
+<tr>
+  <td style="text-align:left">Username</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Name of the user associated with the alert, including domain information when available.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UsernameType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">Specifies the type of the user name stored in the Username field.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserScope</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The scope, such as Microsoft Entra tenant, in which UserId and Username are defined.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserScopeId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The scope ID, such as Microsoft Entra Directory ID, in which UserId and Username are defined.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserSessionId</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The unique ID of the user's session associated with the alert.</td>
+</tr>
+<tr>
+  <td style="text-align:left">UserType</td>
+  <td style="text-align:left">string</td>
+  <td style="text-align:left">The type of the Actor.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-references">Schema References</h2>
+<p>Official Microsoft Learn documentation for field/column information:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/asimalerteventlogs">ASimAlertEventLogs Schema Reference (Azure Monitor)</a></li>
+</ul>
+<hr />
+<h2 id="resource-types">Resource Types</h2>
+<p>This table collects data from the following Azure resource types:</p>
+<ul>
+<li><code>microsoft.securityinsights/alerteventnormalized</code></li>
+</ul>
+<hr />
+<p><strong>Browse:</strong> <a href="../../index.html">🏠</a> · <a href="../../index.html#solutions">Solutions</a> · <a href="../../index.html#connectors">Connectors</a> · <a href="../../index.html#connectors">Methods</a> · <a href="../../index.html#tables">Tables</a> · <a href="../../index.html#content">Content</a> · <a href="../../index.html#parsers">Parsers</a> · <a href="../../index.html#asim">ASIM Parsers</a> · <a href="../../index.html#asim">ASIM Products</a> · <a href="../../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <a href="../statistics.html">📊</a></p>
+<p>↑ <a href="../../index.html#tables">Back to Tables Index</a></p>
+
+</div>
+<script>
+$(function() {
+    var t = $('#schema-table');
+    if (!t.length) return;
+    // Add filter row to thead
+    var hdr = t.find('thead');
+    var cols = hdr.find('tr:first th').length;
+    var fr = $('<tr class="filters"></tr>');
+    for (var i = 0; i < cols; i++) fr.append('<th><input type="text" placeholder="Filter…"></th>');
+    hdr.append(fr);
+    // Init DataTable
+    var dt = t.DataTable({
+        paging: false,
+        info: true,
+        orderCellsTop: true,
+        dom: 'frti',
+    });
+    // Per-column filter
+    hdr.find('tr.filters input').each(function(i) {
+        $(this).on('keyup change', function() {
+            dt.column(i).search(this.value).draw();
+        });
+    });
+});
+</script>
+</body>
+</html>

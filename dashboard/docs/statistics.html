@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Sentinel Documentation Statistics &mdash; Solutions Analyzer</title>
+<link rel="stylesheet" href="../css/page.css">
+
+</head>
+<body>
+<nav class="navbar">
+    <a href="../index.html" class="navbar-brand" style="text-decoration:none;color:inherit">Microsoft Sentinel &mdash; Solutions Analyzer</a>
+    <div class="navbar-nav-links">
+        <a href="../index.html#asim" class="nav-doc-link" title="ASIM fields and parsers">ASIM</a>
+    </div>
+</nav>
+<div class="doc-content">
+<h1 id="microsoft-sentinel-documentation-statistics">Microsoft Sentinel Documentation Statistics</h1>
+<p>This page provides comprehensive statistics across all Microsoft Sentinel solutions, connectors, tables, content items, and parsers.</p>
+<p><strong>Browse:</strong> <a href="../index.html">🏠</a> · <a href="../index.html#solutions">Solutions</a> · <a href="../index.html#connectors">Connectors</a> · <a href="../index.html#connectors">Methods</a> · <a href="../index.html#tables">Tables</a> · <a href="../index.html#content">Content</a> · <a href="../index.html#parsers">Parsers</a> · <a href="../index.html#asim">ASIM Parsers</a> · <a href="../index.html#asim">ASIM Products</a> · <a href="../index.html#asim">ASIM Schemas</a> · <span>Logic Apps</span> · <strong>📊</strong></p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#terminology">Terminology</a></li>
+<li><a href="#solutions">Solutions</a></li>
+<li><a href="#connectors">Connectors</a></li>
+<li><a href="#tables">Tables</a></li>
+<li><a href="#content">Content</a></li>
+<li><a href="#parsers">Parsers</a></li>
+<li><a href="#asim-parsers">ASIM Parsers</a></li>
+<li><a href="#asim-products">ASIM Products</a></li>
+<li><a href="#pre-requisites">Pre-requisites</a></li>
+</ul>
+<h2 id="terminology">Terminology</h2>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Term</th>
+  <th style="text-align:left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Published</strong></td>
+  <td style="text-align:left">Available in Microsoft Sentinel Content Hub for installation</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Unpublished</strong> ⚠️</td>
+  <td style="text-align:left">Present on GitHub but not available in Content Hub</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Active</strong></td>
+  <td style="text-align:left">Published and not deprecated</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Deprecated</strong> 🚫</td>
+  <td style="text-align:left">Marked as no longer maintained or replaced by newer solution</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Discovered</strong> 🔍</td>
+  <td style="text-align:left">Found in solution folders but not listed in Solution JSON definitions</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>In Solutions</strong></td>
+  <td style="text-align:left">Listed in the Solution JSON definition file</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>📦 Solution</strong></td>
+  <td style="text-align:left">Content that is part of a published Content Hub package</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>📄 Standalone</strong></td>
+  <td style="text-align:left">GitHub content with metadata but not part of a Solution</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>🔗 GitHub Only</strong></td>
+  <td style="text-align:left">GitHub content without formal metadata</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Standalone Reference Tables</strong></td>
+  <td style="text-align:left">Tables in Azure Monitor reference not used by any Sentinel solution</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Support Tier</strong></td>
+  <td style="text-align:left">Support level: Microsoft, Partner, or Community</td>
+</tr>
+</tbody>
+</table>
+<h2 id="solutions">Solutions</h2>
+<h3 id="availability">Availability</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Metric</th>
+  <th style="text-align:right">Total</th>
+  <th style="text-align:right">Published</th>
+  <th style="text-align:right">Unpublished ⚠️</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">Solutions</td>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left">With Connectors</td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left">With Content</td>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="support-ownership">Support Ownership</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Support Tier</th>
+  <th style="text-align:right">Total</th>
+  <th style="text-align:right">Published</th>
+  <th style="text-align:right">Unpublished ⚠️</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">Microsoft</td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left">Partner</td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left">Community</td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left">Unknown</td>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Total</strong></td>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td style="text-align:right"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="other-metrics">Other Metrics</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Metric</th>
+  <th style="text-align:right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">Unique Connectors</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left">Tables Used</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="connectors">Connectors</h2>
+<blockquote>
+<p><strong>Note:</strong> The connector count Microsoft reports publicly is the number of <strong>active connectors published in solutions</strong>, plus 41 connectors (at the time of writing) that are not managed through this GitHub repository — including Logic App connectors and Sentinel data lake-only connectors.</p>
+</blockquote>
+<h3 id="availability">Availability</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Metric</th>
+  <th style="text-align:right">Total</th>
+  <th style="text-align:right">Active</th>
+  <th style="text-align:right">Deprecated 🚫</th>
+  <th style="text-align:right">Unpublished ⚠️</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">In Solutions</td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="support-ownership">Support Ownership</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Support Tier</th>
+  <th style="text-align:right">Total</th>
+  <th style="text-align:right">Active</th>
+  <th style="text-align:right">Deprecated 🚫</th>
+  <th style="text-align:right">Unpublished ⚠️</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">Microsoft</td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left">Partner</td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left">Community</td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Total</strong></td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right"><strong>0</strong></td>
+  <td style="text-align:right"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tables">Tables</h2>
+<h3 id="overview">Overview</h3>
+<p><strong>1405 tables</strong> documented across all discovery sources. <strong>940 tables</strong> have schema information.</p>
+<h3 id="discovery-sources">Discovery Sources</h3>
+<p>Each table is assigned a single discovery source (&quot;Discovered Via&quot;) by priority: Connector &gt; Content &gt; Docs &gt; Schema. Within doc sources, priority is: Azure Monitor &gt; Defender XDR &gt; Sentinel Tables &gt; Feature Support &gt; Ingestion API. The &quot;Total&quot; column shows how many tables have each source regardless of priority, since a table can appear in multiple sources.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Discovery Source</th>
+  <th style="text-align:right">Discovered Via</th>
+  <th style="text-align:right">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">Connector</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left">Content</td>
+  <td style="text-align:right">30</td>
+  <td style="text-align:right">30</td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/azure/azure-monitor/reference/tables/tables-resourcetype">Azure Monitor Tables Reference</a></td>
+  <td style="text-align:right">896</td>
+  <td style="text-align:right">919</td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/defender-xdr/advanced-hunting-schema-tables">Defender XDR Advanced Hunting Schema</a></td>
+  <td style="text-align:right">21</td>
+  <td style="text-align:right">64</td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/azure/sentinel/data-connectors-reference">Sentinel Tables and Connectors Reference</a></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/azure/azure-monitor/reference/tables-features">Azure Monitor Logs Table Feature Support</a></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="https://learn.microsoft.com/azure/azure-monitor/reference/tables-features">Azure Monitor Logs Ingestion API</a></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left">Schema</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">940</td>
+</tr>
+<tr>
+  <td style="text-align:left">None</td>
+  <td style="text-align:right">458</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Total</strong></td>
+  <td style="text-align:right"><strong>1405</strong></td>
+  <td style="text-align:right"></td>
+</tr>
+</tbody>
+</table>
+<p><em>21 tables are available in Defender XDR but not in Azure Monitor Log Analytics.</em></p>
+<h3 id="schema-sources">Schema Sources</h3>
+<p>Tables with schema information, by schema source. A single table may have schemas from multiple sources.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Schema Source</th>
+  <th style="text-align:right">Tables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">Azure Monitor docs</td>
+  <td style="text-align:right">940</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Total unique tables with schema</strong></td>
+  <td style="text-align:right"><strong>940</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="custom-log-v1-clv1">Custom Log V1 (CLv1) 🔶</h3>
+<p><strong>1</strong> of 1405 tables are Custom Log V1 tables, identified by type-suffixed columns or <code>_CL</code> suffix with compatible collection method.</p>
+<p><strong>By Table Category:</strong></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Category</th>
+  <th style="text-align:right">CLv1 Tables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">Various</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Total</strong></td>
+  <td style="text-align:right"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="content">Content</h2>
+<h3 id="content-items-summary">Content Items Summary</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Metric</th>
+  <th style="text-align:right">Total</th>
+  <th style="text-align:right">📦 In Solution</th>
+  <th style="text-align:right">📦 Discovered</th>
+  <th style="text-align:right">📦 Unpublished</th>
+  <th style="text-align:right">📄 Standalone</th>
+  <th style="text-align:right">🔗 GitHub Only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Content Items</strong></td>
+  <td style="text-align:right"><strong>72</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">71</td>
+</tr>
+</tbody>
+</table>
+<h3 id="content-items-by-type">Content Items by Type</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Type</th>
+  <th style="text-align:right">Total</th>
+  <th style="text-align:right">📦 In Solution</th>
+  <th style="text-align:right">📦 Discovered</th>
+  <th style="text-align:right">📦 Unpublished</th>
+  <th style="text-align:right">📄 Standalone</th>
+  <th style="text-align:right">🔗 GitHub Only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">Analytic Rules</td>
+  <td style="text-align:right">68</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">68</td>
+</tr>
+<tr>
+  <td style="text-align:left">Workbooks</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table>
+<p><em>* Parsers from solution content. See <a href="../index.html#parsers">Parsers</a> section for all parsers including legacy.</em></p>
+<h2 id="parsers">Parsers</h2>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Category</th>
+  <th style="text-align:right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">Legacy Parsers</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left">Solution Parsers (in Solution JSON)</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Total Parsers</strong></td>
+  <td style="text-align:right"><strong>0</strong></td>
+</tr>
+<tr>
+  <td style="text-align:left">Solutions with Parsers</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="asim-parsers">ASIM Parsers</h2>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Metric</th>
+  <th style="text-align:right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Schemas</strong></td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Source Parser Pairs</strong>*</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Union Parser Pairs</strong>*</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Empty Parsers</strong></td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>* <em>Each parser pair consists of an ASim filtering parser and a vim parameter-based parser.</em></p>
+<h2 id="asim-products">ASIM Products</h2>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Metric</th>
+  <th style="text-align:right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Products</strong></td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Source Parser Pairs</strong>*</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Schemas Covered</strong></td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>Tables Used</strong></td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>* <em>Each parser pair consists of an ASim filtering parser and a vim parameter-based parser.</em></p>
+<h3 id="products-per-schema">Products per Schema</h3>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Schema</th>
+  <th style="text-align:right">Products</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><strong>Total</strong></td>
+  <td style="text-align:right"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="pre-requisites">Pre-requisites</h2>
+<p>No solution dependency data available.</p>
+<hr />
+<p><em>Generated by Solutions Analyzer - December 2026</em></p>
+
+</div>
+
+</body>
+</html>
