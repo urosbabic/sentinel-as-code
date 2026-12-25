@@ -24,6 +24,15 @@ solutions for this experiment; connectors, parsers, and other repository
 content are not comprehensively analyzed. The table inventory also includes
 Microsoft reference data. Marketplace availability was not checked.
 
+The Content view also indexes a small, explicitly labeled Microsoft sample:
+two source files each for hunting queries, playbooks, data connectors, parsers,
+watchlists, and automation rules. These entries link to the pinned
+[Azure-Sentinel snapshot](https://github.com/Azure/Azure-Sentinel/tree/828b3d9288baf165d211b9d0518b93369cc24a32)
+and are inventory-only, not analyzed or deployed. An automation-rule file may
+contain multiple rules. They are not included in the existing Connectors,
+Parsers, or table dependency indexes. Microsoft source is distributed under its
+[MIT license](https://github.com/Azure/Azure-Sentinel/blob/828b3d9288baf165d211b9d0518b93369cc24a32/LICENSE).
+
 The Content view supports searching names, source paths, scopes, and detected
 or declared tables, plus filters for type, scope, and analysis mode. Table
 extraction is heuristic and may be incomplete. Scope is the repository source

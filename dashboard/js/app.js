@@ -226,6 +226,7 @@ $(document).ready(function() {
 
     function prepareContentMetadata() {
         var metadata = window.contentMetadata;
+        var samples = window.microsoftSamples;
         var rows = $('#content-table tbody tr');
         if (!metadata || !rows.length || rows.length !== Object.keys(metadata).length ||
             rows.toArray().some(function(row) {
@@ -233,6 +234,15 @@ $(document).ready(function() {
                 return !link || !metadata[link.getAttribute('href')];
             })) {
             $('#content-metadata-error').prop('hidden', false);
+            $('.content-controls input, .content-controls select, .content-controls button').prop('disabled', true);
+            return false;
+        }
+        if (!samples || !Array.isArray(samples.items) || !/^[0-9a-f]{40}$/.test(samples.commit) ||
+            samples.items.some(function(item) {
+                return !item.name || !item.type || !item.path ||
+                    item.path.startsWith('/') || item.path.split('/').includes('..');
+            })) {
+            $('#microsoft-samples-error').prop('hidden', false);
             $('.content-controls input, .content-controls select, .content-controls button').prop('disabled', true);
             return false;
         }
@@ -251,6 +261,21 @@ $(document).ready(function() {
                 cells.eq(0).text(), record.path, record.scope
             ].concat(record.detected, record.declared).join(' '));
         });
+        samples.items.forEach(function(item) {
+            var scope = 'Microsoft / ' + item.path.substring(0, item.path.lastIndexOf('/'));
+            var source = 'https://github.com/Azure/Azure-Sentinel/blob/' + samples.commit + '/' +
+                item.path.split('/').map(encodeURIComponent).join('/');
+            var row = $('<tr>');
+            var first = $('<td>').attr('data-search', [item.name, item.path, scope].join(' '));
+            first.append($('<a>').attr('href', source).text(item.name));
+            row.append(first);
+            [item.type, scope, 'Inventory only', 'Microsoft sample', 'Microsoft sample',
+                'Source file; not analyzed.'].forEach(function(value) {
+                row.append($('<td>').text(value));
+            });
+            $('#content-table tbody').append(row);
+        });
+        $('#content-total, #content-total-badge').text(rows.length + samples.items.length);
         return true;
     }
 

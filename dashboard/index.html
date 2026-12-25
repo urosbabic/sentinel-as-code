@@ -26,7 +26,7 @@
     </div>
 </nav>
 
-<div class="container-fluid pt-3"><div class="alert alert-info" role="note"><strong>Repository snapshot:</strong> Analysis of sentinel-as-code at commit b742592 (December 24, 2026). Unifi directories are treated as solutions for this experiment; connectors and parsers are not covered. The table inventory includes Microsoft reference data, not only repository tables. Marketplace publication was not checked. This is not a complete repository validation. <a href="https://github.com/urosbabic/sentinel-as-code/tree/b7425920817935860050f186a9a158aee1a9839d">View source</a>.</div></div>
+<div class="container-fluid pt-3"><div class="alert alert-info" role="note"><strong>Repository snapshot:</strong> Analysis of sentinel-as-code at commit b742592 (December 24, 2026). Unifi directories are treated as solutions for this experiment; connectors and parsers are not covered by that analysis. The Content tab also includes a small, separately labeled Microsoft sample, indexed only and not analyzed. The table inventory includes Microsoft reference data, not only repository tables. Marketplace publication was not checked. This is not a complete repository validation. <a href="https://github.com/urosbabic/sentinel-as-code/tree/b7425920817935860050f186a9a158aee1a9839d">View source</a>.</div></div>
 <div class="container-fluid py-3">
 
 <!-- Summary cards -->
@@ -34,7 +34,7 @@
     <div class="col"><div class="summary-card"><div class="number">2</div><div class="label">Solution directories</div></div></div>
     <div class="col"><div class="summary-card"><div class="number">0</div><div class="label">Connectors detected</div></div></div>
     <div class="col"><div class="summary-card"><div class="number">1405</div><div class="label">Tables</div></div></div>
-    <div class="col"><div class="summary-card"><div class="number">72</div><div class="label">Content Items</div></div></div>
+    <div class="col"><div class="summary-card"><div class="number" id="content-total">72</div><div class="label">Content Items</div></div></div>
     <div class="col"><div class="summary-card"><div class="number">0</div><div class="label">Parsers</div></div></div>
     <div class="col"><div class="summary-card"><div class="number">0</div><div class="label">ASIM Parsers</div></div></div>
 </div>
@@ -58,7 +58,7 @@
     </li>
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="content-tab" data-bs-toggle="tab" data-bs-target="#content-pane" type="button" role="tab">
-            Content <span class="badge tab-badge bg-primary">72</span>
+            Content <span id="content-total-badge" class="badge tab-badge bg-primary">72</span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
@@ -1551,8 +1551,9 @@
     <select id="content-mode" aria-label="Filter analysis mode"><option value="">All analysis modes</option><option>Analyzed</option><option>Inventory only</option><option>Parse error</option></select>
     <button id="content-reset" type="button">Reset</button>
 </div>
-<p class="content-explanation">Scope is the source directory in this repository. Analyzed means the source was parsed and queries inspected, not executed or validated against a workspace.</p>
+<p class="content-explanation">Scope is the source directory. Microsoft samples are inventory-only links to pinned upstream files and are not included in the Connectors, Parsers, or table dependency indexes. Automation rule samples may contain multiple rules. Analyzed means the source was parsed and queries inspected, not executed or validated against a workspace. <a href="https://github.com/Azure/Azure-Sentinel/blob/828b3d9288baf165d211b9d0518b93369cc24a32/LICENSE">Microsoft license</a>.</p>
 <p id="content-metadata-error" class="alert alert-danger" role="alert" hidden>Content analysis metadata is unavailable or does not match this snapshot. Regenerate it before using the content filters.</p>
+<p id="microsoft-samples-error" class="alert alert-danger" role="alert" hidden>Microsoft sample metadata is unavailable. The content inventory cannot be displayed.</p>
 <table id="content-table" class="table table-striped table-hover" style="width:100%">
 <thead>
 <tr>
@@ -1729,6 +1730,7 @@
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 <script src="js/content-metadata.js"></script>
+<script src="js/microsoft-samples.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
