@@ -205,7 +205,7 @@ $(document).ready(function() {
             $(api.table().container()).prepend(clearBar);
 
             // Also track global search changes
-            $(api.table().container()).find('.dataTables_filter input').on('keyup change clear', function() {
+            $(api.table().container()).find('.dataTables_filter input').on('input keyup change clear', function() {
                 updateClearBtn(tableId, api);
             });
 
@@ -220,7 +220,7 @@ $(document).ready(function() {
 
     // Show/hide the Clear All Filters bar based on whether any filters are active
     function updateClearBtn(tableId, api) {
-        var hasFilter = !!api.search();
+        var hasFilter = !!api.search() || !!(subFilters[tableId] && subFilters[tableId].value);
         if (!hasFilter) {
             api.columns().every(function() { if (this.search()) hasFilter = true; });
         }
@@ -325,15 +325,81 @@ $(document).ready(function() {
         });
     }
 
+    function prepareAsimSamples() {
+        var data = window.asimSamples;
+        if (!data || !/^[0-9a-f]{40}$/.test(data.commit) || !Array.isArray(data.schemas) ||
+            data.schemas.some(function(schema) {
+                return !schema || !/^[A-Za-z0-9]+$/.test(schema.name) ||
+                    !/^https:\/\/learn\.microsoft\.com\//.test(schema.docs) ||
+                    !Array.isArray(schema.fields) || !Array.isArray(schema.parsers) ||
+                    schema.fields.some(function(field) { return !Array.isArray(field) || field.length !== 6; }) ||
+                    schema.parsers.some(function(parser) {
+                        return !Array.isArray(parser) || parser.length !== 6 || typeof parser[5] !== 'string' ||
+                            !parser[5].startsWith('Parsers/') || parser[5].split('/').includes('..');
+                    });
+            })) {
+            $('#asim-samples-error').prop('hidden', false);
+            return false;
+        }
+        var fieldsTotal = 0, parsersTotal = 0;
+        var group = $('#asim-pane .subfilter-tabs');
+        var references = $('#asim-pane .asim-schema-references');
+        data.schemas.forEach(function(schema) {
+            fieldsTotal += schema.fields.length;
+            parsersTotal += schema.parsers.length;
+            var button = $('<button type="button" class="nav-link" aria-pressed="false">')
+                .attr({'data-filter-value': schema.name, 'data-count-fields': schema.fields.length,
+                    'data-count-parsers': schema.parsers.length})
+                .append(document.createTextNode(schema.name + ' '))
+                .append($('<span class="badge tab-badge bg-primary" data-subfilter-count>').text(schema.fields.length));
+            group.append($('<li class="nav-item" role="presentation">').append(button));
+            var reference = $('<div class="schema-reference d-none">')
+                .attr('data-asim-schema-reference', schema.name)
+                .append($('<span class="schema-reference-item">').text(schema.name + ' · sample: ' +
+                    schema.fields.length + ' fields · ' + schema.parsers.length + ' parsers'))
+                .append($('<span class="schema-reference-item">').append(
+                    $('<a>').attr('href', schema.docs).text('Microsoft schema documentation')));
+            references.append(reference);
+            schema.fields.forEach(function(field) {
+                var row = $('<tr>').attr('data-asim-schema', schema.name);
+                [schema.name].concat(field, ['', 'See Microsoft schema documentation']).forEach(function(value) {
+                    row.append($('<td>').text(value));
+                });
+                row.append($('<td>').append($('<a>').attr('href', schema.docs).text('Microsoft Learn')));
+                $('#asim-fields-table tbody').append(row);
+            });
+            schema.parsers.forEach(function(parser) {
+                var row = $('<tr>').attr('data-asim-schema', schema.name);
+                var url = 'https://github.com/Azure/Azure-Sentinel/blob/' + data.commit + '/' +
+                    parser[5].split('/').map(encodeURIComponent).join('/');
+                row.append($('<td>').append($('<a>').attr('href', url).text(parser[0])));
+                [schema.name, parser[1] === 'union' ? 'Unifying' : 'Source',
+                    parser[2], parser[3], parser[4] || 'Not listed', 'Microsoft sample']
+                    .forEach(function(value) { row.append($('<td>').text(value)); });
+                $('#asim-table tbody').append(row);
+            });
+        });
+        group.find('[data-filter-value=""]').attr({
+            'data-count-fields': fieldsTotal, 'data-count-parsers': parsersTotal
+        });
+        group.find('[data-subfilter-count]').first().text(fieldsTotal);
+        references.find('[data-asim-schema-reference=""] .schema-reference-item').first()
+            .text('All schemas · sample: ' + fieldsTotal + ' fields · ' + parsersTotal + ' parsers');
+        $('#asim-pane [data-asim-count-view="fields"]').text(fieldsTotal);
+        $('#asim-pane [data-asim-count-view="parsers"], #asim-total-badge').text(parsersTotal);
+        return true;
+    }
+
+    var asimReady = prepareAsimSamples();
     // ASIM table
-    if ($('#asim-table').length) {
+    if ($('#asim-table').length && asimReady) {
         initTable('asim-table', {
             order: [[1, 'asc'], [2, 'asc'], [0, 'asc']],
         });
     }
 
     // Embedded ASIM fields table
-    if ($('#asim-fields-table').length) {
+    if ($('#asim-fields-table').length && asimReady) {
         initTable('asim-fields-table', {
             order: [[0, 'asc'], [1, 'asc']],
             columnDefs: [
