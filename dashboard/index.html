@@ -35,7 +35,7 @@
     <div class="col"><div class="summary-card"><div class="number">0</div><div class="label">Connectors detected</div></div></div>
     <div class="col"><div class="summary-card"><div class="number">1405</div><div class="label">Tables</div></div></div>
     <div class="col"><div class="summary-card"><div class="number" id="content-total">72</div><div class="label">Content Items</div></div></div>
-    <div class="col"><div class="summary-card"><div class="number">0</div><div class="label">Parsers</div></div></div>
+    <div class="col"><div class="summary-card"><div class="number">0</div><div class="label">Parsers detected</div></div></div>
     <div class="col"><div class="summary-card"><div class="number">0</div><div class="label">ASIM Parsers</div></div></div>
 </div>
 
@@ -48,7 +48,7 @@
     </li>
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="connectors-tab" data-bs-toggle="tab" data-bs-target="#connectors-pane" type="button" role="tab">
-            Connectors <span class="badge tab-badge bg-primary">0</span>
+            Connectors <span id="connectors-total-badge" class="badge tab-badge bg-primary">0</span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
@@ -63,7 +63,7 @@
     </li>
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="parsers-tab" data-bs-toggle="tab" data-bs-target="#parsers-pane" type="button" role="tab">
-            Parsers <span class="badge tab-badge bg-primary">0</span>
+            Parsers <span id="parsers-total-badge" class="badge tab-badge bg-primary">0</span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
@@ -97,6 +97,8 @@
 </div>
 </div>
 <div class="tab-pane fade" id="connectors-pane" role="tabpanel">
+<p class="content-explanation">Microsoft samples, inventory only. These are not detected in the personal repository; publication status and table dependencies were not checked.</p>
+<p class="alert alert-danger samples-error" role="alert" hidden>Microsoft sample metadata is unavailable or invalid; sample listings cannot be displayed.</p>
 <table id="connectors-table" class="table table-striped table-hover" style="width:100%">
 <thead>
 <tr>
@@ -1551,7 +1553,7 @@
     <select id="content-mode" aria-label="Filter analysis mode"><option value="">All analysis modes</option><option>Analyzed</option><option>Inventory only</option><option>Parse error</option></select>
     <button id="content-reset" type="button">Reset</button>
 </div>
-<p class="content-explanation">Scope is the source directory. Microsoft samples are inventory-only links to pinned upstream files and are not included in the Connectors, Parsers, or table dependency indexes. Automation rule samples may contain multiple rules. Analyzed means the source was parsed and queries inspected, not executed or validated against a workspace. <a href="https://github.com/Azure/Azure-Sentinel/blob/828b3d9288baf165d211b9d0518b93369cc24a32/LICENSE">Microsoft license</a>.</p>
+<p class="content-explanation">Scope is the source directory. Microsoft samples are inventory-only links to pinned upstream files and are not included in table dependency indexes. Automation rule samples may contain multiple rules. Analyzed means the source was parsed and queries inspected, not executed or validated against a workspace. <a href="https://github.com/Azure/Azure-Sentinel/blob/828b3d9288baf165d211b9d0518b93369cc24a32/LICENSE">Microsoft license</a>.</p>
 <p id="content-metadata-error" class="alert alert-danger" role="alert" hidden>Content analysis metadata is unavailable or does not match this snapshot. Regenerate it before using the content filters.</p>
 <p id="microsoft-samples-error" class="alert alert-danger" role="alert" hidden>Microsoft sample metadata is unavailable. The content inventory cannot be displayed.</p>
 <table id="content-table" class="table table-striped table-hover" style="width:100%">
@@ -1645,6 +1647,8 @@
 </div>
 </div>
 <div class="tab-pane fade" id="parsers-pane" role="tabpanel">
+<p class="content-explanation">Microsoft samples, inventory only. These are not detected in the personal repository; table dependencies were not analyzed.</p>
+<p class="alert alert-danger samples-error" role="alert" hidden>Microsoft sample metadata is unavailable or invalid; sample listings cannot be displayed.</p>
 <table id="parsers-table" class="table table-striped table-hover" style="width:100%">
 <thead>
 <tr>
