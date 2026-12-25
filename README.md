@@ -38,6 +38,8 @@ The ASIM tab contains a sample of five Microsoft schemas, with five selected
 fields and two parser source links per schema. This is not a complete or live
 ASIM inventory; refer to the linked Microsoft documentation for current schemas.
 Samples are not deployed or validated against a workspace.
+Summary cards count the items listed in each tab, including Microsoft samples;
+they are not counts of deployed or live resources.
 
 The Content view supports searching names, source paths, scopes, and detected
 or declared tables, plus filters for type, scope, and analysis mode. Table

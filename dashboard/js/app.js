@@ -73,7 +73,8 @@ $(document).ready(function() {
             }
             $('#' + tableId + ' tbody').append(row);
         });
-        $('#' + badgeId).text($('#' + tableId + ' tbody tr').length);
+        var total = $('#' + tableId + ' tbody tr').length;
+        $('#' + badgeId + ', #' + tableId.replace('-table', '-total')).text(total);
         return true;
     }
 
@@ -476,7 +477,7 @@ $(document).ready(function() {
         references.find('[data-asim-schema-reference=""] .schema-reference-item').first()
             .text('All schemas · sample: ' + fieldsTotal + ' fields · ' + parsersTotal + ' parsers');
         $('#asim-pane [data-asim-count-view="fields"]').text(fieldsTotal);
-        $('#asim-pane [data-asim-count-view="parsers"], #asim-total-badge').text(parsersTotal);
+        $('#asim-pane [data-asim-count-view="parsers"], #asim-total-badge, #asim-total').text(parsersTotal);
         return true;
     }
 

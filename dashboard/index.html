@@ -9,7 +9,7 @@
     <!-- DataTables Bootstrap 5 -->
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <!-- Custom -->
-    <link href="css/style.css" rel="stylesheet">
+    <link href="css/style.css?v=summary-counts-1" rel="stylesheet">
 </head>
 <body>
 
@@ -30,14 +30,15 @@
 <div class="container-fluid py-3">
 
 <!-- Summary cards -->
-<div class="row g-3 mb-3">
-    <div class="col"><div class="summary-card"><div class="number">2</div><div class="label">Solution directories</div></div></div>
-    <div class="col"><div class="summary-card"><div class="number">0</div><div class="label">Connectors detected</div></div></div>
-    <div class="col"><div class="summary-card"><div class="number">1405</div><div class="label">Tables</div></div></div>
-    <div class="col"><div class="summary-card"><div class="number" id="content-total">72</div><div class="label">Content Items</div></div></div>
-    <div class="col"><div class="summary-card"><div class="number">0</div><div class="label">Parsers detected</div></div></div>
-    <div class="col"><div class="summary-card"><div class="number">0</div><div class="label">ASIM Parsers</div></div></div>
+<div class="summary-cards">
+    <div class="summary-card"><div class="number">2</div><div class="label">Solution directories</div></div>
+    <div class="summary-card"><div class="number" id="connectors-total">0</div><div class="label">Connectors listed</div></div>
+    <div class="summary-card"><div class="number">1405</div><div class="label">Tables</div></div>
+    <div class="summary-card"><div class="number" id="content-total">72</div><div class="label">Content items</div></div>
+    <div class="summary-card"><div class="number" id="parsers-total">0</div><div class="label">Parsers listed</div></div>
+    <div class="summary-card"><div class="number" id="asim-total">0</div><div class="label">ASIM parsers listed</div></div>
 </div>
+<p class="content-explanation">Counts show listed items, including Microsoft samples; they do not represent deployed or live resources.</p>
 
 <!-- Tabs -->
 <ul class="nav nav-tabs" id="mainTabs" role="tablist">
@@ -1667,7 +1668,7 @@
 </div>
 </div>
 <div class="tab-pane fade" id="asim-pane" role="tabpanel">
-<p class="content-explanation">Microsoft ASIM samples: selected fields from five schemas and selected parser source files, not a complete schema or parser inventory. The detected ASIM parser count above refers only to the personal repository snapshot. Samples are not deployed or validated against a workspace. Refer to Microsoft documentation for complete, current schemas.</p>
+<p class="content-explanation">Microsoft ASIM samples: selected fields from five schemas and selected parser source files, not a complete schema or parser inventory. These samples are not detections from the personal repository, and are not deployed or validated against a workspace. Refer to Microsoft documentation for complete, current schemas.</p>
 <p id="asim-samples-error" class="alert alert-danger" role="alert" hidden>ASIM sample metadata is unavailable or invalid; sample listings cannot be displayed.</p>
 <div class="subfilter-toolbar"><ul class="nav nav-tabs subfilter-tabs" data-table-ids="asim-fields-table,asim-table" data-row-attribute="asim-schema" data-count-view="fields" role="group" aria-label="Filter ASIM fields and parsers by schema"><li class="nav-item" role="presentation"><button class="nav-link active" type="button" data-filter-value="" aria-pressed="true" data-count-fields="0" data-count-parsers="0">All <span class="badge tab-badge bg-primary" data-subfilter-count>0</span></button></li></ul></div><div class="asim-schema-references"><div class="schema-reference" data-asim-schema-reference="" aria-label="All ASIM schemas"><span class="schema-reference-item"><strong>All schemas</strong> · 0 fields · 0 parsers</span><span class="schema-reference-item"><a href="https://learn.microsoft.com/azure/sentinel/normalization">ASIM documentation on Microsoft Learn</a></span></div></div><ul class="nav nav-tabs asim-view-tabs mt-2" id="asimViewTabs" role="tablist">
     <li class="nav-item" role="presentation">
@@ -1738,6 +1739,6 @@
 <script src="js/content-metadata.js"></script>
 <script src="js/microsoft-samples.js"></script>
 <script src="js/asim-samples.js"></script>
-<script src="js/app.js"></script>
+<script src="js/app.js?v=summary-counts-1"></script>
 </body>
 </html>

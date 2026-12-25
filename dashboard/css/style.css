@@ -212,6 +212,13 @@ details.desc-values {
 }
 
 /* Summary cards */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
 .summary-card {
     background: white;
     border: 1px solid var(--ms-border);
