@@ -2,6 +2,41 @@
 
 $(document).ready(function() {
     var subFilters = {};
+    var toolbarFilters = {};
+    var toolbarConfig = {
+        'solutions-table': {
+            search: 'Search solutions',
+            filters: [{column: 2, label: 'status', all: 'All statuses'}]
+        },
+        'connectors-table': {
+            search: 'Search connector name or source path',
+            filters: [{column: 2, label: 'status', all: 'All statuses'},
+                {column: 6, label: 'origin', all: 'All origins'},
+                {column: 4, label: 'collection method', all: 'All collection methods'}]
+        },
+        'tables-table': {
+            search: 'Search tables',
+            filters: [{column: 1, label: 'discovery source', all: 'All discovery sources'},
+                {column: 2, label: 'category', all: 'All categories', separator: ','},
+                {column: 5, label: 'Azure Monitor status', all: 'All Azure Monitor statuses'}]
+        },
+        'parsers-table': {
+            search: 'Search parser name or source path',
+            filters: [{column: 1, label: 'source', all: 'All sources'},
+                {column: 3, label: 'table analysis', all: 'All table analysis statuses'}]
+        },
+        'asim-fields-table': {
+            search: 'Search ASIM fields',
+            filters: [{column: 2, label: 'field class', all: 'All field classes'},
+                {column: 3, label: 'field type', all: 'All field types'}]
+        },
+        'asim-table': {
+            search: 'Search ASIM parser, source path or table',
+            filters: [{column: 2, label: 'parser type', all: 'All parser types'},
+                {column: 3, label: 'product', all: 'All products'},
+                {column: 5, label: 'table', all: 'All tables', separator: ';'}]
+        }
+    };
     var samples = window.microsoftSamples;
     var samplesValid = samples && Array.isArray(samples.items) && /^[0-9a-f]{40}$/.test(samples.commit) &&
         samples.items.every(function(item) {
@@ -25,13 +60,13 @@ $(document).ready(function() {
         selected.forEach(function(item) {
             var row = $('<tr>');
             if (type === 'Data connector') {
-                row.append($('<td>'), $('<td>').append(sampleLink(item)));
+                row.append($('<td>'), $('<td>').attr('data-search', item.name + ' ' + item.path).append(sampleLink(item)));
                 ['Not checked', 'Not checked', 'Not analyzed', 'Not analyzed',
                     'Microsoft sample', 'Not analyzed'].forEach(function(value) {
                     row.append($('<td>').text(value));
                 });
             } else {
-                row.append($('<td>').append(sampleLink(item)));
+                row.append($('<td>').attr('data-search', item.name + ' ' + item.path).append(sampleLink(item)));
                 ['Microsoft sample', 'Not checked', 'Not analyzed'].forEach(function(value) {
                     row.append($('<td>').text(value));
                 });
@@ -52,6 +87,13 @@ $(document).ready(function() {
                 });
             if (!matches) return false;
         }
+        if (toolbarFilters[tableId] && !toolbarFilters[tableId].every(function(filter) {
+            var value = filter.select.val();
+            if (!value) return true;
+            var cell = String(data[filter.column] || '');
+            var values = filter.separator ? cell.split(filter.separator) : [cell];
+            return values.some(function(part) { return part.trim() === value; });
+        })) return false;
         var filter = subFilters[tableId];
         if (!filter || !filter.value) return true;
         var row = settings.aoData[dataIndex] && settings.aoData[dataIndex].nTr;
@@ -139,11 +181,51 @@ $(document).ready(function() {
         }
     };
 
+    function setupToolbar(tableId, api) {
+        var config = toolbarConfig[tableId];
+        if (!config) return;
+        var container = $(api.table().container());
+        var controls = $('<div class="content-controls table-controls">');
+        var search = $('<input type="search">').attr({
+            placeholder: config.search, 'aria-label': config.search
+        }).on('input', function() {
+            api.search(this.value).draw();
+            updateClearBtn(tableId, api);
+        });
+        controls.append(search);
+        toolbarFilters[tableId] = [];
+        config.filters.forEach(function(filter) {
+            var values = new Set();
+            api.rows().every(function() {
+                var cell = $(this.node()).children('td').eq(filter.column).text().trim();
+                var parts = filter.separator ? cell.split(filter.separator) : [cell];
+                parts.forEach(function(part) {
+                    if (part.trim()) values.add(part.trim());
+                });
+            });
+            if (!values.size) return;
+            var select = $('<select>').attr('aria-label', 'Filter ' + filter.label)
+                .append($('<option>').val('').text(filter.all));
+            Array.from(values).sort(function(a, b) { return a.localeCompare(b); })
+                .forEach(function(value) { select.append($('<option>').val(value).text(value)); });
+            select.on('change', function() {
+                api.draw();
+                updateClearBtn(tableId, api);
+            });
+            toolbarFilters[tableId].push({column: filter.column, separator: filter.separator, select: select});
+            controls.append(select);
+        });
+        controls.append($('<button type="button" class="table-reset">').text('Reset'));
+        container.prepend(controls);
+        container.find('.dataTables_filter').hide();
+    }
+
     // Initialize DataTables with per-column filters in header
     function initTable(tableId, extraOpts) {
         var opts = $.extend(true, {}, dtDefaults, extraOpts || {});
         opts.initComplete = function() {
             var api = this.api();
+            setupToolbar(tableId, api);
             if (tableId === 'content-table') {
                 [[1, '#content-type'], [2, '#content-scope']]
                     .forEach(function(filter) {
@@ -193,6 +275,7 @@ $(document).ready(function() {
                 api.columns().every(function() { this.search(''); });
                 $('#' + tableId + ' thead tr.filters input.column-filter').val('');
                 $(api.table().container()).find('.dataTables_filter input').val('');
+                $(api.table().container()).find('.table-controls input, .table-controls select').val('');
                 if (tableId === 'content-table') {
                     $('#content-search, #content-type, #content-scope, #content-mode').val('');
                 }
@@ -201,6 +284,7 @@ $(document).ready(function() {
                 clearBar.removeClass('visible');
             }
             clearBar.find('.btn-clear-all').on('click', clearFilters);
+            $(api.table().container()).find('.table-reset').on('click', clearFilters);
             if (tableId === 'content-table') $('#content-reset').on('click', clearFilters);
             $(api.table().container()).prepend(clearBar);
 
@@ -226,6 +310,11 @@ $(document).ready(function() {
         }
         if (tableId === 'content-table') {
             hasFilter = hasFilter || !!($('#content-type').val() || $('#content-scope').val() || $('#content-mode').val());
+        }
+        if (toolbarFilters[tableId]) {
+            hasFilter = hasFilter || toolbarFilters[tableId].some(function(filter) {
+                return !!filter.select.val();
+            });
         }
         $(api.table().container()).find('.clear-filters-bar').toggleClass('visible', hasFilter);
     }
@@ -272,12 +361,12 @@ $(document).ready(function() {
                 return !link || !metadata[link.getAttribute('href')];
             })) {
             $('#content-metadata-error').prop('hidden', false);
-            $('.content-controls input, .content-controls select, .content-controls button').prop('disabled', true);
+            $('#content-pane > .content-controls input, #content-pane > .content-controls select, #content-pane > .content-controls button').prop('disabled', true);
             return false;
         }
         if (!samplesValid) {
             $('#microsoft-samples-error').prop('hidden', false);
-            $('.content-controls input, .content-controls select, .content-controls button').prop('disabled', true);
+            $('#content-pane > .content-controls input, #content-pane > .content-controls select, #content-pane > .content-controls button').prop('disabled', true);
             return false;
         }
         var headings = $('#content-table thead tr').first().children();
@@ -372,7 +461,8 @@ $(document).ready(function() {
                 var row = $('<tr>').attr('data-asim-schema', schema.name);
                 var url = 'https://github.com/Azure/Azure-Sentinel/blob/' + data.commit + '/' +
                     parser[5].split('/').map(encodeURIComponent).join('/');
-                row.append($('<td>').append($('<a>').attr('href', url).text(parser[0])));
+                row.append($('<td>').attr('data-search', parser[0] + ' ' + parser[5])
+                    .append($('<a>').attr('href', url).text(parser[0])));
                 [schema.name, parser[1] === 'union' ? 'Unifying' : 'Source',
                     parser[2], parser[3], parser[4] || 'Not listed', 'Microsoft sample']
                     .forEach(function(value) { row.append($('<td>').text(value)); });

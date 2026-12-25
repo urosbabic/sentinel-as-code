@@ -43,8 +43,15 @@ The Content view supports searching names, source paths, scopes, and detected
 or declared tables, plus filters for type, scope, and analysis mode. Table
 extraction is heuristic and may be incomplete. Scope is the repository source
 directory; analysis means the source was parsed and queries inspected, not
-executed or validated against a workspace. Rebuild the metadata locally with
-Python, PyYAML, Git, and a local Solutions Analyzer copy:
+executed or validated against a workspace.
+
+Other tabs have search and filters for their available fields. ASIM schema
+buttons filter both the fields and parser views; the parser view also filters
+by parser type, product, and listed table. Microsoft samples remain inventory
+only, and unverified values are labeled accordingly.
+
+Rebuild the metadata locally with Python, PyYAML, Git, and a local Solutions
+Analyzer copy:
 
 ```shell
 python scripts\generate_dashboard_content_metadata.py --analyzer-dir "<path-to-Solutions-Analyzer>"
