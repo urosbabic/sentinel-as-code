@@ -18,6 +18,20 @@ SOURCE_PREFIX = "https://github.com/urosbabic/sentinel-as-code/blob/"
 ROW_PATTERN = re.compile(
     r'<tr data-content-type="([^"]+)"><td><a href="([^"]+)"'
 )
+MICROSOFT_COMMIT = "828b3d9288baf165d211b9d0518b93369cc24a32"
+MICROSOFT_ANALYZED = (
+    ("Solutions/Microsoft Entra ID/Analytic Rules/BypassCondAccessRule.yaml", "analytic_rule"),
+    ("Solutions/Azure Activity/Analytic Rules/TimeSeriesAnomaly_Mass_Cloud_Resource_Deletions.yaml", "analytic_rule"),
+    ("Solutions/AWS Security Hub/XDR Detections/CloudTrailTrailEncryptionDisabled.yaml", "custom_detection"),
+    ("Solutions/Azure Activity/XDR Workbooks/AzureActivity.json", "defender_workbook"),
+)
+PERSONAL_ISOC_DETECTIONS = (
+    "MicrosoftSentinel/CustomDetections/Real-Time_User_Initiated_Click-through_Phishing_URL_Test_.json",
+)
+WORD = r"[A-Za-z_][A-Za-z0-9_]*"
+KQL_LITERAL_OR_COMMENT = re.compile(
+    r"""//[^\r\n]*|@?"(?:\\.|""|[^"\\])*"|@?'(?:\\.|''|[^'\\])*'"""
+)
 
 
 def block_network(*args, **kwargs):
@@ -52,6 +66,63 @@ def declared_tables(data):
     return result
 
 
+def mask_kql(query):
+    def blank(match):
+        return "".join(char if char in "\r\n" else " " for char in match.group())
+
+    return KQL_LITERAL_OR_COMMENT.sub(blank, query)
+
+
+def has_anomalies_source(query, masked):
+    source = re.compile(
+        r"(?im)(?:^|[;({])\s*(?:let\s+\w+\s*=\s*)?Anomalies\s*\|"
+        r"|(?i:\blet\s+\w+\s*=\s*Anomalies\s*;)"
+        r"|(?i:\bunion\s+(?:isfuzzy\s*=\s*(?:true|false)\s+)?(?:\w+\s*,\s*)*Anomalies\b)"
+        r"|(?i:\bunion\s+(?:isfuzzy\s*=\s*(?:true|false)\s+)?(?:\w+\s*,\s*)*\(\s*Anomalies\s*\))"
+        r"|(?i:\bjoin\s+(?:kind\s*=\s*\w+\s*)?\(\s*Anomalies\s*\))"
+        r"|(?i:\blet\s+\w+\s*=\s*\(\s*Anomalies\s*\)\s*;)"
+        r"|(?i:\b(?:database|cluster)\s*\([^)]*\)\s*\.\s*Anomalies\b)"
+    )
+    if source.search(masked) or re.fullmatch(r"\s*Anomalies\s*;?\s*", masked, re.I):
+        return True
+    for call in re.finditer(r"\btable\s*\(", masked):
+        if re.match(r"""\s*(['"])Anomalies\1\s*\)""", query[call.end():], re.I):
+            return True
+    return False
+
+
+def table_evidence(query, analyzer):
+    masked = mask_kql(query)
+    detected = set(analyzer.extract_tables_from_content_query(query, set(), {}))
+    column = re.search(
+        r"\b(?:extend|project)\s*\(\s*Anomalies\s*,[^)]*\)\s*=\s*series_decompose_anomalies\s*\(",
+        masked, re.I,
+    )
+    if column and not has_anomalies_source(query, masked):
+        detected = {name for name in detected if name.lower() != "anomalies"}
+
+    dynamic = bool(re.search(rf"(?i:\btable)\s*\(\s*{WORD}\s*\)", masked))
+    inferred = set()
+    function = re.compile(
+        rf"(?i:\blet)\s+({WORD})\s*=\s*\(\s*({WORD})\s*:\s*(?i:string)\s*\)\s*\{{([^{{}}]*)\}}"
+    )
+    for definition in function.finditer(masked):
+        name, parameter, body = definition.groups()
+        if len(re.findall(rf"(?i:\blet)\s+{re.escape(name)}\s*=", masked)) != 1:
+            continue
+        if not re.search(rf"(?i:\btable)\s*\(\s*{re.escape(parameter)}\s*\)", body):
+            continue
+        if re.search(rf"(?i:\blet)\s+{re.escape(parameter)}\s*=", body):
+            continue
+        for call in re.finditer(rf"\b{re.escape(name)}\s*\(", masked):
+            if definition.start() <= call.start() < definition.end():
+                continue
+            argument = re.match(rf"""\s*(['"])({WORD})\1\s*\)""", query[call.end():])
+            if argument and analyzer.is_valid_table_candidate(argument.group(2)):
+                inferred.add(argument.group(2))
+    return detected, inferred, dynamic
+
+
 def source_for_document(document):
     text = (DASHBOARD / document).read_text(encoding="utf-8")
     match = re.search(re.escape(SOURCE_PREFIX) + r'([0-9a-f]{40})/([^"?#]+)', text)
@@ -66,14 +137,14 @@ def source_for_document(document):
 
 def analyze(raw, kind, path, analyzer):
     suffix = PurePosixPath(path).suffix.lower()
-    if kind not in ("analytic_rule", "workbook") or suffix not in (".yaml", ".yml", ".json"):
-        return "Inventory only", 0, [], []
+    if kind not in ("analytic_rule", "workbook", "custom_detection", "defender_workbook") or suffix not in (".yaml", ".yml", ".json"):
+        return "Inventory only", 0, [], [], [], False
     source = raw.decode("utf-8-sig")
     data = json.loads(source) if suffix == ".json" else yaml.safe_load(source)
     if not isinstance(data, dict):
         raise ValueError("Expected a JSON/YAML object")
 
-    if kind == "workbook":
+    if kind in ("workbook", "defender_workbook"):
         resources = data.get("resources")
         if isinstance(resources, list):
             workbooks = []
@@ -86,7 +157,7 @@ def analyze(raw, kind, path, analyzer):
                             raise ValueError("Expected a workbook object")
                         workbooks.append(workbook)
             if not workbooks:
-                return "Inventory only", 0, [], []
+                return "Inventory only", 0, [], [], [], False
         else:
             workbooks = [data]
         queries = [
@@ -95,23 +166,34 @@ def analyze(raw, kind, path, analyzer):
         ]
         declared = set()
     else:
-        properties = data.get("properties") if isinstance(data.get("properties"), dict) else data
+        if kind == "custom_detection" and isinstance(data.get("rule"), dict):
+            properties = data["rule"]
+        else:
+            properties = data.get("properties") if isinstance(data.get("properties"), dict) else data
         queries = query_values(properties)
-        declared = declared_tables(properties)
+        declared = declared_tables(data) | declared_tables(properties)
 
     detected = set()
+    inferred = set()
+    dynamic = False
     for query in queries:
-        detected.update(analyzer.extract_tables_from_content_query(query, set(), {}))
+        found, resolved, has_dynamic = table_evidence(query, analyzer)
+        detected.update(found)
+        inferred.update(resolved)
+        dynamic = dynamic or has_dynamic
     return (
         "Analyzed", len(queries),
         sorted(detected, key=str.casefold),
+        sorted(inferred, key=str.casefold),
         sorted(declared, key=str.casefold),
+        dynamic,
     )
 
 
 def main():
     parser = argparse.ArgumentParser(description="Analyze the dashboard snapshot using a local Solutions Analyzer.")
     parser.add_argument("--analyzer-dir", required=True, type=Path)
+    parser.add_argument("--microsoft-repo", required=True, type=Path)
     args = parser.parse_args()
 
     sys.path.insert(0, str(args.analyzer_dir))
@@ -139,9 +221,9 @@ def main():
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         )
         try:
-            mode, query_count, detected, declared = analyze(result.stdout, kind, path, analyzer)
+            mode, query_count, detected, inferred, declared, dynamic = analyze(result.stdout, kind, path, analyzer)
         except (UnicodeError, ValueError, TypeError, json.JSONDecodeError, yaml.YAMLError) as exc:
-            mode, query_count, detected, declared = "Parse error", 0, [], []
+            mode, query_count, detected, inferred, declared, dynamic = "Parse error", 0, [], [], [], False
             errors.append((path, str(exc)))
         modes[mode] += 1
         metadata[document] = {
@@ -150,7 +232,9 @@ def main():
             "mode": mode,
             "queries": query_count,
             "detected": detected,
+            "inferred": inferred,
             "declared": declared,
+            "dynamic": dynamic,
         }
     if len(commits) != 1:
         raise ValueError("Content rows do not share one pinned snapshot commit")
@@ -158,7 +242,55 @@ def main():
     output = "window.contentMetadata = " + json.dumps(
         metadata, ensure_ascii=True, separators=(",", ":")
     ) + ";\n"
+    samples = (DASHBOARD / "js" / "microsoft-samples.js").read_text(encoding="utf-8")
+    if MICROSOFT_COMMIT not in samples or any(path not in samples for path, _ in MICROSOFT_ANALYZED):
+        raise ValueError("Microsoft analyzed sample manifest does not match the pinned sources")
+    microsoft_metadata = {}
+    for path, kind in MICROSOFT_ANALYZED:
+        result = subprocess.run(
+            ["git", "-C", str(args.microsoft_repo), "show", f"{MICROSOFT_COMMIT}:{path}"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        mode, query_count, detected, inferred, declared, dynamic = analyze(
+            result.stdout, kind, path, analyzer
+        )
+        if mode != "Analyzed" or not query_count:
+            raise ValueError(f"No analyzable query found in Microsoft sample: {path}")
+        microsoft_metadata[path] = {
+            "mode": mode, "queries": query_count, "detected": detected,
+            "inferred": inferred, "declared": declared, "dynamic": dynamic,
+        }
+    commit = next(iter(commits))
+    additional_personal = []
+    for path in PERSONAL_ISOC_DETECTIONS:
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{commit}:{path}"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        source = json.loads(result.stdout.decode("utf-8-sig"))
+        rule = source.get("rule") if isinstance(source, dict) else None
+        name = rule.get("displayName") if isinstance(rule, dict) else None
+        mode, query_count, detected, inferred, declared, dynamic = analyze(
+            result.stdout, "custom_detection", path, analyzer
+        )
+        if not isinstance(name, str) or not name.strip() or mode != "Analyzed" or not query_count:
+            raise ValueError(f"No display name or analyzable query found in personal ISOC sample: {path}")
+        additional_personal.append({
+            "name": name, "path": path, "type": "ISOC Custom Detection", "mode": mode,
+            "queries": query_count, "detected": detected, "inferred": inferred,
+            "declared": declared, "dynamic": dynamic,
+        })
     (DASHBOARD / "js" / "content-metadata.js").write_text(output, encoding="utf-8")
+    (DASHBOARD / "js" / "microsoft-content-metadata.js").write_text(
+        "window.microsoftContentMetadata = " + json.dumps(
+            microsoft_metadata, ensure_ascii=True, separators=(",", ":")
+        ) + ";\n", encoding="utf-8"
+    )
+    (DASHBOARD / "js" / "personal-isoc-metadata.js").write_text(
+        "window.personalIsocMetadata = " + json.dumps(
+            {"commit": commit, "items": additional_personal}, ensure_ascii=True, separators=(",", ":")
+        ) + ";\n", encoding="utf-8"
+    )
     print(f"Analyzed snapshot {next(iter(commits))}: {len(rows)} entries; {dict(modes)}")
     for path, error in errors:
         print(f"Parse error in {path}: {error}", file=sys.stderr)

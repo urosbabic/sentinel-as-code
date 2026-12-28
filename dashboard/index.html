@@ -26,7 +26,7 @@
     </div>
 </nav>
 
-<div class="container-fluid pt-3"><div class="alert alert-info" role="note"><strong>Repository snapshot:</strong> Analysis of sentinel-as-code at commit b742592 (December 24, 2026). Unifi directories are treated as solutions for this experiment; connectors and parsers are not covered by that analysis. The Content tab also includes a small, separately labeled Microsoft sample, indexed only and not analyzed. The table inventory includes Microsoft reference data, not only repository tables. Marketplace publication was not checked. This is not a complete repository validation. <a href="https://github.com/urosbabic/sentinel-as-code/tree/b7425920817935860050f186a9a158aee1a9839d">View source</a>.</div></div>
+<div class="container-fluid pt-3"><div class="alert alert-info" role="note"><strong>Repository snapshots:</strong> Analysis of sentinel-as-code at commit b742592 (December 24, 2026), plus a small, separately labeled Microsoft sample. Four Microsoft content samples were analyzed; the others are inventory only. Unifi directories are treated as solutions for this experiment; connectors and parsers are not covered by the personal repository analysis. The table inventory includes Microsoft reference data, not only repository tables. Marketplace publication was not checked. This is not a complete repository validation. <a href="https://github.com/urosbabic/sentinel-as-code/tree/b7425920817935860050f186a9a158aee1a9839d">View source</a>.</div></div>
 <div class="container-fluid py-3">
 
 <!-- Summary cards -->
@@ -122,6 +122,7 @@
 </div>
 </div>
 <div class="tab-pane fade" id="tables-pane" role="tabpanel">
+<p class="content-explanation">This inventory includes Microsoft reference tables. Linked table pages are older static reports; use the Content tab's table filter for the updated detected, inferred and declared relationships across the two sources.</p>
 <table id="tables-table" class="table table-striped table-hover" style="width:100%">
 <thead>
 <tr>
@@ -1547,14 +1548,23 @@
 </div>
 <div class="tab-pane fade" id="content-pane" role="tabpanel">
 <h2 class="content-heading">Content</h2>
+<div class="subfilter-toolbar">
+    <ul class="nav nav-tabs subfilter-tabs" data-table-id="content-table" data-row-attribute="content-type" role="group" aria-label="Filter content by ISOC type">
+        <li class="nav-item"><button class="nav-link active" type="button" data-filter-value="" aria-pressed="true">All <span id="content-count-all" class="badge tab-badge bg-primary">0</span></button></li>
+        <li class="nav-item"><button class="nav-link" type="button" data-filter-value="isoc_custom_detection" aria-pressed="false">ISOC Custom Detections <span id="content-count-isoc-detections" class="badge tab-badge bg-primary">0</span></button></li>
+        <li class="nav-item"><button class="nav-link" type="button" data-filter-value="isoc_workbook" aria-pressed="false">ISOC Workbooks <span id="content-count-isoc-workbooks" class="badge tab-badge bg-primary">0</span></button></li>
+    </ul>
+</div>
 <div class="content-controls">
     <input id="content-search" type="search" aria-label="Search content" placeholder="Search name, path, scope or table">
+    <select id="content-repository" aria-label="Filter repository"><option value="">All repositories</option><option>urosbabic/sentinel-as-code</option><option>Azure/Azure-Sentinel (sample)</option></select>
     <select id="content-type" aria-label="Filter content type"><option value="">All content types</option></select>
     <select id="content-scope" aria-label="Filter scope"><option value="">All scopes</option></select>
     <select id="content-mode" aria-label="Filter analysis mode"><option value="">All analysis modes</option><option>Analyzed</option><option>Inventory only</option><option>Parse error</option></select>
+    <select id="content-table-filter" aria-label="Filter table"><option value="">All listed tables</option></select>
     <button id="content-reset" type="button">Reset</button>
 </div>
-<p class="content-explanation">Scope is the source directory. Microsoft samples are inventory-only links to pinned upstream files and are not included in table dependency indexes. Automation rule samples may contain multiple rules. Analyzed means the source was parsed and queries inspected, not executed or validated against a workspace. <a href="https://github.com/Azure/Azure-Sentinel/blob/828b3d9288baf165d211b9d0518b93369cc24a32/LICENSE">Microsoft license</a>.</p>
+<p class="content-explanation">Scope is the source directory. The table filter includes detected, inferred and declared names, which are shown separately and may be incomplete. Inferred names come from literal arguments; other dynamic values may be unresolved. Four Microsoft samples (two analytic rules, one XDR detection and one XDR workbook) were analyzed; other Microsoft samples are inventory-only links to pinned files. ISOC entries are examples, not a complete inventory. Automation rule samples may contain multiple rules. Analyzed means parsed and inspected, not executed or validated against a workspace. Linked documentation pages are older static reports and do not reflect these corrections or Microsoft samples. <a href="https://github.com/Azure/Azure-Sentinel/blob/828b3d9288baf165d211b9d0518b93369cc24a32/LICENSE">Microsoft license</a>.</p>
 <p id="content-metadata-error" class="alert alert-danger" role="alert" hidden>Content analysis metadata is unavailable or does not match this snapshot. Regenerate it before using the content filters.</p>
 <p id="microsoft-samples-error" class="alert alert-danger" role="alert" hidden>Microsoft sample metadata is unavailable. The content inventory cannot be displayed.</p>
 <table id="content-table" class="table table-striped table-hover" style="width:100%">
@@ -1736,9 +1746,11 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
-<script src="js/content-metadata.js"></script>
-<script src="js/microsoft-samples.js"></script>
+<script src="js/content-metadata.js?v=isoc-1"></script>
+<script src="js/microsoft-samples.js?v=isoc-1"></script>
+<script src="js/microsoft-content-metadata.js?v=isoc-1"></script>
+<script src="js/personal-isoc-metadata.js?v=isoc-1"></script>
 <script src="js/asim-samples.js"></script>
-<script src="js/app.js?v=summary-counts-1"></script>
+<script src="js/app.js?v=isoc-1"></script>
 </body>
 </html>

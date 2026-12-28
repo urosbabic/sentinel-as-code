@@ -81,12 +81,15 @@ $(document).ready(function() {
     $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
         var tableId = settings.nTable && settings.nTable.id;
         if (tableId === 'content-table') {
-            var matches = [[1, '#content-type'], [2, '#content-scope'], [3, '#content-mode']]
+            var matches = [[1, '#content-type'], [2, '#content-repository'], [4, '#content-scope'], [5, '#content-mode']]
                 .every(function(filter) {
                     var value = $(filter[1]).val();
                     return !value || String(data[filter[0]]).trim() === value;
                 });
             if (!matches) return false;
+            var tableName = $('#content-table-filter').val();
+            var contentRow = settings.aoData[dataIndex] && settings.aoData[dataIndex].nTr;
+            if (tableName && (!contentRow || JSON.parse(contentRow.getAttribute('data-tables')).indexOf(tableName) < 0)) return false;
         }
         if (toolbarFilters[tableId] && !toolbarFilters[tableId].every(function(filter) {
             var value = filter.select.val();
@@ -228,7 +231,7 @@ $(document).ready(function() {
             var api = this.api();
             setupToolbar(tableId, api);
             if (tableId === 'content-table') {
-                [[1, '#content-type'], [2, '#content-scope']]
+                [[1, '#content-type'], [4, '#content-scope']]
                     .forEach(function(filter) {
                         var values = new Set();
                         api.rows().every(function() {
@@ -240,7 +243,7 @@ $(document).ready(function() {
                                 $(filter[1]).append($('<option>').val(value).text(value));
                             });
                     });
-                $('#content-type, #content-scope, #content-mode').on('change', function() {
+                $('#content-type, #content-repository, #content-scope, #content-mode, #content-table-filter').on('change', function() {
                     api.draw();
                     updateClearBtn(tableId, api);
                 });
@@ -278,7 +281,7 @@ $(document).ready(function() {
                 $(api.table().container()).find('.dataTables_filter input').val('');
                 $(api.table().container()).find('.table-controls input, .table-controls select').val('');
                 if (tableId === 'content-table') {
-                    $('#content-search, #content-type, #content-scope, #content-mode').val('');
+                    $('#content-search, #content-type, #content-repository, #content-scope, #content-mode, #content-table-filter').val('');
                 }
                 resetSubfilter(tableId);
                 api.draw();
@@ -310,7 +313,8 @@ $(document).ready(function() {
             api.columns().every(function() { if (this.search()) hasFilter = true; });
         }
         if (tableId === 'content-table') {
-            hasFilter = hasFilter || !!($('#content-type').val() || $('#content-scope').val() || $('#content-mode').val());
+            hasFilter = hasFilter || !!($('#content-type').val() || $('#content-repository').val() ||
+                $('#content-scope').val() || $('#content-mode').val() || $('#content-table-filter').val());
         }
         if (toolbarFilters[tableId]) {
             hasFilter = hasFilter || toolbarFilters[tableId].some(function(filter) {
@@ -355,49 +359,116 @@ $(document).ready(function() {
 
     function prepareContentMetadata() {
         var metadata = window.contentMetadata;
+        var microsoftMetadata = window.microsoftContentMetadata;
+        var personalIsoc = window.personalIsocMetadata;
         var rows = $('#content-table tbody tr');
-        if (!metadata || !rows.length || rows.length !== Object.keys(metadata).length ||
+        function validEvidence(record) {
+            return record && ['detected', 'inferred', 'declared'].every(function(key) {
+                return Array.isArray(record[key]) && record[key].every(function(value) { return typeof value === 'string'; });
+            }) && typeof record.dynamic === 'boolean' && typeof record.mode === 'string';
+        }
+        if (!metadata || !personalIsoc || !/^[0-9a-f]{40}$/.test(personalIsoc.commit) ||
+            !Array.isArray(personalIsoc.items) || personalIsoc.items.some(function(item) {
+                return !validEvidence(item) || typeof item.name !== 'string' || !item.name ||
+                    item.type !== 'ISOC Custom Detection' || typeof item.path !== 'string' ||
+                    !item.path || item.path.startsWith('/') || item.path.split('/').includes('..');
+            }) || !rows.length || rows.length !== Object.keys(metadata).length ||
             rows.toArray().some(function(row) {
                 var link = row.querySelector('td a');
-                return !link || !metadata[link.getAttribute('href')];
+                return !link || !validEvidence(metadata[link.getAttribute('href')]);
             })) {
             $('#content-metadata-error').prop('hidden', false);
             $('#content-pane > .content-controls input, #content-pane > .content-controls select, #content-pane > .content-controls button').prop('disabled', true);
             return false;
         }
-        if (!samplesValid) {
+        if (!samplesValid || !microsoftMetadata || samples.items.some(function(item) {
+            return item.analyzed && !validEvidence(microsoftMetadata[item.path]);
+        })) {
             $('#microsoft-samples-error').prop('hidden', false);
             $('#content-pane > .content-controls input, #content-pane > .content-controls select, #content-pane > .content-controls button').prop('disabled', true);
             return false;
         }
         var headings = $('#content-table thead tr').first().children();
+        $('<th>').text('Repository').insertBefore(headings.eq(2));
+        $('<th>').text('Tables and evidence').insertBefore(headings.eq(2));
         $('<th>').text('Scope').insertBefore(headings.eq(2));
         $('<th>').text('Analysis').insertBefore(headings.eq(2));
         var filters = $('#content-table thead tr.filters').children();
         $('<th>').insertBefore(filters.eq(2));
         $('<th>').insertBefore(filters.eq(2));
+        $('<th>').insertBefore(filters.eq(2));
+        $('<th>').insertBefore(filters.eq(2));
+        var allTables = new Set();
+        function addEvidence(row, record) {
+            var values = Array.from(new Set(record.detected.concat(record.inferred, record.declared)));
+            values.forEach(function(value) { allTables.add(value); });
+            row.attr('data-tables', JSON.stringify(values));
+            var parts = [];
+            [['Detected', 'detected'], ['Inferred', 'inferred'], ['Declared', 'declared']].forEach(function(pair) {
+                if (record[pair[1]].length) parts.push(pair[0] + ': ' + record[pair[1]].join(', '));
+            });
+            if (record.dynamic) parts.push('Dynamic table arguments may be unresolved');
+            $('<td>').text(parts.join('; ') || 'No tables identified').insertBefore(row.children('td').eq(3));
+            return values;
+        }
         rows.each(function() {
             var cells = $(this).children('td');
             var record = metadata[cells.eq(0).find('a').attr('href')];
+            $('<td>').text('urosbabic/sentinel-as-code').insertBefore(cells.eq(2));
             $('<td>').text(record.scope).insertBefore(cells.eq(2));
             $('<td>').text(record.mode).insertBefore(cells.eq(2));
+            var values = addEvidence($(this), record);
             cells.eq(0).attr('data-search', [
-                cells.eq(0).text(), record.path, record.scope
-            ].concat(record.detected, record.declared).join(' '));
+                cells.eq(0).text(), record.path, record.scope, 'urosbabic/sentinel-as-code'
+            ].concat(values).join(' '));
+        });
+        personalIsoc.items.forEach(function(item) {
+            var scope = item.path.substring(0, item.path.lastIndexOf('/'));
+            var source = 'https://github.com/urosbabic/sentinel-as-code/blob/' + personalIsoc.commit + '/' +
+                item.path.split('/').map(encodeURIComponent).join('/');
+            var row = $('<tr>').attr('data-content-type', 'isoc_custom_detection');
+            var first = $('<td>').append($('<a>').attr('href', source).text(item.name));
+            row.append(first);
+            [item.type, 'urosbabic/sentinel-as-code', scope, item.mode, 'Repository snapshot',
+                'GitHub Only', 'Pinned source; query inspected.'].forEach(function(value) {
+                row.append($('<td>').text(value));
+            });
+            var values = addEvidence(row, item);
+            first.attr('data-search', [item.name, item.path, scope, 'urosbabic/sentinel-as-code'].concat(values).join(' '));
+            $('#content-table tbody').append(row);
         });
         samples.items.forEach(function(item) {
             var scope = 'Microsoft / ' + item.path.substring(0, item.path.lastIndexOf('/'));
             var row = $('<tr>');
-            var first = $('<td>').attr('data-search', [item.name, item.path, scope].join(' '));
+            if (item.type === 'ISOC Custom Detection') row.attr('data-content-type', 'isoc_custom_detection');
+            if (item.type === 'ISOC Workbook') row.attr('data-content-type', 'isoc_workbook');
+            var record = item.analyzed ? microsoftMetadata[item.path] : null;
+            var first = $('<td>');
             first.append(sampleLink(item));
             row.append(first);
-            [item.type, scope, 'Inventory only', 'Microsoft sample', 'Microsoft sample',
-                'Source file; not analyzed.'].forEach(function(value) {
+            [item.type, 'Azure/Azure-Sentinel (sample)', scope, record ? record.mode : 'Inventory only',
+                'Microsoft sample', 'Microsoft sample', record ? 'Pinned source; query inspected.' : 'Source file; not analyzed.'].forEach(function(value) {
                 row.append($('<td>').text(value));
             });
+            var values = record ? addEvidence(row, record) : [];
+            if (!record) {
+                row.attr('data-tables', '[]');
+                $('<td>').text('Not analyzed').insertBefore(row.children('td').eq(3));
+            }
+            first.attr('data-search', [item.name, item.path, scope, 'Azure/Azure-Sentinel'].concat(values).join(' '));
             $('#content-table tbody').append(row);
         });
-        $('#content-total, #content-total-badge').text(rows.length + samples.items.length);
+        Array.from(allTables).sort(function(a, b) { return a.localeCompare(b); }).forEach(function(value) {
+            $('#content-table-filter').append($('<option>').val(value).text(value));
+        });
+        var allCount = rows.length + personalIsoc.items.length + samples.items.length;
+        $('#content-total, #content-total-badge, #content-count-all').text(allCount);
+        $('#content-count-isoc-detections').text(personalIsoc.items.length + samples.items.filter(function(item) {
+            return item.type === 'ISOC Custom Detection';
+        }).length);
+        $('#content-count-isoc-workbooks').text(samples.items.filter(function(item) {
+            return item.type === 'ISOC Workbook';
+        }).length);
         return true;
     }
 

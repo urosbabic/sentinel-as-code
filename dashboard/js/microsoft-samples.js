@@ -1,6 +1,10 @@
 window.microsoftSamples = {
     commit: '828b3d9288baf165d211b9d0518b93369cc24a32',
     items: [
+        { name: 'Attempt to bypass conditional access rule in Microsoft Entra ID', type: 'Analytic Rule', path: 'Solutions/Microsoft Entra ID/Analytic Rules/BypassCondAccessRule.yaml', analyzed: true },
+        { name: 'Mass cloud resource deletions time series anomaly', type: 'Analytic Rule', path: 'Solutions/Azure Activity/Analytic Rules/TimeSeriesAnomaly_Mass_Cloud_Resource_Deletions.yaml', analyzed: true },
+        { name: 'AWS Security Hub: CloudTrail encryption disabled', type: 'ISOC Custom Detection', path: 'Solutions/AWS Security Hub/XDR Detections/CloudTrailTrailEncryptionDisabled.yaml', analyzed: true },
+        { name: 'Azure Activity XDR workbook', type: 'ISOC Workbook', path: 'Solutions/Azure Activity/XDR Workbooks/AzureActivity.json', analyzed: true },
         { name: 'Agents: hard-coded credentials', type: 'Hunting query', path: 'Hunting Queries/AI Agents/AgentsInfoHardCodedCredentials.yaml' },
         { name: 'Agents: instructions changed on published agent', type: 'Hunting query', path: 'Hunting Queries/AI Agents/AgentsInfoInstructionsChangedOnPublishedAgent.yaml' },
         { name: 'ADX Health Playbook', type: 'Playbook', path: 'Playbooks/ADX-Health-Playbook/azuredeploy.json' },
