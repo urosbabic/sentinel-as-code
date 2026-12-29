@@ -95,6 +95,40 @@ class TableEvidenceTests(unittest.TestCase):
         self.assertEqual((mode, count, detected, inferred, declared, dynamic),
                          ("Analyzed", 1, ["SigninLogs"], [], [], False))
 
+    def test_attack_metadata_keeps_invalid_identifiers_separate(self):
+        raw = b'tactics: [InitialAccess, Persistence]\ntechniques: [T1078, T109888]\nrelevantTechniques: [T1078, T1566.001]\n'
+        attack = module.attack_metadata(raw, "analytic_rule", "example.yaml")
+        self.assertEqual(attack, {
+            "tactics": ["InitialAccess", "Persistence"],
+            "techniques": ["T1078", "T1566.001"],
+            "invalid": ["T109888"],
+        })
+
+    def test_attack_metadata_for_graph_and_xdr_alerts(self):
+        graph = b'{"rule":{"detectionAction":{"alertTemplate":{"category":"InitialAccess","mitreTechniques":["T1078.004"]}}}}'
+        self.assertEqual(module.attack_metadata(graph, "custom_detection", "example.json"), {
+            "tactics": [], "techniques": ["T1078.004"], "invalid": [],
+        })
+        xdr = b'''properties:
+  detectionAction:
+    alertTemplate:
+      tactics:
+        - tactic: Impact
+          techniques:
+            - technique: T1565
+              subTechniques: [T1565.001]
+'''
+        self.assertEqual(module.attack_metadata(xdr, "custom_detection", "example.yaml"), {
+            "tactics": ["Impact"], "techniques": ["T1565", "T1565.001"], "invalid": [],
+        })
+
+    def test_missing_attack_metadata_is_not_assumed_and_other_content_is_excluded(self):
+        self.assertEqual(module.attack_metadata(b'{"query":"x"}', "analytic_rule", "a.json"),
+                         {"tactics": [], "techniques": [], "invalid": []})
+        self.assertIsNone(module.attack_metadata(b'{}', "workbook", "a.json"))
+        with self.assertRaises(ValueError):
+            module.attack_metadata(b'{"tactics":"InitialAccess"}', "analytic_rule", "a.json")
+
 
 if __name__ == "__main__":
     unittest.main()

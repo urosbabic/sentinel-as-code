@@ -135,6 +135,64 @@ def source_for_document(document):
     return commit, path
 
 
+def attack_metadata(raw, kind, path):
+    if kind not in ("analytic_rule", "custom_detection"):
+        return None
+    data = json.loads(raw.decode("utf-8-sig")) if PurePosixPath(path).suffix.lower() == ".json" else yaml.safe_load(raw)
+    if not isinstance(data, dict):
+        raise ValueError("Expected a JSON/YAML object")
+    properties = data.get("rule") if isinstance(data.get("rule"), dict) else data.get("properties")
+    if not isinstance(properties, dict):
+        properties = data
+    tactics, techniques, invalid = set(), set(), set()
+
+    def add_techniques(values):
+        if values is None:
+            return
+        if not isinstance(values, list):
+            raise ValueError("ATT&CK techniques must be a list")
+        for value in values:
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError("ATT&CK technique must be a non-empty string")
+            value = value.strip()
+            (techniques if re.fullmatch(r"T\d{4}(?:\.\d{3})?", value) else invalid).add(value)
+
+    def add_tactics(values):
+        if values is None:
+            return
+        if not isinstance(values, list):
+            raise ValueError("ATT&CK tactics must be a list")
+        for value in values:
+            if isinstance(value, str) and value.strip():
+                tactics.add(value.strip())
+            elif isinstance(value, dict) and isinstance(value.get("tactic"), str) and value["tactic"].strip():
+                tactics.add(value["tactic"].strip())
+                nested = value.get("techniques", [])
+                if not isinstance(nested, list):
+                    raise ValueError("ATT&CK tactic techniques must be a list")
+                for technique in nested:
+                    if not isinstance(technique, dict):
+                        raise ValueError("ATT&CK tactic technique must be an object")
+                    add_techniques([technique["technique"]] if "technique" in technique else [])
+                    add_techniques(technique.get("subTechniques"))
+            else:
+                raise ValueError("ATT&CK tactic must be a non-empty string or tactic object")
+
+    add_tactics(properties.get("tactics"))
+    for key in ("techniques", "relevantTechniques"):
+        add_techniques(properties.get(key))
+    action = properties.get("detectionAction")
+    alert = action.get("alertTemplate") if isinstance(action, dict) else None
+    if isinstance(alert, dict):
+        add_tactics(alert.get("tactics"))
+        add_techniques(alert.get("mitreTechniques"))
+    return {
+        "tactics": sorted(tactics, key=str.casefold),
+        "techniques": sorted(techniques),
+        "invalid": sorted(invalid),
+    }
+
+
 def analyze(raw, kind, path, analyzer):
     suffix = PurePosixPath(path).suffix.lower()
     if kind not in ("analytic_rule", "workbook", "custom_detection", "defender_workbook") or suffix not in (".yaml", ".yml", ".json"):
@@ -225,6 +283,12 @@ def main():
         except (UnicodeError, ValueError, TypeError, json.JSONDecodeError, yaml.YAMLError) as exc:
             mode, query_count, detected, inferred, declared, dynamic = "Parse error", 0, [], [], [], False
             errors.append((path, str(exc)))
+        attack = None
+        if mode == "Analyzed":
+            try:
+                attack = attack_metadata(result.stdout, kind, path)
+            except (UnicodeError, ValueError, TypeError, json.JSONDecodeError, yaml.YAMLError) as exc:
+                errors.append((path, f"ATT&CK metadata: {exc}"))
         modes[mode] += 1
         metadata[document] = {
             "path": path,
@@ -235,6 +299,7 @@ def main():
             "inferred": inferred,
             "declared": declared,
             "dynamic": dynamic,
+            "attack": attack,
         }
     if len(commits) != 1:
         raise ValueError("Content rows do not share one pinned snapshot commit")
@@ -259,6 +324,7 @@ def main():
         microsoft_metadata[path] = {
             "mode": mode, "queries": query_count, "detected": detected,
             "inferred": inferred, "declared": declared, "dynamic": dynamic,
+            "attack": attack_metadata(result.stdout, kind, path),
         }
     commit = next(iter(commits))
     additional_personal = []
@@ -279,6 +345,7 @@ def main():
             "name": name, "path": path, "type": "ISOC Custom Detection", "mode": mode,
             "queries": query_count, "detected": detected, "inferred": inferred,
             "declared": declared, "dynamic": dynamic,
+            "attack": attack_metadata(result.stdout, "custom_detection", path),
         })
     (DASHBOARD / "js" / "content-metadata.js").write_text(output, encoding="utf-8")
     (DASHBOARD / "js" / "microsoft-content-metadata.js").write_text(

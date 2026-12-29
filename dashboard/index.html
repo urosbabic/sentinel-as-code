@@ -9,7 +9,7 @@
     <!-- DataTables Bootstrap 5 -->
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <!-- Custom -->
-    <link href="css/style.css?v=summary-counts-1" rel="stylesheet">
+    <link href="css/style.css?v=attack-1" rel="stylesheet">
 </head>
 <body>
 
@@ -60,6 +60,11 @@
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="content-tab" data-bs-toggle="tab" data-bs-target="#content-pane" type="button" role="tab">
             Content <span id="content-total-badge" class="badge tab-badge bg-primary">72</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="attack-tab" data-bs-toggle="tab" data-bs-target="#attack-pane" type="button" role="tab">
+            MITRE ATT&amp;CK
         </button>
     </li>
     <li class="nav-item" role="presentation">
@@ -1733,6 +1738,30 @@
 </div>
 </div>
 </div>
+<div class="tab-pane fade" id="attack-pane" role="tabpanel" aria-labelledby="attack-tab">
+    <h2 class="content-heading">MITRE ATT&amp;CK metadata map</h2>
+    <p class="content-explanation">Declared tactics and technique identifiers from analyzed analytic rules and ISOC custom detections in the pinned snapshots. Counts are rule entries, not deployed detections or validated coverage. Microsoft content is a small sample. Identifiers are checked for format only, not validated against the ATT&amp;CK catalog. Tactics and techniques on the same rule are not assumed to be linked.</p>
+    <p id="attack-error" class="alert alert-danger" role="alert" hidden>ATT&amp;CK metadata is unavailable or does not match the content snapshot. Regenerate the dashboard metadata.</p>
+    <div id="attack-view" hidden>
+        <div class="content-controls">
+            <label for="attack-repository">Repository</label>
+            <select id="attack-repository"><option value="">All repositories</option></select>
+            <label for="attack-technique">Technique</label>
+            <select id="attack-technique"><option value="">All techniques</option></select>
+            <button type="button" id="attack-reset">Reset</button>
+        </div>
+        <p id="attack-summary" aria-live="polite"></p>
+        <h3 class="h6">Declared tactics <small class="text-muted">(select to filter)</small></h3>
+        <div id="attack-tactics" class="attack-tactics" role="group" aria-label="Filter by declared tactic"></div>
+        <p id="attack-selection" class="content-explanation" aria-live="polite"></p>
+        <div class="table-responsive">
+            <table class="table table-striped" id="attack-rules">
+                <thead><tr><th>Rule</th><th>Repository</th><th>Declared tactics</th><th>Technique IDs</th><th>Unrecognized ID format</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
 </div><!-- tab-content -->
 
 <div class="footer">
@@ -1746,11 +1775,12 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
-<script src="js/content-metadata.js?v=isoc-1"></script>
+<script src="js/content-metadata.js?v=attack-1"></script>
 <script src="js/microsoft-samples.js?v=isoc-1"></script>
-<script src="js/microsoft-content-metadata.js?v=isoc-1"></script>
-<script src="js/personal-isoc-metadata.js?v=isoc-1"></script>
+<script src="js/microsoft-content-metadata.js?v=attack-1"></script>
+<script src="js/personal-isoc-metadata.js?v=attack-1"></script>
 <script src="js/asim-samples.js"></script>
-<script src="js/app.js?v=isoc-1"></script>
+<script src="js/app.js?v=attack-1"></script>
+<script src="js/attack-map.js?v=attack-1"></script>
 </body>
 </html>

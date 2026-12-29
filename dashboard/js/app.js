@@ -411,6 +411,12 @@ $(document).ready(function() {
             $('<td>').text(parts.join('; ') || 'No tables identified').insertBefore(row.children('td').eq(3));
             return values;
         }
+        function addAttack(row, record, repository, source) {
+            row.attr('data-attack-record', 'true');
+            if (record.attack) row.attr('data-attack', JSON.stringify(record.attack));
+            row.attr('data-attack-repository', repository);
+            row.attr('data-attack-source', source);
+        }
         rows.each(function() {
             var cells = $(this).children('td');
             var record = metadata[cells.eq(0).find('a').attr('href')];
@@ -418,6 +424,11 @@ $(document).ready(function() {
             $('<td>').text(record.scope).insertBefore(cells.eq(2));
             $('<td>').text(record.mode).insertBefore(cells.eq(2));
             var values = addEvidence($(this), record);
+            if ($(this).attr('data-content-type') === 'analytic_rule' && record.mode === 'Analyzed') {
+                addAttack($(this), record, 'urosbabic/sentinel-as-code',
+                    'https://github.com/urosbabic/sentinel-as-code/blob/' + personalIsoc.commit + '/' +
+                    record.path.split('/').map(encodeURIComponent).join('/'));
+            }
             cells.eq(0).attr('data-search', [
                 cells.eq(0).text(), record.path, record.scope, 'urosbabic/sentinel-as-code'
             ].concat(values).join(' '));
@@ -434,6 +445,7 @@ $(document).ready(function() {
                 row.append($('<td>').text(value));
             });
             var values = addEvidence(row, item);
+            addAttack(row, item, 'urosbabic/sentinel-as-code', source);
             first.attr('data-search', [item.name, item.path, scope, 'urosbabic/sentinel-as-code'].concat(values).join(' '));
             $('#content-table tbody').append(row);
         });
@@ -451,6 +463,9 @@ $(document).ready(function() {
                 row.append($('<td>').text(value));
             });
             var values = record ? addEvidence(row, record) : [];
+            if (record && (item.type === 'Analytic Rule' || item.type === 'ISOC Custom Detection')) {
+                addAttack(row, record, 'Azure/Azure-Sentinel (sample)', sampleLink(item).attr('href'));
+            }
             if (!record) {
                 row.attr('data-tables', '[]');
                 $('<td>').text('Not analyzed').insertBefore(row.children('td').eq(3));

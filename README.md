@@ -56,6 +56,14 @@ The Content view has **ISOC Custom Detections** and **ISOC Workbooks** filters.
 They show the personal Graph export and selected Microsoft XDR examples; they
 are not a complete inventory or evidence of ISOC deployment.
 
+The **MITRE ATT&CK** tab displays declared tactics and technique identifiers
+from analyzed analytic rules and ISOC custom detections in the two pinned
+snapshots. Filter by repository, tactic, or technique and open a rule's pinned
+source. Counts are rule entries, not deployed detections or validated coverage.
+Technique identifiers are checked for format only, not against the MITRE catalog;
+unrecognized formats are shown separately. Tactics and techniques on the same
+rule are not assumed to be linked. Unanalyzed content is not included.
+
 The linked Solutions Analyzer documentation and table pages are older static
 reports; they do not include the newer table-evidence corrections or Microsoft
 samples. Use the Content view's table filter for the updated relationships.
