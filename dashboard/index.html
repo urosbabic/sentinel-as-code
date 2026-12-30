@@ -1740,12 +1740,14 @@
 </div>
 <div class="tab-pane fade" id="attack-pane" role="tabpanel" aria-labelledby="attack-tab">
     <h2 class="content-heading">MITRE ATT&amp;CK metadata map</h2>
-    <p class="content-explanation">Declared tactics and technique identifiers from analyzed analytic rules and ISOC custom detections in the pinned snapshots. Counts are rule entries, not deployed detections or validated coverage. Microsoft content is a small sample. Identifiers are checked for format only, not validated against the ATT&amp;CK catalog. Tactics and techniques on the same rule are not assumed to be linked.</p>
+    <p class="content-explanation">Declared tactics, technique identifiers, and required data connectors from analyzed analytic rules and ISOC custom detections in the pinned snapshots. Connector declarations do not establish that a connector is configured or its tables have data. Counts are rule entries, not deployed detections or validated coverage. Microsoft content is a small sample. Identifiers are checked for format only, not validated against the ATT&amp;CK catalog. Tactics and techniques on the same rule are not assumed to be linked.</p>
     <p id="attack-error" class="alert alert-danger" role="alert" hidden>ATT&amp;CK metadata is unavailable or does not match the content snapshot. Regenerate the dashboard metadata.</p>
     <div id="attack-view" hidden>
         <div class="content-controls">
             <label for="attack-repository">Repository</label>
             <select id="attack-repository"><option value="">All repositories</option></select>
+            <label for="attack-connector">Required connector</label>
+            <select id="attack-connector"><option value="">All connectors</option></select>
             <label for="attack-technique">Technique</label>
             <select id="attack-technique"><option value="">All techniques</option></select>
             <button type="button" id="attack-reset">Reset</button>
@@ -1756,7 +1758,7 @@
         <p id="attack-selection" class="content-explanation" aria-live="polite"></p>
         <div class="table-responsive">
             <table class="table table-striped" id="attack-rules">
-                <thead><tr><th>Rule</th><th>Repository</th><th>Declared tactics</th><th>Technique IDs</th><th>Unrecognized ID format</th></tr></thead>
+                <thead><tr><th>Rule</th><th>Repository</th><th>Declared tactics</th><th>Technique IDs</th><th>Required data connectors</th><th>Unrecognized ID format</th></tr></thead>
                 <tbody></tbody>
             </table>
         </div>

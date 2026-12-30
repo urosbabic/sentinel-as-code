@@ -17,9 +17,16 @@ $(document).ready(function() {
             error.prop('hidden', false);
             return;
         }
-        if (!attack || !['tactics', 'techniques', 'invalid'].every(function(key) {
+        if (!attack || !['tactics', 'techniques', 'invalid', 'requiredConnectors'].every(function(key) {
             return Array.isArray(attack[key]) && attack[key].every(function(value) {
-                return typeof value === 'string' && value.length > 0;
+                if (key !== 'requiredConnectors') {
+                    return typeof value === 'string' && value.length > 0;
+                }
+                return value && typeof value.connectorId === 'string' &&
+                    value.connectorId.length > 0 && Array.isArray(value.dataTypes) &&
+                    value.dataTypes.every(function(dataType) {
+                        return typeof dataType === 'string' && dataType.length > 0;
+                    });
             });
         }) || !row.getAttribute('data-attack-repository') || !row.getAttribute('data-attack-source')) {
             error.prop('hidden', false);
@@ -31,7 +38,8 @@ $(document).ready(function() {
             source: row.getAttribute('data-attack-source'),
             tactics: attack.tactics,
             techniques: attack.techniques,
-            invalid: attack.invalid
+            invalid: attack.invalid,
+            requiredConnectors: attack.requiredConnectors
         });
     }
     if (!records.length) {
@@ -41,20 +49,42 @@ $(document).ready(function() {
 
     var tactic = '';
     var repository = $('#attack-repository'), technique = $('#attack-technique');
+    var connector = $('#attack-connector');
     Array.from(new Set(records.map(function(record) { return record.repository; }))).sort().forEach(function(value) {
         repository.append($('<option>').val(value).text(value));
     });
     Array.from(new Set(records.flatMap(function(record) { return record.techniques; }))).sort().forEach(function(value) {
         technique.append($('<option>').val(value).text(value));
     });
+    var connectorIds = Array.from(new Set(records.flatMap(function(record) {
+        return record.requiredConnectors.map(function(item) { return item.connectorId; });
+    }))).sort(function(a, b) { return a.localeCompare(b); });
+    connectorIds.forEach(function(value) {
+        var dataTypes = Array.from(new Set(records.flatMap(function(record) {
+            return record.requiredConnectors.filter(function(item) {
+                return item.connectorId === value;
+            }).flatMap(function(item) { return item.dataTypes; });
+        }))).sort(function(a, b) { return a.localeCompare(b); });
+        connector.append($('<option>').val(value).text(
+            value + (dataTypes.length ? ' (' + dataTypes.join(', ') + ')' : '')
+        ));
+    });
+    connector.append($('<option>').val('__unspecified__').text('Not specified'));
 
     function render() {
         var selectedRepository = repository.val(), selectedTechnique = technique.val();
+        var selectedConnector = connector.val();
         var inRepository = records.filter(function(record) {
             return !selectedRepository || record.repository === selectedRepository;
         });
         var relevant = inRepository.filter(function(record) {
-            return !selectedTechnique || record.techniques.includes(selectedTechnique);
+            var matchesConnector = !selectedConnector ||
+                (selectedConnector === '__unspecified__'
+                    ? !record.requiredConnectors.length
+                    : record.requiredConnectors.some(function(item) {
+                        return item.connectorId === selectedConnector;
+                    }));
+            return matchesConnector && (!selectedTechnique || record.techniques.includes(selectedTechnique));
         });
         var matches = relevant.filter(function(record) {
             return !tactic || record.tactics.includes(tactic);
@@ -90,6 +120,8 @@ $(document).ready(function() {
             button(tactic.replace(/([a-z])([A-Z])/g, '$1 $2'), tactic, 0);
         }
         $('#attack-selection').text('Showing ' + matches.length + ' rule entries' +
+            (selectedConnector ? ' with ' + (selectedConnector === '__unspecified__'
+                ? 'no declared required connector' : 'required connector ' + selectedConnector) : '') +
             (tactic ? ' declaring ' + tactic : '') +
             (selectedTechnique ? ' and listing ' + selectedTechnique : '') + '.');
 
@@ -97,19 +129,24 @@ $(document).ready(function() {
         matches.sort(function(a, b) { return a.name.localeCompare(b.name); }).forEach(function(record) {
             var tr = $('<tr>');
             tr.append($('<td>').append($('<a>').attr('href', record.source).text(record.name)));
-            [record.repository, record.tactics.join(', '), record.techniques.join(', '), record.invalid.join(', ')]
+            var requiredConnectors = record.requiredConnectors.map(function(item) {
+                return item.connectorId + (item.dataTypes.length ? ' (' + item.dataTypes.join(', ') + ')' : '');
+            }).join('; ');
+            [record.repository, record.tactics.join(', '), record.techniques.join(', '),
+                requiredConnectors, record.invalid.join(', ')]
                 .forEach(function(value) { tr.append($('<td>').text(value || 'Not specified')); });
             body.append(tr);
         });
         if (!matches.length) {
-            body.append($('<tr>').append($('<td colspan="5">').text('No rule entries match these filters.')));
+            body.append($('<tr>').append($('<td colspan="6">').text('No rule entries match these filters.')));
         }
     }
 
-    repository.add(technique).on('change', render);
+    repository.add(technique).add(connector).on('change', render);
     $('#attack-reset').on('click', function() {
         repository.val('');
         technique.val('');
+        connector.val('');
         tactic = '';
         render();
     });

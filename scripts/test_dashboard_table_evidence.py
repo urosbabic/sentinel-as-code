@@ -102,12 +102,46 @@ class TableEvidenceTests(unittest.TestCase):
             "tactics": ["InitialAccess", "Persistence"],
             "techniques": ["T1078", "T1566.001"],
             "invalid": ["T109888"],
+            "requiredConnectors": [],
         })
+
+    def test_attack_metadata_extracts_required_data_connectors(self):
+        raw = b'''name: Example
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes:
+      - SigninLogs
+      - AuditLogs
+  - connectorId: AzureActiveDirectory
+    dataTypes:
+      - SigninLogs
+  - connectorId: MicrosoftThreatProtection
+    dataTypes:
+      - DeviceProcessEvents
+tactics: [InitialAccess]
+'''
+        attack = module.attack_metadata(raw, "analytic_rule", "example.yaml")
+        self.assertEqual(attack, {
+            "tactics": ["InitialAccess"],
+            "techniques": [],
+            "invalid": [],
+            "requiredConnectors": [
+                {"connectorId": "AzureActiveDirectory", "dataTypes": ["AuditLogs", "SigninLogs"]},
+                {"connectorId": "MicrosoftThreatProtection", "dataTypes": ["DeviceProcessEvents"]},
+            ],
+        })
+
+    def test_attack_metadata_reads_required_connectors_from_properties(self):
+        raw = b'''{"properties":{"requiredDataConnectors":[{"connectorId":"AzureActivity","dataTypes":["AzureActivity"]}]}}'''
+        attack = module.attack_metadata(raw, "analytic_rule", "example.json")
+        self.assertEqual(attack["requiredConnectors"], [
+            {"connectorId": "AzureActivity", "dataTypes": ["AzureActivity"]}
+        ])
 
     def test_attack_metadata_for_graph_and_xdr_alerts(self):
         graph = b'{"rule":{"detectionAction":{"alertTemplate":{"category":"InitialAccess","mitreTechniques":["T1078.004"]}}}}'
         self.assertEqual(module.attack_metadata(graph, "custom_detection", "example.json"), {
-            "tactics": [], "techniques": ["T1078.004"], "invalid": [],
+            "tactics": [], "techniques": ["T1078.004"], "invalid": [], "requiredConnectors": [],
         })
         xdr = b'''properties:
   detectionAction:
@@ -120,11 +154,12 @@ class TableEvidenceTests(unittest.TestCase):
 '''
         self.assertEqual(module.attack_metadata(xdr, "custom_detection", "example.yaml"), {
             "tactics": ["Impact"], "techniques": ["T1565", "T1565.001"], "invalid": [],
+            "requiredConnectors": [],
         })
 
     def test_missing_attack_metadata_is_not_assumed_and_other_content_is_excluded(self):
         self.assertEqual(module.attack_metadata(b'{"query":"x"}', "analytic_rule", "a.json"),
-                         {"tactics": [], "techniques": [], "invalid": []})
+                         {"tactics": [], "techniques": [], "invalid": [], "requiredConnectors": []})
         self.assertIsNone(module.attack_metadata(b'{}', "workbook", "a.json"))
         with self.assertRaises(ValueError):
             module.attack_metadata(b'{"tactics":"InitialAccess"}', "analytic_rule", "a.json")

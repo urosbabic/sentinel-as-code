@@ -66,6 +66,40 @@ def declared_tables(data):
     return result
 
 
+def required_data_connectors(data):
+    entries = {}
+    sources = [data]
+    for key in ("properties", "rule"):
+        nested = data.get(key)
+        if isinstance(nested, dict):
+            sources.append(nested)
+    for source in sources:
+        connectors = source.get("requiredDataConnectors")
+        if connectors is None:
+            continue
+        if not isinstance(connectors, list):
+            raise ValueError("Required data connectors must be a list")
+        for connector in connectors:
+            if not isinstance(connector, dict):
+                raise ValueError("Required data connector must be an object")
+            connector_id = connector.get("connectorId")
+            if not isinstance(connector_id, str) or not connector_id.strip():
+                raise ValueError("Required data connector must have a connectorId")
+            data_types = connector.get("dataTypes", [])
+            if not isinstance(data_types, list) or any(
+                not isinstance(data_type, str) or not data_type.strip()
+                for data_type in data_types
+            ):
+                raise ValueError("Required data connector dataTypes must be non-empty strings")
+            entries.setdefault(connector_id.strip(), set()).update(
+                data_type.strip() for data_type in data_types
+            )
+    return [
+        {"connectorId": connector_id, "dataTypes": sorted(data_types, key=str.casefold)}
+        for connector_id, data_types in sorted(entries.items(), key=lambda entry: entry[0].casefold())
+    ]
+
+
 def mask_kql(query):
     def blank(match):
         return "".join(char if char in "\r\n" else " " for char in match.group())
@@ -190,6 +224,7 @@ def attack_metadata(raw, kind, path):
         "tactics": sorted(tactics, key=str.casefold),
         "techniques": sorted(techniques),
         "invalid": sorted(invalid),
+        "requiredConnectors": required_data_connectors(data),
     }
 
 
